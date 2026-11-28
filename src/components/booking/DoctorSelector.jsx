@@ -92,15 +92,20 @@ export default function DoctorSelector({
                         : 'bg-slate-100 text-slate-700 border border-slate-200'
                     }`}
                   >
-                    {doctor.image ? (
-                      <img
-                        src={doctor.image}
-                        alt={doctor.name}
-                        className="w-full h-full object-cover object-top"
-                      />
-                    ) : (
-                      initials
-                    )}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={
+                        doctor.image && !doctor.image.endsWith('.webp')
+                          ? doctor.image
+                          : '/assets/dr-sandhya-gaur-portrait.jpg'
+                      }
+                      alt={doctor.name}
+                      className="w-full h-full object-cover object-top"
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = '/assets/dr-sandhya-gaur-portrait.jpg';
+                      }}
+                    />
                   </div>
                   {doctor.isDirector && (
                     <div className="absolute -bottom-1 -right-1 bg-[#DFBF64] text-[#0A1E3F] rounded-full p-0.5">

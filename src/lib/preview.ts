@@ -5,14 +5,36 @@ export const ALLOWED_PREVIEW_ROUTES: string[] = [
   '/',
   '/about',
   '/doctors',
+  '/doctor',
   '/technology',
   '/contact',
   '/services',
+  '/pre-book',
+  '/book-appointment',
+  '/blog',
+  '/blogs',
+  '/faq',
+  '/research',
+  '/publications',
+  '/research-papers',
 ];
 
 export function isAllowedPreviewRoute(url?: string): boolean {
   if (!url) return false;
   if (url === '#' || url === '') return false;
+
+  // External communication links (telephony, messaging, email, external URLs) are always allowed
+  if (
+    url.startsWith('tel:') ||
+    url.startsWith('mailto:') ||
+    url.startsWith('https://wa.me') ||
+    url.startsWith('https://api.whatsapp.com') ||
+    url.startsWith('http://') ||
+    url.startsWith('https://')
+  ) {
+    return true;
+  }
+
   const cleanUrl = url.replace(/^(?:https?:\/\/[^\/]+)/i, '');
   const path = cleanUrl.split('?')[0].split('#')[0];
 

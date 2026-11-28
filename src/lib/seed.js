@@ -103,6 +103,12 @@ export async function ensureDatabaseSeeded() {
       console.log('[Seed] Seeding doctors directory...');
       await Doctor.insertMany(defaultDoctors);
       console.log(`[Seed] ${defaultDoctors.length} doctors seeded.`);
+    } else {
+      // Ensure existing doctors have valid portrait image
+      await Doctor.updateMany(
+        { $or: [{ image: { $regex: '\\.webp$' } }, { image: null }, { image: '' }] },
+        { $set: { image: '/assets/dr-sandhya-gaur-portrait.jpg' } }
+      );
     }
 
     // 4. Slot Configuration

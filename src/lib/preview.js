@@ -2,15 +2,24 @@ export const IS_PREVIEW =
   process.env.PREVIEW_MODE === 'true' || process.env.NEXT_PUBLIC_PREVIEW_MODE === 'true';
 
 /**
- * Informational routes that clients ARE allowed to visit even in Preview Mode.
+ * Informational and core interaction routes that users ARE allowed to visit even in Preview Mode.
  */
 export const ALLOWED_PREVIEW_ROUTES = [
   '/',
   '/about',
   '/doctors',
+  '/doctor',
   '/technology',
   '/contact',
   '/services',
+  '/pre-book',
+  '/book-appointment',
+  '/blog',
+  '/blogs',
+  '/faq',
+  '/research',
+  '/publications',
+  '/research-papers',
 ];
 
 /**
@@ -19,6 +28,19 @@ export const ALLOWED_PREVIEW_ROUTES = [
 export function isAllowedPreviewRoute(url) {
   if (!url) return false;
   if (url === '#' || url === '') return false;
+
+  // External communication links (telephony, messaging, email, external URLs) are always allowed
+  if (
+    url.startsWith('tel:') ||
+    url.startsWith('mailto:') ||
+    url.startsWith('https://wa.me') ||
+    url.startsWith('https://api.whatsapp.com') ||
+    url.startsWith('http://') ||
+    url.startsWith('https://')
+  ) {
+    return true;
+  }
+
   // Clean off origin if absolute URL
   const cleanUrl = url.replace(/^(?:https?:\/\/[^\/]+)/i, '');
   // Clean off query parameters and hash fragments

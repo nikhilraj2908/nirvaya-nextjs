@@ -10,7 +10,7 @@ const doctorSchema = new mongoose.Schema(
     specialties: [{ type: String }],
     experienceYears: { type: Number, default: 10 },
     biography: { type: String, default: '' },
-    image: { type: String, default: '/assets/dr-sandhya-gaur.webp' },
+    image: { type: String, default: '/assets/dr-sandhya-gaur-portrait.jpg' },
     education: [{ type: String }],
     awards: [{ type: String }],
     availableDays: [{ type: String }],

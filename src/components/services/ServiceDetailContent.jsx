@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import SafeLink from '@/components/common/SafeLink';
+import Link from 'next/link';
 import Container from '@/components/common/Container';
 import { CLINIC_INFO } from '@/data/siteData';
 import { ALL_SERVICES } from '@/data/servicesData';
@@ -31,12 +31,12 @@ export default function ServiceDetailContent({ service }) {
             <p className="text-sm text-slate-500 mb-6">
               The clinical service you are looking for may have been updated or moved.
             </p>
-            <SafeLink
+            <Link
               href="/services"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0A1E3F] text-white text-xs font-bold hover:bg-[#16325C]"
             >
               <span>Explore All Specialties</span>
-            </SafeLink>
+            </Link>
           </div>
         </Container>
       </div>
@@ -61,13 +61,13 @@ export default function ServiceDetailContent({ service }) {
         <Container className="relative z-10">
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 text-xs text-slate-400 mb-6 font-medium">
-            <SafeLink href="/" className="hover:text-[#DFBF64] transition-colors">
+            <Link href="/" className="hover:text-[#DFBF64] transition-colors">
               Home
-            </SafeLink>
+            </Link>
             <span>/</span>
-            <SafeLink href="/services" className="hover:text-[#DFBF64] transition-colors">
+            <Link href="/services" className="hover:text-[#DFBF64] transition-colors">
               Clinical Services
-            </SafeLink>
+            </Link>
             <span>/</span>
             <span className="text-[#DFBF64] truncate max-w-[200px] sm:max-w-none">
               {service.shortTitle || service.title}
@@ -98,32 +98,32 @@ export default function ServiceDetailContent({ service }) {
               </p>
 
               {/* Primary Call to Actions */}
-              <div className="pt-4 flex flex-wrap items-center gap-3.5">
-                <SafeLink
+              <div className="pt-4 flex flex-wrap items-center gap-3.5 relative z-20">
+                <Link
                   href={preBookUrl}
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#C59B27] hover:bg-[#B38A1F] text-white font-bold text-sm shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all cursor-pointer"
                 >
                   <Calendar className="w-4 h-4" />
                   <span>{service.preBookButtonText || `Pre-book a Slot for ${service.shortTitle || service.title}`}</span>
-                </SafeLink>
+                </Link>
 
-                <SafeLink
+                <a
                   href={`tel:${CLINIC_INFO.phoneRaw}`}
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white text-white hover:text-[#0A1E3F] font-semibold text-sm border border-white/20 transition-all"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white text-white hover:text-[#0A1E3F] font-semibold text-sm border border-white/20 transition-all cursor-pointer"
                 >
                   <Phone className="w-4 h-4 text-[#DFBF64]" />
                   <span>Call OPD: {CLINIC_INFO.phone}</span>
-                </SafeLink>
+                </a>
 
-                <SafeLink
+                <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-600/90 hover:bg-emerald-600 text-white font-semibold text-sm transition-all"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-all cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>WhatsApp Enquire</span>
-                </SafeLink>
+                </a>
               </div>
             </div>
 
@@ -149,13 +149,13 @@ export default function ServiceDetailContent({ service }) {
                 </div>
               </div>
 
-              <div className="pt-2">
-                <SafeLink
+              <div className="pt-2 relative z-20">
+                <Link
                   href={preBookUrl}
-                  className="w-full py-2.5 px-4 rounded-lg bg-white text-[#0A1E3F] font-bold text-xs text-center block hover:bg-slate-100 transition-colors shadow-xs"
+                  className="w-full py-2.5 px-4 rounded-lg bg-white text-[#0A1E3F] font-bold text-xs text-center block hover:bg-slate-100 transition-colors shadow-xs cursor-pointer"
                 >
                   Schedule Initial Consultation →
-                </SafeLink>
+                </Link>
               </div>
             </div>
           </div>
@@ -193,13 +193,13 @@ export default function ServiceDetailContent({ service }) {
                         </p>
                       )}
                       <div className="pt-2">
-                        <SafeLink
+                        <a
                           href={`tel:${CLINIC_INFO.phoneRaw}`}
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:text-amber-950 underline underline-offset-4"
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:text-amber-950 underline underline-offset-4 cursor-pointer"
                         >
                           <Phone className="w-3.5 h-3.5" />
                           <span>Emergency Desk: {CLINIC_INFO.phone}</span>
-                        </SafeLink>
+                        </a>
                       </div>
                     </div>
                   </div>
@@ -359,12 +359,12 @@ export default function ServiceDetailContent({ service }) {
                 </div>
 
                 <div className="shrink-0 flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
-                  <SafeLink
+                  <Link
                     href={preBookUrl}
                     className="w-full sm:w-auto text-center px-6 py-3 rounded-xl bg-[#C59B27] hover:bg-[#B38A1F] text-white font-bold text-xs sm:text-sm shadow-md transition-all cursor-pointer whitespace-nowrap"
                   >
                     <span>{service.preBookButtonText || `Pre-book a Slot for ${service.shortTitle || service.title}`}</span>
-                  </SafeLink>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -400,19 +400,19 @@ export default function ServiceDetailContent({ service }) {
                 </p>
 
                 <div className="pt-2 border-t border-slate-100 space-y-2">
-                  <SafeLink
+                  <Link
                     href={preBookUrl}
-                    className="w-full py-3 px-4 rounded-xl bg-[#0A1E3F] hover:bg-[#16325C] text-white font-bold text-xs text-center block transition-all shadow-sm"
+                    className="w-full py-3 px-4 rounded-xl bg-[#0A1E3F] hover:bg-[#16325C] text-white font-bold text-xs text-center block transition-all shadow-sm cursor-pointer"
                   >
                     {service.preBookButtonText || `Pre-book Slot for ${service.shortTitle || service.title}`}
-                  </SafeLink>
+                  </Link>
 
-                  <SafeLink
+                  <a
                     href={`tel:${CLINIC_INFO.phoneRaw}`}
-                    className="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs text-center block transition-colors"
+                    className="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs text-center block transition-colors cursor-pointer"
                   >
                     Call: {CLINIC_INFO.phone}
-                  </SafeLink>
+                  </a>
                 </div>
               </div>
 
@@ -436,10 +436,10 @@ export default function ServiceDetailContent({ service }) {
                   </h4>
                   <div className="space-y-2.5">
                     {relatedServices.map((rel) => (
-                      <SafeLink
+                      <Link
                         key={rel.slug}
                         href={`/services/${rel.slug}`}
-                        className="p-3 rounded-xl border border-slate-100 hover:border-[#C59B27]/40 hover:bg-slate-50 transition-all block group"
+                        className="p-3 rounded-xl border border-slate-100 hover:border-[#C59B27]/40 hover:bg-slate-50 transition-all block group cursor-pointer"
                       >
                         <div className="flex items-center justify-between text-xs font-bold text-[#0A1E3F] group-hover:text-[#C59B27] transition-colors">
                           <span>{rel.shortTitle || rel.title}</span>
@@ -448,7 +448,7 @@ export default function ServiceDetailContent({ service }) {
                         <span className="text-[11px] text-slate-500 line-clamp-1 mt-0.5 block">
                           {rel.badge} • {rel.category}
                         </span>
-                      </SafeLink>
+                      </Link>
                     ))}
                   </div>
                 </div>

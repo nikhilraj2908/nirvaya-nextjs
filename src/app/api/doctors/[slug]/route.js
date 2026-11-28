@@ -17,9 +17,14 @@ export async function GET(req, { params }) {
       return NextResponse.json({ success: false, message: 'Doctor not found' }, { status: 404 });
     }
 
+    const doctorObj = doctor.toObject ? doctor.toObject() : { ...doctor };
+    if (!doctorObj.image || doctorObj.image.includes('.webp')) {
+      doctorObj.image = '/assets/dr-sandhya-gaur-portrait.jpg';
+    }
+
     return NextResponse.json({
       success: true,
-      doctor
+      doctor: doctorObj
     });
   } catch (err) {
     return NextResponse.json({ success: false, message: err.message }, { status: 500 });

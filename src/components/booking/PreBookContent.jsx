@@ -15,6 +15,7 @@ import {
   generateIdempotencyKey
 } from '@/utils/bookingDateHelpers';
 import { DOCTOR_SCHEDULES } from '@/lib/scheduleConfig';
+import defaultDoctors from '@/data/doctors.json';
 
 import DoctorSelector from '@/components/booking/DoctorSelector';
 import AppointmentCalendar from '@/components/booking/AppointmentCalendar';
@@ -115,13 +116,15 @@ export default function PreBookContent() {
       try {
         setLoadingDoctors(true);
         const res = await getDoctors();
-        if (isMounted && res && res.doctors && res.doctors.length > 0) {
-          setDoctors(res.doctors);
-          let targetId = res.doctors[0].id;
-          if (queryDoctorId && res.doctors.some((d) => d.id === queryDoctorId)) {
+        const doctorList =
+          res && res.doctors && res.doctors.length > 0 ? res.doctors : defaultDoctors;
+        if (isMounted && doctorList && doctorList.length > 0) {
+          setDoctors(doctorList);
+          let targetId = doctorList[0].id;
+          if (queryDoctorId && doctorList.some((d) => d.id === queryDoctorId)) {
             targetId = queryDoctorId;
           } else if (querySpecialty) {
-            const match = res.doctors.find((d) =>
+            const match = doctorList.find((d) =>
               (d.specialties || []).some((s) =>
                 s.toLowerCase().includes(querySpecialty.toLowerCase())
               )
@@ -132,6 +135,10 @@ export default function PreBookContent() {
         }
       } catch (err) {
         console.warn('[PreBookPage] Doctor load fallback:', err.message);
+        if (isMounted && defaultDoctors && defaultDoctors.length > 0) {
+          setDoctors(defaultDoctors);
+          setSelectedDoctorId((prev) => prev || defaultDoctors[0].id);
+        }
       } finally {
         if (isMounted) setLoadingDoctors(false);
       }

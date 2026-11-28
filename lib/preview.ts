@@ -1,6 +1,48 @@
 export const IS_PREVIEW: boolean =
   process.env.PREVIEW_MODE === 'true' || process.env.NEXT_PUBLIC_PREVIEW_MODE === 'true';
 
+export const ALLOWED_PREVIEW_ROUTES: string[] = [
+  '/',
+  '/about',
+  '/doctors',
+  '/doctor',
+  '/technology',
+  '/contact',
+  '/services',
+  '/pre-book',
+  '/book-appointment',
+  '/blog',
+  '/blogs',
+  '/faq',
+  '/research',
+  '/publications',
+  '/research-papers',
+];
+
+export function isAllowedPreviewRoute(url?: string): boolean {
+  if (!url) return false;
+  if (url === '#' || url === '') return false;
+
+  // External communication links (telephony, messaging, email, external URLs) are always allowed
+  if (
+    url.startsWith('tel:') ||
+    url.startsWith('mailto:') ||
+    url.startsWith('https://wa.me') ||
+    url.startsWith('https://api.whatsapp.com') ||
+    url.startsWith('http://') ||
+    url.startsWith('https://')
+  ) {
+    return true;
+  }
+
+  const cleanUrl = url.replace(/^(?:https?:\/\/[^\/]+)/i, '');
+  const path = cleanUrl.split('?')[0].split('#')[0];
+
+  return ALLOWED_PREVIEW_ROUTES.some(
+    (allowed) => path === allowed || path.startsWith(`${allowed}/`)
+  );
+}
+
 export function showPreviewToast(message: string = 'Preview mode – submissions disabled'): void {
   if (typeof document === 'undefined') return;
 

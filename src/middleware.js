@@ -11,14 +11,23 @@ export function middleware(request) {
 
   const { pathname } = request.nextUrl;
 
-  // 1. Allowed informational page routes in Client Preview Mode
+  // 1. Allowed informational and appointment page routes in Client Preview Mode
   const ALLOWED_PREVIEW_PAGES = [
     '/',
     '/about',
     '/doctors',
+    '/doctor',
     '/technology',
     '/contact',
     '/services',
+    '/pre-book',
+    '/book-appointment',
+    '/blog',
+    '/blogs',
+    '/faq',
+    '/research',
+    '/publications',
+    '/research-papers',
   ];
 
   const isAllowedPage =

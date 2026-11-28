@@ -22,7 +22,14 @@ export async function GET(req) {
       filter.specialties = { $regex: specialty, $options: 'i' };
     }
 
-    const doctors = await Doctor.find(filter).sort({ displayOrder: 1 });
+    const rawDoctors = await Doctor.find(filter).sort({ displayOrder: 1 });
+    const doctors = rawDoctors.map((doc) => {
+      const d = doc.toObject ? doc.toObject() : { ...doc };
+      if (!d.image || d.image.includes('.webp')) {
+        d.image = '/assets/dr-sandhya-gaur-portrait.jpg';
+      }
+      return d;
+    });
 
     return NextResponse.json({
       success: true,
