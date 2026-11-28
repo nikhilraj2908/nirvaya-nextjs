@@ -8,35 +8,47 @@ import {
   ShieldCheck,
   Calendar,
   Phone,
-  CheckCircle2,
-  AlertCircle,
-  Activity
+  ArrowRight,
+  Search,
+  SlidersHorizontal,
+  MessageCircle
 } from 'lucide-react';
 
 export default function ServicesContent() {
   const [selectedFilter, setSelectedFilter] = useState('All');
+  const [searchQuery, setSearchQuery] = useState('');
 
   const categories = [
     'All',
     'Surgical Retina',
     'Medical Retina',
-    'Anterior Segment',
-    'Pediatric Retina'
+    'Refractive & Cornea',
+    'Cataract & Glaucoma',
+    'Pediatric & Preventive'
   ];
 
-  const filtered =
-    selectedFilter === 'All'
-      ? SPECIALTIES
-      : SPECIALTIES.filter((s) =>
-          s.category.toLowerCase().includes(selectedFilter.toLowerCase())
-        );
+  const filtered = SPECIALTIES.filter((spec) => {
+    const matchesCategory =
+      selectedFilter === 'All' ||
+      spec.category.toLowerCase().includes(selectedFilter.toLowerCase());
+
+    const query = searchQuery.trim().toLowerCase();
+    const matchesSearch =
+      !query ||
+      spec.title.toLowerCase().includes(query) ||
+      (spec.shortDescription && spec.shortDescription.toLowerCase().includes(query)) ||
+      (spec.symptoms && spec.symptoms.some((s) => s.toLowerCase().includes(query)));
+
+    return matchesCategory && matchesSearch;
+  });
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* Page Header */}
-      <section className="relative py-16 lg:py-24 bg-[#061226] text-white border-b border-slate-800">
+    <div className="min-h-screen bg-[#F8FAFC]">
+      {/* 1. Header Banner */}
+      <section className="relative py-12 lg:py-16 bg-[#061226] text-white border-b border-slate-800">
         <Container>
-          <nav className="flex items-center gap-2 text-xs text-slate-400 mb-6 font-medium">
+          {/* Breadcrumb */}
+          <nav className="flex items-center gap-2 text-xs text-slate-400 mb-5 font-medium">
             <SafeLink href="/" className="hover:text-[#DFBF64] transition-colors">
               Home
             </SafeLink>
@@ -44,33 +56,37 @@ export default function ServicesContent() {
             <span className="text-[#DFBF64]">Clinical Services & Specialties</span>
           </nav>
 
-          <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase bg-[#C59B27]/20 text-[#DFBF64] border border-[#C59B27]/40">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Full Clinical Portfolio</span>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="max-w-2xl space-y-3">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase bg-[#C59B27]/20 text-[#DFBF64] border border-[#C59B27]/40">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>Full Clinical Portfolio ({SPECIALTIES.length} Sub-Specialties)</span>
+              </div>
+
+              <h1 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight">
+                Specialized Vitreo-Retinal & Advanced Eye Care
+              </h1>
+
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
+                Evidence-based surgical, laser, and diagnostic protocols performed directly by{' '}
+                <span className="text-[#DFBF64] font-medium">Dr. Sandhya Gaur (MD AIIMS New Delhi)</span> in Bhopal.
+              </p>
             </div>
 
-            <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
-              Comprehensive Vitreo-Retinal & Advanced Cataract Care
-            </h1>
-
-            <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
-              Specialized ophthalmic care guided strictly by evidence-based international protocols. Every surgical and laser procedure is performed by Dr Sandhya Gaur (MD AIIMS New Delhi).
-            </p>
-
-            <div className="pt-4 flex flex-wrap items-center gap-4">
+            {/* Quick Actions */}
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
               <SafeLink
                 href="/pre-book"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#C59B27] hover:bg-[#B38A1F] text-white font-bold text-sm shadow-lg hover:shadow-xl transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C59B27] hover:bg-[#B38A1F] text-white font-bold text-xs sm:text-sm shadow-md transition-all cursor-pointer"
               >
                 <Calendar className="w-4 h-4" />
                 <span>Pre-book an Appointment</span>
               </SafeLink>
               <SafeLink
                 href={`tel:${CLINIC_INFO.phoneRaw}`}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white/10 hover:bg-white text-white hover:text-[#0A1E3F] font-semibold text-sm border border-white/20 transition-all"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white text-white hover:text-[#0A1E3F] font-semibold text-xs sm:text-sm border border-white/20 transition-all"
               >
-                <Phone className="w-4 h-4 text-[#DFBF64]" />
+                <Phone className="w-3.5 h-3.5 text-[#DFBF64]" />
                 <span>{CLINIC_INFO.phone}</span>
               </SafeLink>
             </div>
@@ -78,140 +94,195 @@ export default function ServicesContent() {
         </Container>
       </section>
 
-      {/* Services Directory */}
-      <section className="py-20 lg:py-24 bg-slate-50 border-b border-slate-200">
+      {/* 2. Interactive Directory Grid */}
+      <section className="py-10 sm:py-14">
         <Container>
-          {/* Filter Bar */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
-            <div>
-              <h2 className="text-xl sm:text-2xl font-heading font-bold text-[#0A1E3F]">
-                Explore Clinical Sub-Specialties
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                Filter by diagnostic and surgical focus area below.
-              </p>
+          {/* Controls Bar: Category Chips + Search Bar */}
+          <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs mb-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+            {/* Category Filter Chips */}
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
+              {categories.map((cat) => {
+                const count =
+                  cat === 'All'
+                    ? SPECIALTIES.length
+                    : SPECIALTIES.filter((s) => s.category.toLowerCase().includes(cat.toLowerCase())).length;
+
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setSelectedFilter(cat)}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
+                      selectedFilter === cat
+                        ? 'bg-[#0A1E3F] text-white shadow-xs'
+                        : 'bg-slate-50 text-slate-700 border border-slate-200 hover:border-slate-300 hover:bg-slate-100'
+                    }`}
+                  >
+                    <span>{cat}</span>
+                    <span
+                      className={`text-[10px] px-1.5 py-0.2 rounded-full ${
+                        selectedFilter === cat ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600'
+                      }`}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
 
-            <div className="flex flex-wrap gap-2">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setSelectedFilter(cat)}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                    selectedFilter === cat
-                      ? 'bg-[#0A1E3F] text-white shadow-xs'
-                      : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
+            {/* Search Input */}
+            <div className="relative w-full md:w-64 shrink-0">
+              <Search className="w-4 h-4 absolute left-3 top-2.5 text-slate-400" />
+              <input
+                type="text"
+                placeholder="Search procedure, symptom..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-9 pr-4 py-2 bg-slate-50 text-xs border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[#C59B27] focus:bg-white text-slate-800 placeholder-slate-400 transition-all"
+              />
             </div>
           </div>
 
-          {/* Detailed Specialty Cards */}
-          <div className="space-y-8">
-            {filtered.map((spec) => (
-              <div
-                key={spec.id}
-                id={spec.id}
-                className="bg-white rounded-2xl p-6 sm:p-8 lg:p-10 border border-slate-200/90 shadow-xs hover:shadow-md transition-all duration-300 scroll-mt-28"
+          {/* Results Counter if searching */}
+          {searchQuery && (
+            <div className="mb-4 text-xs text-slate-500 font-medium flex items-center justify-between">
+              <span>
+                Found {filtered.length} {filtered.length === 1 ? 'specialty' : 'specialties'} matching &quot;{searchQuery}&quot;
+              </span>
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="text-[#C59B27] hover:underline font-bold"
               >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                  {/* Left Column: Overview */}
-                  <div className="lg:col-span-7 space-y-4">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-50 px-2.5 py-1 rounded-md border border-sky-100">
-                        {spec.category}
-                      </span>
-                      <span className="text-[11px] font-medium text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200/60">
-                        {spec.badge}
-                      </span>
-                    </div>
+                Clear search
+              </button>
+            </div>
+          )}
 
-                    <h3 className="font-heading text-2xl font-bold text-[#0A1E3F]">
-                      {spec.title}
-                    </h3>
+          {/* Grid Layout: Clean, Prestigious Medical Cards */}
+          {filtered.length === 0 ? (
+            <div className="py-20 text-center bg-white rounded-2xl border border-slate-200 p-8 max-w-md mx-auto">
+              <SlidersHorizontal className="w-10 h-10 text-slate-300 mx-auto mb-3" />
+              <h3 className="text-base font-bold text-[#0A1E3F]">No specialties match your filter</h3>
+              <p className="text-xs text-slate-500 mt-1">Try selecting another category or clearing your search term.</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedFilter('All');
+                  setSearchQuery('');
+                }}
+                className="mt-4 px-4 py-2 bg-[#0A1E3F] text-white text-xs font-bold rounded-lg hover:bg-[#16325C]"
+              >
+                Reset All Filters
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+              {filtered.map((spec) => {
+                const serviceSlug = spec.slug || spec.id.replace('services-', '');
+                const preBookUrl = `/pre-book?specialty=${encodeURIComponent(spec.title)}`;
+                const detailsUrl = `/services/${serviceSlug}`;
 
-                    <p className="text-sm text-slate-600 leading-relaxed">
-                      {spec.description}
-                    </p>
-
-                    {/* Symptoms */}
-                    {spec.symptoms && spec.symptoms.length > 0 && (
-                      <div className="pt-2">
-                        <span className="text-xs font-bold text-slate-700 uppercase tracking-wide block mb-2">
-                          Common Warning Signs / Indications:
-                        </span>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                          {spec.symptoms.map((symp, i) => (
-                            <div key={i} className="flex items-start gap-2 text-xs text-slate-600">
-                              <AlertCircle className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
-                              <span>{symp}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Right Column: Diagnostic Approach & Booking Action */}
-                  <div className="lg:col-span-5 bg-slate-50 rounded-xl p-6 border border-slate-200/80 space-y-4">
-                    {spec.image && (
-                      <div className="relative h-44 w-full overflow-hidden rounded-lg bg-slate-200 shadow-xs">
+                return (
+                  <div
+                    key={spec.id}
+                    id={spec.id}
+                    className="bg-white rounded-2xl border border-slate-200 hover:border-[#DFBF64]/80 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group scroll-mt-28"
+                  >
+                    <div>
+                      {/* Clinical Image Header */}
+                      <div className="relative h-48 w-full bg-slate-100 overflow-hidden shrink-0">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src={spec.image}
+                          src={spec.image || '/images/specialties/retina-vitre.jpg'}
                           alt={spec.title}
-                          className="w-full h-full object-cover object-center"
+                          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                           loading="lazy"
                         />
-                      </div>
-                    )}
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#061226]/75 via-[#061226]/20 to-transparent pointer-events-none" />
 
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0A1E3F]">
-                      <Activity className="w-4 h-4 text-[#C59B27]" />
-                      <span>Diagnostic & Clinical Protocols</span>
+                        {/* Floating Top Badges */}
+                        <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2 pointer-events-none">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-white bg-[#061226]/85 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/15">
+                            {spec.category}
+                          </span>
+                          <span className="text-[10px] font-semibold text-white bg-[#C59B27] px-2.5 py-1 rounded-full shadow-xs">
+                            {spec.badge}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Card Content Body */}
+                      <div className="p-5 sm:p-6 space-y-3.5">
+                        {/* Title */}
+                        <h3 className="text-lg sm:text-xl font-heading font-bold text-[#0A1E3F] group-hover:text-[#C59B27] transition-colors leading-snug">
+                          {spec.title}
+                        </h3>
+
+                        {/* Description */}
+                        <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-normal line-clamp-3">
+                          {spec.shortDescription || spec.description}
+                        </p>
+
+                        {/* Common Signs & Indications */}
+                        {spec.symptoms && spec.symptoms.length > 0 && (
+                          <div className="pt-3 border-t border-slate-100 space-y-2">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                              Key Indications & Symptoms
+                            </span>
+                            <div className="space-y-1.5">
+                              {spec.symptoms.slice(0, 3).map((symp, i) => (
+                                <div key={i} className="flex items-center gap-2 text-xs text-slate-700">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#C59B27] shrink-0" />
+                                  <span className="truncate">{symp}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
                     </div>
 
-                    <div className="space-y-2.5 text-xs text-slate-700">
-                      <div className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                        <span>High-resolution optical biometry / dilated fundus evaluation</span>
-                      </div>
-                      <div className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                        <span>Sutureless micro-incision technique for rapid same-day discharge</span>
-                      </div>
-                      <div className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                        <span>Direct post-operative follow-up with operating surgeon</span>
-                      </div>
-                    </div>
+                    {/* Action Footer: Balanced Pre-book + Details */}
+                    <div className="p-5 sm:p-6 pt-0 mt-auto">
+                      <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <SafeLink
+                          href={preBookUrl}
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0A1E3F] hover:bg-[#16325C] text-white text-xs font-bold transition-all shadow-xs"
+                        >
+                          <Calendar className="w-3.5 h-3.5 text-[#DFBF64]" />
+                          <span>Pre-book Slot</span>
+                        </SafeLink>
 
-                    <div className="pt-3 border-t border-slate-200 flex flex-col gap-2.5">
-                      <SafeLink
-                        href={`/pre-book?specialty=${encodeURIComponent(spec.title)}`}
-                        className="w-full py-2.5 px-4 rounded-lg bg-[#0A1E3F] hover:bg-[#16325C] text-white font-bold text-xs text-center transition-colors shadow-xs"
-                      >
-                        Pre-book Slot for {spec.title.split(' ')[0]}
-                      </SafeLink>
+                        <div className="flex items-center gap-3">
+                          <SafeLink
+                            href={`https://wa.me/${CLINIC_INFO.whatsappRaw}?text=${encodeURIComponent(
+                              `Hello Nirvaya Eyecare, I would like to enquire about ${spec.title}.`
+                            )}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Enquire about ${spec.title} on WhatsApp`}
+                            className="text-slate-400 hover:text-emerald-600 transition-colors p-1"
+                          >
+                            <MessageCircle className="w-4 h-4" />
+                          </SafeLink>
 
-                      <SafeLink
-                        href={`https://wa.me/${CLINIC_INFO.whatsappRaw}?text=${encodeURIComponent(
-                          `Hello Nirvaya Eyecare, I would like to enquire about ${spec.title}.`
-                        )}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full py-2 px-4 rounded-lg bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs text-center border border-slate-200 transition-colors"
-                      >
-                        Enquire on WhatsApp
-                      </SafeLink>
+                          <SafeLink
+                            href={detailsUrl}
+                            className="inline-flex items-center gap-1 text-xs font-bold text-[#0A1E3F] hover:text-[#C59B27] transition-colors group/link"
+                          >
+                            <span>Details</span>
+                            <ArrowRight className="w-3.5 h-3.5 text-[#C59B27] group-hover/link:translate-x-0.5 transition-transform" />
+                          </SafeLink>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </div>
-            ))}
-          </div>
+                );
+              })}
+            </div>
+          )}
         </Container>
       </section>
     </div>

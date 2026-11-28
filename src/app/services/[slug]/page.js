@@ -1,0 +1,87 @@
+import { getServiceBySlug, SERVICES_DATA, ALL_SERVICES } from '@/data/servicesData';
+import ServiceDetailContent from '@/components/services/ServiceDetailContent';
+import { CLINIC_INFO } from '@/data/siteData';
+
+export function generateStaticParams() {
+  return Object.keys(SERVICES_DATA).map((slug) => ({
+    slug
+  }));
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const service = getServiceBySlug(slug);
+
+  if (!service) {
+    return {
+      title: 'Service Not Found | Nirvaya Eyecare Centre Bhopal'
+    };
+  }
+
+  return {
+    title: service.metaTitle || `${service.title} in Bhopal | Nirvaya Eyecare`,
+    description:
+      service.metaDescription ||
+      `Expert ${service.title} by Dr Sandhya Gaur (MD AIIMS) at Nirvaya Eyecare Centre, Ayodhya Bypass Road, Bhopal.`,
+    alternates: {
+      canonical: `https://nirvayaeyecare.com/services/${service.slug}`
+    },
+    openGraph: {
+      title: service.title,
+      description: service.heroLead || service.overview,
+      url: `https://nirvayaeyecare.com/services/${service.slug}`,
+      siteName: 'Nirvaya Eyecare Centre',
+      locale: 'en_IN',
+      type: 'website',
+      images: service.image ? [{ url: service.image, alt: service.title }] : []
+    }
+  };
+}
+
+export default async function ServiceDetailPage({ params }) {
+  const { slug } = await params;
+  const service = getServiceBySlug(slug);
+
+  if (!service) {
+    return <ServiceDetailContent service={null} />;
+  }
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'MedicalProcedure',
+    name: service.title,
+    procedureType: service.category,
+    description: service.overview,
+    bodyLocation: 'Eye',
+    followup: 'Day-care outpatient review with operating ophthalmologist',
+    performer: {
+      '@type': 'Physician',
+      name: 'Dr. Sandhya Gaur',
+      jobTitle: 'Senior Vitreoretinal Consultant',
+      honorificSuffix: 'MD (AIIMS), FVRS, FAICO'
+    },
+    provider: {
+      '@type': 'MedicalBusiness',
+      name: 'Nirvaya Eyecare Centre',
+      telephone: CLINIC_INFO.phoneRaw,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: CLINIC_INFO.addressLine1,
+        addressLocality: CLINIC_INFO.city,
+        addressRegion: CLINIC_INFO.state,
+        postalCode: CLINIC_INFO.pincode,
+        addressCountry: 'IN'
+      }
+    }
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <ServiceDetailContent service={service} />
+    </>
+  );
+}

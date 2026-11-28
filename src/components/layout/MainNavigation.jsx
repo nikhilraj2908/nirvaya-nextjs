@@ -73,11 +73,11 @@ export default function MainNavigation({
                   onMouseEnter={() => handleMouseEnter(item.label)}
                   onMouseLeave={handleMouseLeave}
                 >
-                  <button
-                    type="button"
+                  <SafeLink
+                    href={item.href}
                     aria-expanded={isOpen}
                     aria-haspopup="true"
-                    onClick={() => setActiveDropdown(isOpen ? null : item.label)}
+                    onClick={() => setActiveDropdown(null)}
                     className={`inline-flex items-center whitespace-nowrap gap-1 px-2 xl:px-2.5 py-1.5 rounded-md hover:text-[#C59B27] hover:bg-slate-50 transition-colors focus-visible:ring-2 focus-visible:ring-[#C59B27] cursor-pointer ${
                       isOpen ? 'text-[#C59B27] bg-slate-50' : 'text-[#0A1E3F]'
                     }`}
@@ -89,7 +89,7 @@ export default function MainNavigation({
                       }`}
                       aria-hidden="true"
                     />
-                  </button>
+                  </SafeLink>
 
                   {/* Dropdown Panel */}
                   {isOpen && (
@@ -118,6 +118,20 @@ export default function MainNavigation({
                           )}
                         </SafeLink>
                       ))}
+
+                      {item.label === 'Services' && (
+                        <SafeLink
+                          href={item.href}
+                          role="menuitem"
+                          onClick={() => setActiveDropdown(null)}
+                          className="col-span-2 mt-1.5 p-2.5 rounded-xl bg-slate-50 hover:bg-[#0A1E3F] text-[#0A1E3F] hover:text-white flex items-center justify-between text-xs font-bold transition-all border border-slate-200/80 group/all"
+                        >
+                          <span>Explore All Clinical Services Directory</span>
+                          <span className="text-[#C59B27] group-hover/all:translate-x-1 transition-transform font-bold">
+                            View All Services →
+                          </span>
+                        </SafeLink>
+                      )}
                     </div>
                   )}
                 </div>

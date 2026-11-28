@@ -119,6 +119,15 @@ export async function ensureDatabaseSeeded() {
       console.log('[Seed] Seeding clinical blogs...');
       await Blog.insertMany(defaultBlogs);
       console.log(`[Seed] ${defaultBlogs.length} clinical blogs seeded.`);
+    } else if (blogCount < defaultBlogs.length) {
+      console.log('[Seed] Syncing missing clinical blogs...');
+      for (const b of defaultBlogs) {
+        const exists = await Blog.findOne({ slug: b.slug });
+        if (!exists) {
+          await Blog.create(b);
+        }
+      }
+      console.log('[Seed] Clinical blogs synced.');
     }
 
     // 6. Research Papers

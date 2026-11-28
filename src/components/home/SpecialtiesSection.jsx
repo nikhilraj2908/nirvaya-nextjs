@@ -65,6 +65,7 @@ export default function SpecialtiesSection({ currentLang = 'en' }) {
               {/* Clinical Image Header */}
               {spec.image && (
                 <div className="relative h-44 w-full overflow-hidden bg-slate-100 shrink-0">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={spec.image}
                     alt={spec.title}
@@ -120,10 +121,11 @@ export default function SpecialtiesSection({ currentLang = 'en' }) {
                     <span>{en.common.preBookSlot}</span>
                   </SafeLink>
                   <SafeLink
-                    href="/services"
-                    className="text-[11px] font-semibold text-slate-400 hover:text-slate-700 transition-colors"
+                    href={`/services/${spec.slug || spec.id.replace('services-', '')}`}
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0A1E3F] hover:text-[#C59B27] transition-colors"
                   >
-                    {en.specialties.details}
+                    <span>{en.specialties.details}</span>
+                    <ArrowRight className="w-3 h-3 text-[#C59B27]" />
                   </SafeLink>
                 </div>
               </div>

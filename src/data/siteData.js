@@ -47,14 +47,13 @@ export const NAVIGATION_ITEMS = [
     href: "/services",
     isDropdown: true,
     children: [
-      { label: "Retina & Vitreoretinal Surgery", href: "/services#services-retina", desc: "Advanced vitrectomy for detachment, macular holes & trauma" },
+      { label: "Retina & Vitreoretinal Surgery", href: "/services#services-vitreoretinal", desc: "Advanced vitrectomy for detachment, macular holes & trauma" },
       { label: "Intravitreal Injections (Anti-VEGF)", href: "/services#services-injections", desc: "Targeted therapy for AMD, DME & retinal vein occlusions" },
-      { label: "Diabetic Eye Care", href: "/services#services-diabetic", desc: "Systematic screening, laser photocoagulation & maculopathy management" },
+      { label: "Diabetic Eye Care", href: "/services#services-lasers", desc: "Systematic screening, laser photocoagulation & maculopathy management" },
       { label: "ROP Screening & Treatment", href: "/services#services-rop", desc: "Bedside laser & anti-VEGF for preterm neonatal retinopathy" },
       { label: "Cataract Surgery (Phaco)", href: "/services#services-cataract", desc: "Blade-free micro-incision phaco with premium toric & multifocal IOLs" },
       { label: "Uveitis & Ocular Immunology", href: "/services#services-uveitis", desc: "Precise diagnostic workup and immunosuppressive management" },
-      { label: "Comprehensive Eye Check-up", href: "/services#services-comprehensive", desc: "Complete dilated anterior & posterior segment evaluations" },
-      { label: "Optical & Visual Diagnostics", href: "/services#services-optical", desc: "Precision prescription and high-resolution ophthalmic imaging" }
+      { label: "Comprehensive Eye Check-up", href: "/services#services-comprehensive", desc: "Complete dilated anterior & posterior segment evaluations" }
     ]
   },
   {
@@ -88,6 +87,7 @@ export const HERO_STAGES = en.heroStages.map((stageItem, idx) => ({
 export const SPECIALTIES = [
   {
     id: "services-vitreoretinal",
+    slug: "vitreoretinal-surgery",
     title: "Vitreoretinal Surgery (Vitrectomy)",
     category: "Surgical Retina",
     badge: "Core Surgical Specialty",
@@ -97,7 +97,8 @@ export const SPECIALTIES = [
     badgeColor: "gold"
   },
   {
-    "id": "services-lasers",
+    id: "services-lasers",
+    slug: "retinal-lasers",
     title: "Retinal Laser Procedures",
     category: "Medical Retina",
     badge: "Outpatient Laser",
@@ -108,6 +109,7 @@ export const SPECIALTIES = [
   },
   {
     id: "services-injections",
+    slug: "intravitreal-injections",
     title: "Intravitreal Injections",
     category: "Medical Retina",
     badge: "Targeted Pharmacotherapy",
@@ -118,6 +120,7 @@ export const SPECIALTIES = [
   },
   {
     id: "services-rop",
+    slug: "rop-screening",
     title: "ROP Screening & Treatment",
     category: "Pediatric Retina",
     badge: "Neonatal Care",
@@ -127,28 +130,89 @@ export const SPECIALTIES = [
     badgeColor: "gold"
   },
   {
+    id: "services-refractive",
+    slug: "refractive-surgery",
+    title: "Refractive Surgery & LASIK",
+    category: "Refractive & Cornea",
+    badge: "Freedom from Glasses",
+    image: "/images/specialties/refractive-lasik.jpg",
+    shortDescription: "Blade-free Femto LASIK, Contoura Vision, PRK, SMILE and ICL for permanent spectacle correction under AIIMS-trained guidance.",
+    symptoms: ["High myopia or astigmatism", "Spectacle dependence for sports / career", "Contact lens intolerance or dryness"],
+    badgeColor: "gold"
+  },
+  {
+    id: "services-glaucoma",
+    slug: "glaucoma-care",
+    title: "Glaucoma Care & Laser Iridotomy",
+    category: "Cataract & Glaucoma",
+    badge: "Silent Sight Protector",
+    image: "/images/specialties/glaucoma-care.jpg",
+    shortDescription: "Goldmann tonometry, automated visual fields (HFA), OCT RNFL nerve mapping and preventive YAG laser peripheral iridotomy.",
+    symptoms: ["Family history of glaucoma", "Gradual peripheral field loss", "Rainbow halos or eye aches after 40"],
+    badgeColor: "navy"
+  },
+  {
+    id: "services-cornea",
+    slug: "cornea-services",
+    title: "Cornea & Corneal Disorders",
+    category: "Refractive & Cornea",
+    badge: "Anterior Segment",
+    image: "/images/specialties/cornea-services.jpg",
+    shortDescription: "Pentacam corneal topography, collagen cross-linking (C3R) for keratoconus, microbial keratitis management and pterygium excision.",
+    symptoms: ["Rapidly shifting astigmatism", "Severe eye pain with light sensitivity", "Fleshy growth creeping over cornea"],
+    badgeColor: "blue"
+  },
+  {
+    id: "services-dry-eye",
+    slug: "dry-eye-and-pediatric",
+    title: "Dry Eye & Pediatric Amblyopia",
+    category: "Pediatric & Preventive",
+    badge: "Surface & Pediatric Care",
+    image: "/images/specialties/dry-eye-pediatric.jpg",
+    shortDescription: "MGD and tear-film therapy for burning eyes, plus early preschool occlusion therapy to permanently reverse lazy eye before age 7-8.",
+    symptoms: ["Gritty, burning tired eyes", "Child squinting or holding books close", "One eye drifting inward or outward"],
+    badgeColor: "blue"
+  },
+  {
+    id: "services-computer-vision",
+    slug: "computer-vision-syndrome",
+    title: "Computer Vision Syndrome",
+    category: "Pediatric & Preventive",
+    badge: "Digital Wellness",
+    image: "/images/specialties/computer-vision.jpg",
+    shortDescription: "Evidence-based ergonomic analysis, accommodation testing, blue-filtering lenses and 20-20-20 protocols for digital screen workers.",
+    symptoms: ["Evening brow aches and headaches", "Dry, red or watery eyes at screen", "Temporary distance blur after working"],
+    badgeColor: "blue"
+  },
+  {
     id: "services-uveitis",
+    slug: "uveitis-care",
     title: "Uveitis Care",
     category: "Ocular Immunology",
     badge: "Complex Diagnostics",
+    image: "/images/specialties/uveitis-care.jpg",
     shortDescription: "Diagnosis and management of uveitis and inflammatory eye disease in adults and children, including immune-mediated and infective causes.",
     symptoms: ["Painful red eye with light sensitivity", "Floaters with dull ache", "Recurrent episodes of eye redness"],
     badgeColor: "navy"
   },
   {
     id: "services-cataract",
+    slug: "cataract-surgery",
     title: "Cataract Surgery (Phaco & SICS)",
-    category: "Anterior Segment",
+    category: "Cataract & Glaucoma",
     badge: "Micro-Incision",
+    image: "/images/specialties/cataract-phaco.jpg",
     shortDescription: "Phacoemulsification and small-incision cataract surgery (SICS) with premium IOL options and research-backed IOL power planning.",
     symptoms: ["Cloudy or foggy eyesight", "Glare and halos around lights at night", "Faded or yellowish colour perception"],
     badgeColor: "blue"
   },
   {
     id: "services-comprehensive",
+    slug: "comprehensive-ophthalmology",
     title: "Comprehensive Ophthalmology",
-    category: "Diagnostic & Preventive",
+    category: "Pediatric & Preventive",
     badge: "General Ophthalmology",
+    image: "/images/specialties/comprehensive-eye.jpg",
     shortDescription: "Complete eye evaluation with dilated retinal examination and modern imaging — for routine check-ups, referrals and second opinions.",
     symptoms: ["Routine annual screening", "Eyestrain, headache from screen work", "Family history of glaucoma or retina issues"],
     badgeColor: "blue"
@@ -159,13 +223,16 @@ export const CONDITIONS_TREATED = [
   { name: "Diabetic Retinopathy", blurb: "Diabetes can silently damage the retina. Regular retina check-ups, lasers and injections protect vision — essential for every diabetic." },
   { name: "Age-related Macular Degeneration (AMD)", blurb: "A leading cause of central vision loss after 50. Wet AMD is treatable with anti-VEGF intravitreal injections when caught early." },
   { name: "Retinal Detachment & Retinal Tears", blurb: "Sudden floaters, flashes or a curtain over vision is an emergency. Timely laser or vitrectomy surgery can save sight." },
-  { name: "Macular Hole", blurb: "A small gap in the central retina causing distorted reading vision — repaired with modern vitrectomy and ILM-flap techniques." },
+  { name: "Glaucoma (Silent Sight Thief)", blurb: "Slow, painless damage to the optic nerve from eye pressure. Irreversible if ignored, but early detection and pressure drops preserve sight." },
+  { name: "Refractive Errors (Myopia & Astigmatism)", blurb: "Blurred vision from light focusing errors, corrected with glasses, contact lenses, or permanent laser refractive surgery." },
+  { name: "Cataract (Micro-Incision Phaco)", blurb: "Clouding of the natural lens causing blur and glare — restored with quick, stitchless phacoemulsification surgery and lens implants." },
+  { name: "Dry Eye & Digital Eye Strain (CVS)", blurb: "Burning, grittiness and fatigue from long screen hours and poor tear film, relieved with lubricant therapy and the 20-20-20 rule." },
+  { name: "Corneal Ulcers & Keratoconus", blurb: "Corneal infections, scratches and progressive cone-shaped thinning (keratoconus) managed with C3R cross-linking, scleral lenses and transplants." },
+  { name: "Lazy Eye (Amblyopia in Children)", blurb: "Reduced vision when the brain ignores a weaker eye. Highly treatable with glasses and patching therapy when caught before age 7–8." },
   { name: "Retinopathy of Prematurity (ROP)", blurb: "Premature and low-birth-weight babies need retina screening in the first weeks of life. Timely treatment prevents lifelong blindness." },
   { name: "Uveitis (Eye Inflammation)", blurb: "Redness, pain and light sensitivity from inflammation inside the eye — needs specialist work-up to find and treat the cause." },
-  { name: "Cataract", blurb: "Clouding of the natural lens causing blur and glare — restored with quick, safe phacoemulsification surgery and lens implants." },
   { name: "Retinal Vein Occlusion", blurb: "A 'stroke' of the eye's veins causing sudden blurred vision — managed with injections and laser to control swelling." },
-  { name: "Vitreous Haemorrhage", blurb: "Bleeding inside the eye from diabetes, trauma or retinal tears — evaluated urgently and cleared surgically when needed." },
-  { name: "Epiretinal Membrane", blurb: "A fine scar tissue film over the macula causing distortion — peeled surgically to improve vision quality." }
+  { name: "Macular Hole", blurb: "A small gap in the central retina causing distorted reading vision — repaired with modern vitrectomy and ILM-flap techniques." }
 ];
 
 export const DOCTOR_PROFILE = {

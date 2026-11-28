@@ -3,18 +3,19 @@ import crypto from 'crypto';
 import connectDB from '@/lib/db';
 import { Blog } from '@/models';
 import { ensureDatabaseSeeded } from '@/lib/seed';
+import localBlogs from '@/data/blogs.json';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(req) {
+  const { searchParams } = new URL(req.url);
+  const category = searchParams.get('category');
+  const search = searchParams.get('search');
+  const status = searchParams.get('status') || 'published';
+
   try {
     await connectDB();
     await ensureDatabaseSeeded();
-
-    const { searchParams } = new URL(req.url);
-    const category = searchParams.get('category');
-    const search = searchParams.get('search');
-    const status = searchParams.get('status') || 'published';
 
     const filter = {};
     if (status !== 'all') {
@@ -33,15 +34,42 @@ export async function GET(req) {
 
     const blogs = await Blog.find(filter).sort({ publishedAt: -1, createdAt: -1 });
 
-    return NextResponse.json({
-      success: true,
-      count: blogs.length,
-      blogs
-    });
+    if (blogs && blogs.length > 0) {
+      return NextResponse.json({
+        success: true,
+        count: blogs.length,
+        blogs
+      });
+    }
   } catch (err) {
-    console.error('[api/blogs] Error:', err);
-    return NextResponse.json({ success: false, message: err.message }, { status: 500 });
+    console.warn('[api/blogs] DB query fallback to local blogs:', err.message);
   }
+
+  // Graceful fallback to local JSON blogs
+  let filtered = [...localBlogs];
+  if (status !== 'all') {
+    filtered = filtered.filter((b) => b.status === status);
+  }
+  if (category && category !== 'All') {
+    filtered = filtered.filter(
+      (b) => b.category && b.category.toLowerCase() === category.toLowerCase()
+    );
+  }
+  if (search) {
+    const s = search.toLowerCase();
+    filtered = filtered.filter(
+      (b) =>
+        (b.title && b.title.toLowerCase().includes(s)) ||
+        (b.excerpt && b.excerpt.toLowerCase().includes(s)) ||
+        (b.tags && b.tags.some((t) => t.toLowerCase().includes(s)))
+    );
+  }
+
+  return NextResponse.json({
+    success: true,
+    count: filtered.length,
+    blogs: filtered
+  });
 }
 
 export async function POST(req) {

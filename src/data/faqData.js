@@ -3,6 +3,9 @@ export const FAQ_CATEGORIES = [
   { id: 'appointments', label: 'Appointments & Visits' },
   { id: 'retina', label: 'Retina & Vitrectomy' },
   { id: 'cataract', label: 'Cataract Surgery' },
+  { id: 'glaucoma', label: 'Glaucoma & Eye Pressure' },
+  { id: 'refractive', label: 'LASIK & Refractive Surgery' },
+  { id: 'digital', label: 'Digital Eye Strain & CVS' },
   { id: 'injections', label: 'Anti-VEGF Injections' },
   { id: 'insurance', label: 'Insurance & Checklist' }
 ];
@@ -199,6 +202,86 @@ export const ALL_FAQS = [
     keyTakeaway: 'Sudden vision loss, dark curtain, showers of floaters, and trauma receive immediate triage priority.',
     ctaText: 'Call Clinic Emergency',
     ctaLink: 'tel:+917554928200'
+  },
+  {
+    id: 'cvs-20-20-20-faq',
+    category: 'digital',
+    categoryLabel: 'Digital Eye Strain',
+    question: {
+      en: 'What is Computer Vision Syndrome and how does the 20-20-20 rule relieve screen fatigue?',
+      hi: 'कंप्यूटर विजन सिंड्रोम क्या है और 20-20-20 नियम आंखों की थकान को कैसे दूर करता है?'
+    },
+    answer: {
+      en: 'Staring at computers and smartphones cuts your normal blink rate by more than 50% (from 15–20 down to 5–7 blinks/min), causing tears to evaporate and ciliary focusing muscles to remain in continuous spasm. The 20-20-20 rule dictates: every 20 minutes of screen work, pause and look at something 20 feet away for 20 seconds. This relaxes the focusing muscles, encourages natural full blinking, and prevents digital eye strain.',
+      hi: 'लगातार स्क्रीन देखने से पलकें झपकने की दर आधी से भी कम हो जाती है। 20-20-20 नियम के अनुसार हर 20 मिनट में 20 सेकंड के लिए 20 फीट दूर देखें। इससे आंखों की मांसपेशियों को आराम मिलता है और सूखापन दूर होता है।'
+    },
+    keyTakeaway: 'Every 20 minutes, look 20 feet away for 20 seconds; ensures regular blinking and muscular relaxation.',
+    ctaText: 'Read CVS Guide',
+    ctaLink: '/blog/computer-vision-syndrome-digital-eye-strain-prevention'
+  },
+  {
+    id: 'glaucoma-screening-faq',
+    category: 'glaucoma',
+    categoryLabel: 'Glaucoma Prevention',
+    question: {
+      en: 'Why is glaucoma called the silent thief of sight, and who needs annual screening?',
+      hi: 'ग्लूकोमा (काला मोतिया) को आंखों का मूक चोर क्यों कहा जाता है, और किसे जांच करानी चाहिए?'
+    },
+    answer: {
+      en: 'Glaucoma slowly damages the optic nerve, usually without pain or noticeable early symptoms, starting from peripheral side vision while central vision remains clear. Vision lost to glaucoma cannot be recovered, but early detection preserves your remaining sight. Annual screening is essential for individuals over 40, anyone with a family history of glaucoma, people with diabetes or hypertension, high minus glasses, or past steroid use.',
+      hi: 'काला मोतिया धीरे-धीरे बिना किसी दर्द के साइड की रोशनी छीन लेता है। खोई हुई रोशनी वापस नहीं आ सकती, लेकिन समय पर जांच से बची हुई रोशनी को सुरक्षित रखा जा सकता है। 40 वर्ष से अधिक उम्र और पारिवारिक इतिहास वाले लोगों को प्रतिवर्ष जांच अवश्य करानी चाहिए।'
+    },
+    keyTakeaway: 'Painless peripheral vision loss; yearly screening after 40 preserves sight before irreversible damage occurs.',
+    ctaText: 'Read Glaucoma Guide',
+    ctaLink: '/blog/glaucoma-symptoms-types-and-complications'
+  },
+  {
+    id: 'refractive-surgery-faq',
+    category: 'refractive',
+    categoryLabel: 'Freedom from Glasses',
+    question: {
+      en: 'Who is an eligible candidate for LASIK, Contoura Vision, or ICL surgery?',
+      hi: 'लेसिक (LASIK), कॉन्टूरा विजन या आईसीएल (ICL) सर्जरी के लिए कौन उपयुक्त उम्मीदवार हैं?'
+    },
+    answer: {
+      en: 'Suitable candidates must be 18 years or older, with a stable spectacle prescription for at least 1 year, and free of active eye infections or corneal disease (like keratoconus). A comprehensive pre-op evaluation—including corneal topography (Pentacam), pachymetry, dry eye assessment, and dilated retina check—determines whether Blade-Free LASIK, Contoura Vision, SMILE, PRK, or ICL is the safest personalized option for your corneal thickness and lifestyle.',
+      hi: '18 वर्ष से अधिक आयु, कम से कम 1 वर्ष से स्थिर चश्मे का नंबर, और स्वस्थ कॉर्निया वाले व्यक्ति लेसिक के लिए उपयुक्त होते हैं। कॉर्निया की मोटाई और मैपिंग जांच के आधार पर सबसे सुरक्षित तकनीक का चयन किया जाता है।'
+    },
+    keyTakeaway: 'Requires 18+ age, 1 year stable power, and detailed corneal topography/retina evaluation.',
+    ctaText: 'Explore Refractive Surgery',
+    ctaLink: '/blog/refractive-surgery-freedom-from-glasses-lasik-smile-icl'
+  },
+  {
+    id: 'lazy-eye-treatment-faq',
+    category: 'appointments',
+    categoryLabel: 'Pediatric Eye Care',
+    question: {
+      en: 'What is Amblyopia (lazy eye) in children and why must it be treated before age 7–8?',
+      hi: 'बच्चों में एम्ब्लियोपिया (लेजी आई) क्या है और 7–8 साल की उम्र से पहले इसका इलाज क्यों जरूरी है?'
+    },
+    answer: {
+      en: 'Amblyopia occurs when the brain and eye fail to establish proper visual pathways during early childhood due to unequal glasses power, squint, or pediatric cataract. Because the brain plastic development window closes around age 7 to 8, patching therapy (covering the stronger eye) and glasses must be started early to force the brain to develop the weaker eye. Every child should have an eye check before starting school.',
+      hi: 'बचपन में चश्मे का नंबर न पहचानने या भेंगेपन के कारण दिमाग कमजोर आंख से देखना बंद कर देता है। 7-8 साल की उम्र से पहले पैचिंग (अच्छी आंख को ढककर कमजोर आंख से देखने) द्वारा इसे पूरी तरह ठीक किया जा सकता है।'
+    },
+    keyTakeaway: 'Best treated before age 7–8 with full-time glasses and patching; pre-school eye screening is vital.',
+    ctaText: 'Read Eye Health Guide',
+    ctaLink: '/blog/dry-eye-lazy-eye-and-red-eye-guide'
+  },
+  {
+    id: 'red-eye-steroids-faq',
+    category: 'appointments',
+    categoryLabel: 'Medication Safety',
+    question: {
+      en: 'Why should you never purchase over-the-counter steroid eye drops for a red eye?',
+      hi: 'लाल आंख होने पर मेडिकल स्टोर से बिना डॉक्टर की सलाह के स्टेरॉयड ड्रॉप्स क्यों नहीं लेनी चाहिए?'
+    },
+    answer: {
+      en: 'Self-medicating a red eye with over-the-counter steroid eye drops is dangerous. If the red eye is caused by a fungal infection, herpes virus, or corneal scratch, steroids suppress the eye natural immune response, causing rapid corneal ulceration, fungal melting, severe steroid-induced glaucoma (high eye pressure), and early cataracts. Always consult an eye specialist before using any medicated drops.',
+      hi: 'केमिस्ट से बिना पर्ची के स्टेरॉयड आई ड्रॉप्स डालने से कॉर्निया में गहरा छाला (अल्सर), काला मोतिया और दृष्टि को स्थायी नुकसान हो सकता है। किसी भी लाल आंख पर केवल डॉक्टर की जांच के बाद ही दवा डालें।'
+    },
+    keyTakeaway: 'OTC steroid drops risk corneal ulcers, glaucoma, and irreversible sight loss; always consult an ophthalmologist.',
+    ctaText: 'Book Clinical Evaluation',
+    ctaLink: '/pre-book'
   }
 ];
 

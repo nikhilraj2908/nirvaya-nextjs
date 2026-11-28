@@ -4,6 +4,10 @@ import localBlogs from '@/data/blogs.json';
 import BlogDetailContent from '@/components/blog/BlogDetailContent';
 
 async function getBlogData(slug) {
+  const localMatch = localBlogs.find(
+    (b) => b.slug.toLowerCase() === slug.toLowerCase() || b.id === slug
+  );
+
   try {
     await connectDB();
     const blog = await Blog.findOne({
@@ -13,6 +17,7 @@ async function getBlogData(slug) {
     if (blog) {
       return {
         ...blog,
+        ...(localMatch || {}),
         _id: blog._id.toString()
       };
     }
@@ -21,10 +26,7 @@ async function getBlogData(slug) {
   }
 
   // Fallback to local JSON
-  const match = localBlogs.find(
-    (b) => b.slug.toLowerCase() === slug.toLowerCase() || b.id === slug
-  );
-  return match || null;
+  return localMatch || null;
 }
 
 export async function generateMetadata({ params }) {

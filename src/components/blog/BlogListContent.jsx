@@ -15,7 +15,6 @@ export default function BlogListContent() {
 
   useEffect(() => {
     let isMounted = true;
-    setLoading(true);
 
     Promise.all([
       getBlogs({
@@ -85,24 +84,31 @@ export default function BlogListContent() {
               {(categories.length > 0
                 ? categories
                 : [
-                    { name: 'All' },
-                    { name: 'Retina' },
-                    { name: 'Diabetic Eye Care' },
-                    { name: 'General Eye Health' }
+                    'All',
+                    'Retina & Vitrectomy',
+                    'Vision & Optics',
+                    'Glaucoma',
+                    'General Eye Health'
                   ]
-              ).map((cat) => (
-                <button
-                  key={cat.name}
-                  onClick={() => setSelectedCategory(cat.name)}
-                  className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
-                    selectedCategory === cat.name
-                      ? 'bg-[#0A1E3F] text-white shadow-sm'
-                      : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300 hover:bg-slate-50'
-                  }`}
-                >
-                  {cat.name} {cat.count !== undefined && `(${cat.count})`}
-                </button>
-              ))}
+              ).map((cat, idx) => {
+                const catName = typeof cat === 'string' ? cat : (cat?.name || String(cat || ''));
+                const count = typeof cat === 'object' && cat?.count !== undefined ? `(${cat.count})` : '';
+
+                return (
+                  <button
+                    key={catName || `cat-${idx}`}
+                    type="button"
+                    onClick={() => setSelectedCategory(catName)}
+                    className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+                      selectedCategory === catName
+                        ? 'bg-[#0A1E3F] text-white shadow-sm'
+                        : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300 hover:bg-slate-50'
+                    }`}
+                  >
+                    {catName} {count}
+                  </button>
+                );
+              })}
             </div>
 
             {/* Search Input */}
@@ -152,6 +158,7 @@ export default function BlogListContent() {
                     {/* Header Image or Category Banner */}
                     <div className="relative h-48 bg-[#0A1E3F] overflow-hidden">
                       {blog.coverImage ? (
+                        /* eslint-disable-next-line @next/next/no-img-element */
                         <img
                           src={blog.coverImage}
                           alt={blog.coverAlt || blog.title}

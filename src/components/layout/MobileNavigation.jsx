@@ -16,6 +16,7 @@ export default function MobileNavigation({
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
   }, []);
 
@@ -87,22 +88,40 @@ export default function MobileNavigation({
             if (hasChildren) {
               return (
                 <div key={item.label} className="border-b border-slate-100 py-0.5">
-                  <button
-                    type="button"
-                    onClick={() => toggleAccordion(item.label)}
-                    aria-expanded={isAccordionOpen}
-                    className="w-full flex items-center justify-between py-3 text-base font-semibold text-[#0A1E3F] hover:text-[#C59B27] transition-colors min-h-[44px] text-left cursor-pointer"
-                  >
-                    <span>{item.label}</span>
-                    <ChevronDown
-                      className={`w-5 h-5 text-slate-400 transition-transform duration-200 ${
-                        isAccordionOpen ? 'rotate-180 text-[#C59B27]' : ''
-                      }`}
-                    />
-                  </button>
+                  <div className="w-full flex items-center justify-between min-h-[44px]">
+                    <SafeLink
+                      href={item.href}
+                      onClick={onClose}
+                      className="flex-1 py-3 text-base font-semibold text-[#0A1E3F] hover:text-[#C59B27] transition-colors"
+                    >
+                      {item.label}
+                    </SafeLink>
+                    <button
+                      type="button"
+                      onClick={() => toggleAccordion(item.label)}
+                      aria-expanded={isAccordionOpen}
+                      aria-label={`Toggle ${item.label} submenu`}
+                      className="p-3 text-slate-400 hover:text-[#C59B27] transition-colors cursor-pointer min-w-[44px] min-h-[44px] flex items-center justify-center"
+                    >
+                      <ChevronDown
+                        className={`w-5 h-5 transition-transform duration-200 ${
+                          isAccordionOpen ? 'rotate-180 text-[#C59B27]' : ''
+                        }`}
+                      />
+                    </button>
+                  </div>
 
                   {isAccordionOpen && (
                     <div className="pl-2 pb-2 space-y-1 bg-slate-50/80 rounded-lg p-2 mt-1">
+                      {/* Direct Link to Main Page */}
+                      <SafeLink
+                        href={item.href}
+                        onClick={onClose}
+                        className="flex items-center justify-between py-2 px-2.5 rounded bg-white text-xs font-bold text-[#C59B27] border border-slate-200/60 shadow-2xs hover:text-[#0A1E3F] transition-colors"
+                      >
+                        <span>Explore All {item.label}</span>
+                        <span>→</span>
+                      </SafeLink>
                       {item.children.map((child) => (
                         <SafeLink
                           key={child.label}

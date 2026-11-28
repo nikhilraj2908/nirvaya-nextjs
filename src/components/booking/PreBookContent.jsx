@@ -77,7 +77,7 @@ export default function PreBookContent() {
     patientName: '',
     phone: '',
     email: '',
-    reason: '',
+    reason: querySpecialty ? `Consultation for ${querySpecialty}` : '',
     consent: true
   });
   const [submitting, setSubmitting] = useState(false);
@@ -179,6 +179,7 @@ export default function PreBookContent() {
   );
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchMonthAvailability(selectedDoctorId, currentMonth);
   }, [selectedDoctorId, currentMonth, fetchMonthAvailability]);
 
@@ -228,6 +229,7 @@ export default function PreBookContent() {
 
   useEffect(() => {
     if (selectedDate) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       fetchSlotsForDate(selectedDoctorId, selectedDate);
     } else {
       setSlots([]);
