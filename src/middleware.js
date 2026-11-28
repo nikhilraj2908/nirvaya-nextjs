@@ -22,6 +22,8 @@ export function middleware(request) {
     '/services',
     '/pre-book',
     '/book-appointment',
+    '/article',
+    '/articles',
     '/blog',
     '/blogs',
     '/faq',

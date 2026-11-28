@@ -56,7 +56,7 @@ export default function BlogDetailContent({ blog }) {
               The requested clinical article may have been relocated or updated.
             </p>
             <SafeLink
-              href="/blog"
+              href="/article"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0A1E3F] text-white text-xs font-bold hover:bg-[#16325C]"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -91,8 +91,8 @@ export default function BlogDetailContent({ blog }) {
                 Home
               </SafeLink>
               <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
-              <SafeLink href="/blog" className="hover:text-white transition-colors">
-                Knowledge Hub
+              <SafeLink href="/article" className="hover:text-white transition-colors">
+                Articles
               </SafeLink>
               <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
               <span className="text-[#DFBF64] font-semibold">{blog.category}</span>
@@ -454,7 +454,7 @@ export default function BlogDetailContent({ blog }) {
                     {relatedArticles.map((rel, idx) => (
                       <SafeLink
                         key={idx}
-                        href={`/blog/${rel.slug}`}
+                        href={`/article/${rel.slug}`}
                         className="group block p-2.5 rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-200 transition-all"
                       >
                         <div className="text-[11px] font-bold text-[#C59B27] mb-0.5">

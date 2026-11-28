@@ -42,7 +42,7 @@ export async function GET() {
         count: blogs.length,
         countLabel: `${blogs.length} Articles Published`,
         ctaText: 'Read Articles',
-        route: '/blog',
+        route: '/article',
         recentHighlights: blogs.slice(0, 3).map((b) => ({
           id: b.id,
           title: b.title,

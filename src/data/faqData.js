@@ -217,7 +217,7 @@ export const ALL_FAQS = [
     },
     keyTakeaway: 'Every 20 minutes, look 20 feet away for 20 seconds; ensures regular blinking and muscular relaxation.',
     ctaText: 'Read CVS Guide',
-    ctaLink: '/blog/computer-vision-syndrome-digital-eye-strain-prevention'
+    ctaLink: '/article/computer-vision-syndrome-digital-eye-strain-prevention'
   },
   {
     id: 'glaucoma-screening-faq',
@@ -233,7 +233,7 @@ export const ALL_FAQS = [
     },
     keyTakeaway: 'Painless peripheral vision loss; yearly screening after 40 preserves sight before irreversible damage occurs.',
     ctaText: 'Read Glaucoma Guide',
-    ctaLink: '/blog/glaucoma-symptoms-types-and-complications'
+    ctaLink: '/article/glaucoma-symptoms-types-and-complications'
   },
   {
     id: 'refractive-surgery-faq',
@@ -249,7 +249,7 @@ export const ALL_FAQS = [
     },
     keyTakeaway: 'Requires 18+ age, 1 year stable power, and detailed corneal topography/retina evaluation.',
     ctaText: 'Explore Refractive Surgery',
-    ctaLink: '/blog/refractive-surgery-freedom-from-glasses-lasik-smile-icl'
+    ctaLink: '/article/refractive-surgery-freedom-from-glasses-lasik-smile-icl'
   },
   {
     id: 'lazy-eye-treatment-faq',
@@ -265,7 +265,7 @@ export const ALL_FAQS = [
     },
     keyTakeaway: 'Best treated before age 7–8 with full-time glasses and patching; pre-school eye screening is vital.',
     ctaText: 'Read Eye Health Guide',
-    ctaLink: '/blog/dry-eye-lazy-eye-and-red-eye-guide'
+    ctaLink: '/article/dry-eye-lazy-eye-and-red-eye-guide'
   },
   {
     id: 'red-eye-steroids-faq',

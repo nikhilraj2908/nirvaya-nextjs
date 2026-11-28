@@ -489,34 +489,34 @@ export const SERVICES_DATA = {
       { label: 'Keratoconus', value: 'C3R Collagen Cross-Linking' },
       { label: 'Surface Surgery', value: 'Pterygium with Autograft' }
     ],
-    overview: 'The cornea is the crystal-clear dome at the front of your eye that focuses light onto the retina. Infections, injuries, ulcers, or structural conical bulging (keratoconus) distort vision and can cause scarring. Early medical intervention halts progressive damage and prevents the need for invasive corneal transplant surgery.',
+    overview: 'The cornea is the clear, dome-shaped window at the front of the eye. It protects the eye and helps focus light so you can see clearly. When the cornea gets infected, injured, scarred or loses its shape, vision becomes blurred. Most corneal problems can be treated well if seen early.',
     indications: [
       {
-        title: 'Keratoconus & Corneal Collagen Cross-Linking (C3R)',
-        desc: 'Progressive thinning and conical bulging of the cornea in adolescents and young adults. C3R UV-riboflavin treatment strengthens corneal collagen fibers, arresting disease progression.'
+        title: 'Keratoconus & Corneal Cross-Linking (C3R)',
+        desc: 'The cornea thins and bulges into a cone shape, causing blurred vision and changing glasses power. C3R strengthens the cornea with special vitamin drops and UV light to stop it from getting worse.'
       },
       {
-        title: 'Microbial Keratitis & Corneal Ulcers',
-        desc: 'Urgent treatment of bacterial, fungal, and viral infections with intensive fortified drops to prevent deep corneal melting and scarring.'
+        title: 'Corneal Ulcer (Keratitis) & Severe Infections',
+        desc: 'An infection of the cornea by bacteria, fungus, or virus, often following injury from dust, leaves, or contact lens use. Requires urgent medical treatment.'
       },
       {
-        title: 'Pterygium Excision with Conjunctival Autograft',
-        desc: 'Sutureless fibrin-glue pterygium surgery to remove fleshy growths over the cornea with minimal recurrence risk.'
+        title: 'Pterygium Removal with Tissue Graft',
+        desc: 'Removal of fleshy growths extending from the white of the eye onto the cornea, with a protective tissue autograft to prevent recurrence.'
       },
       {
-        title: 'Corneal Dystrophies & Recurrent Erosions',
-        desc: 'Specialized management of genetic basement membrane disorders and epithelial erosions.'
+        title: 'Corneal Injury, Foreign Body & Scratches',
+        desc: 'Painless, quick removal of dust, metal, or plant particles stuck in the eye, followed by protective bandage contact lens healing.'
       }
     ],
     emergencySigns: {
-      title: 'Emergency Signs of Corneal Ulcer / Severe Keratitis',
+      title: 'Symptoms of Corneal Problems (Seek Immediate Care)',
       signs: [
-        'Intense eye pain, foreign body sensation, and tearing',
-        'A visible white or greyish spot on the clear cornea',
-        'Extreme sensitivity to light (photophobia)',
-        'Severe redness with yellow or green discharge'
+        'Eye pain or a feeling that something is in the eye',
+        'A white spot on the black part of the eye with pain and redness',
+        'Sensitivity to light and blurred or hazy vision',
+        'Redness of the eye with watering or discharge'
       ],
-      note: 'Corneal ulcers can perforate within 48 hours without aggressive antimicrobial treatment. Never use OTC steroid drops!'
+      note: 'See an eye doctor the same day if you have an eye injury, a white spot with pain and redness, or sudden vision loss. Corneal infections can worsen within hours. Do not use steroid or home-remedy eye drops without a doctor\'s advice.'
     },
     clinicalWorkflow: [
       {

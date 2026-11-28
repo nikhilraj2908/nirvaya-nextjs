@@ -29,8 +29,8 @@ export default function KnowledgeHubSection() {
 
   const defaultSubOptions = en.knowledgeHub.subOptions.map((opt) => ({
     ...opt,
-    slug: opt.id === 'blogs' ? 'blog' : 'research',
-    route: opt.id === 'blogs' ? '/blog' : '/research'
+    slug: opt.id === 'blogs' ? 'article' : 'research',
+    route: opt.id === 'blogs' ? '/article' : '/research'
   }));
 
   const subOptions = hubData?.subOptions || defaultSubOptions;

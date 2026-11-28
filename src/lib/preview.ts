@@ -11,6 +11,8 @@ export const ALLOWED_PREVIEW_ROUTES: string[] = [
   '/services',
   '/pre-book',
   '/book-appointment',
+  '/article',
+  '/articles',
   '/blog',
   '/blogs',
   '/faq',

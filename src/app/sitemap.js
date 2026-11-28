@@ -49,7 +49,7 @@ export default async function sitemap() {
       priority: 0.95
     },
     {
-      url: `${BASE_URL}/blog`,
+      url: `${BASE_URL}/article`,
       lastModified: new Date(),
       changeFrequency: 'daily',
       priority: 0.85
@@ -74,7 +74,7 @@ export default async function sitemap() {
     const blogs = await Blog.find({ status: 'published' }).select('slug updatedAt createdAt').lean();
     if (blogs && blogs.length > 0) {
       blogRoutes = blogs.map((b) => ({
-        url: `${BASE_URL}/blog/${b.slug}`,
+        url: `${BASE_URL}/article/${b.slug}`,
         lastModified: b.updatedAt || b.createdAt || new Date(),
         changeFrequency: 'monthly',
         priority: 0.75
@@ -86,7 +86,7 @@ export default async function sitemap() {
 
   if (blogRoutes.length === 0 && localBlogs && localBlogs.length > 0) {
     blogRoutes = localBlogs.map((b) => ({
-      url: `${BASE_URL}/blog/${b.slug}`,
+      url: `${BASE_URL}/article/${b.slug}`,
       lastModified: b.updatedAt || b.publishedAt || new Date(),
       changeFrequency: 'monthly',
       priority: 0.75

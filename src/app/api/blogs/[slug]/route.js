@@ -23,7 +23,7 @@ export async function GET(req, { params }) {
     const seo = {
       metaTitle: `${blog.title} | Dr. Sandhya Gaur | Nirvaya Eyecare Bhopal`,
       metaDescription: blog.excerpt ? blog.excerpt.substring(0, 155) : '',
-      canonicalUrl: `https://nirvayaeyecare.com/blog/${blog.slug}`,
+      canonicalUrl: `https://nirvayaeyecare.com/article/${blog.slug}`,
       og: {
         title: blog.title,
         description: blog.excerpt,
@@ -55,7 +55,7 @@ export async function GET(req, { params }) {
         },
         mainEntityOfPage: {
           '@type': 'WebPage',
-          '@id': `https://nirvayaeyecare.com/blog/${blog.slug}`
+          '@id': `https://nirvayaeyecare.com/article/${blog.slug}`
         },
         keywords: Array.isArray(blog.tags) ? blog.tags.join(', ') : blog.tags
       }

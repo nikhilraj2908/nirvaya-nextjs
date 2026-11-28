@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
 
-export default function BlogsRedirectPage() {
-  redirect('/blog');
+export default function BlogsRedirect() {
+  redirect('/article');
 }

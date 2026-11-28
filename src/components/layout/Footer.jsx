@@ -167,7 +167,7 @@ export default function Footer() {
                 </SafeLink>
               </li>
               <li>
-                <SafeLink href="/blog" className="hover:text-[#DFBF64] transition-colors">
+                <SafeLink href="/article" className="hover:text-[#DFBF64] transition-colors">
                   Articles & Eye Guides
                 </SafeLink>
               </li>

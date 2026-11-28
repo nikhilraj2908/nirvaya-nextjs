@@ -58,10 +58,10 @@ export const NAVIGATION_ITEMS = [
   },
   {
     label: en.nav.knowledgeHub,
-    href: "/blog",
+    href: "/article",
     isDropdown: true,
     children: [
-      { label: "Articles & Patient Guides", href: "/blog", desc: "Evidence-based eye health guides & retina care blogs" },
+      { label: "Articles & Patient Guides", href: "/article", desc: "Evidence-based eye health guides & retina care articles" },
       { label: "Research Publications", href: "/research", desc: "18+ Peer-reviewed clinical papers by Dr Sandhya Gaur" }
     ]
   },

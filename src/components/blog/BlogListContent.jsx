@@ -196,7 +196,7 @@ export default function BlogListContent() {
                       </div>
 
                       <h2 className="text-xl font-heading font-bold text-[#0A1E3F] group-hover:text-[#C59B27] transition-colors leading-snug mb-3">
-                        <SafeLink href={`/blog/${blog.slug}`}>
+                        <SafeLink href={`/article/${blog.slug}`}>
                           {blog.title}
                         </SafeLink>
                       </h2>
@@ -217,7 +217,7 @@ export default function BlogListContent() {
                     </div>
 
                     <SafeLink
-                      href={`/blog/${blog.slug}`}
+                      href={`/article/${blog.slug}`}
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C59B27] group-hover:translate-x-0.5 transition-transform"
                     >
                       <span>Read Article</span>

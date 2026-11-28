@@ -3597,7 +3597,7 @@ export default function AdminPage() {
                           <td className="py-3.5 px-4 text-right">
                             <div className="flex items-center justify-end gap-2">
                               <SafeLink
-                                href={`/blog/${b.slug}`}
+                                href={`/article/${b.slug}`}
                                 target="_blank"
                                 className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors cursor-pointer"
                                 title="View on Site"
