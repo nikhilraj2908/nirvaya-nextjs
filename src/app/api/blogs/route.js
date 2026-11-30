@@ -15,6 +15,7 @@ export async function GET(req) {
 
   try {
     await connectDB();
+    await ensureDatabaseSeeded();
 
     const filter = {};
     if (status !== 'all') {
@@ -74,6 +75,7 @@ export async function GET(req) {
 export async function POST(req) {
   try {
     await connectDB();
+    await ensureDatabaseSeeded();
     const body = await req.json();
 
     const slug = body.slug || body.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');

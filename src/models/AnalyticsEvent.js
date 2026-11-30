@@ -1,7 +1,9 @@
 import mongoose from 'mongoose';
+import crypto from 'crypto';
 
 const analyticsEventSchema = new mongoose.Schema(
   {
+    id: { type: String, default: () => `evt-${crypto.randomUUID()}`, index: true },
     eventType: { type: String, required: true, index: true },
     sessionId: { type: String, required: true, index: true },
     path: { type: String, default: '/' },

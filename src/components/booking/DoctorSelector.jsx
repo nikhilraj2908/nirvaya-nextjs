@@ -1,7 +1,31 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Check, Award, Clock } from 'lucide-react';
+
+function DoctorAvatar({ doctor, isSelected, initials }) {
+  const [imgError, setImgError] = useState(false);
+  const src = doctor.image && !doctor.image.endsWith('.webp')
+    ? doctor.image
+    : '/assets/dr-sandhya-gaur-portrait.jpg';
+
+  if (imgError) {
+    return (
+      <span className={`text-xs font-bold tracking-wider ${isSelected ? 'text-[#DFBF64]' : 'text-[#0A1E3F]'}`}>
+        {initials}
+      </span>
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={doctor.name}
+      className="w-full h-full object-cover object-top"
+      onError={() => setImgError(true)}
+    />
+  );
+}
 
 export default function DoctorSelector({
   doctors = [],
@@ -92,20 +116,7 @@ export default function DoctorSelector({
                         : 'bg-slate-100 text-slate-700 border border-slate-200'
                     }`}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={
-                        doctor.image && !doctor.image.endsWith('.webp')
-                          ? doctor.image
-                          : '/assets/dr-sandhya-gaur-portrait.jpg'
-                      }
-                      alt={doctor.name}
-                      className="w-full h-full object-cover object-top"
-                      onError={(e) => {
-                        e.currentTarget.onerror = null;
-                        e.currentTarget.src = '/assets/dr-sandhya-gaur-portrait.jpg';
-                      }}
-                    />
+                    <DoctorAvatar doctor={doctor} isSelected={isSelected} initials={initials} />
                   </div>
                   {doctor.isDirector && (
                     <div className="absolute -bottom-1 -right-1 bg-[#DFBF64] text-[#0A1E3F] rounded-full p-0.5">

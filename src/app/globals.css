@@ -359,3 +359,126 @@ header.sticky {
     filter: none !important;
   }
 }
+
+/* ============================================================== */
+/* Clinical Article Content & Typography System                   */
+/* ============================================================== */
+.article-content,
+article.prose {
+  color: #334155;
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+@media (min-width: 640px) {
+  .article-content,
+  article.prose {
+    font-size: 1rem;
+  }
+}
+
+.article-content h2,
+article.prose h2 {
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0A1E3F;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid #E2E8F0;
+  line-height: 1.35;
+}
+
+@media (min-width: 640px) {
+  .article-content h2,
+  article.prose h2 {
+    font-size: 1.35rem;
+  }
+}
+
+.article-content h3,
+article.prose h3 {
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0A1E3F;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+@media (min-width: 640px) {
+  .article-content h3,
+  article.prose h3 {
+    font-size: 1.2rem;
+  }
+}
+
+/* Reset headings inside custom components like Question Cards and Alert Boxes */
+.not-prose h2,
+.not-prose h3 {
+  border-bottom: none !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.article-content p,
+article.prose p {
+  margin-top: 0.75rem;
+  margin-bottom: 1rem;
+  line-height: 1.75;
+  color: #334155;
+}
+
+.article-content ul,
+article.prose ul {
+  list-style-type: disc !important;
+  margin-top: 0.75rem !important;
+  margin-bottom: 1.5rem !important;
+  padding-left: 1.5rem !important;
+  color: #334155;
+}
+
+.article-content ol,
+article.prose ol {
+  list-style-type: decimal !important;
+  margin-top: 0.75rem !important;
+  margin-bottom: 1.5rem !important;
+  padding-left: 1.5rem !important;
+  color: #334155;
+}
+
+.article-content li,
+article.prose li {
+  margin-top: 0.4rem !important;
+  margin-bottom: 0.4rem !important;
+  padding-left: 0.35rem !important;
+  line-height: 1.65;
+}
+
+.article-content li::marker,
+article.prose li::marker {
+  color: #C59B27 !important;
+  font-weight: bold;
+}
+
+.article-content strong,
+article.prose strong {
+  font-weight: 700 !important;
+  color: #0A1E3F !important;
+}
+
+.article-content a,
+article.prose a {
+  color: #C59B27;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+
+.article-content a:hover,
+article.prose a:hover {
+  color: #0A1E3F;
+}

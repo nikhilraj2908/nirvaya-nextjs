@@ -224,6 +224,7 @@ export async function POST(req) {
     // 6. Record analytics conversion event
     try {
       await AnalyticsEvent.create({
+        id: `evt-${crypto.randomUUID()}`,
         eventType: 'appointment_booked',
         sessionId: sessionId || `anon_${crypto.randomUUID().substring(0, 8)}`,
         path: '/pre-book',

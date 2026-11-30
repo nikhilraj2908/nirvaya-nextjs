@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import connectDB from './db';
 import {
   Role,
@@ -17,12 +18,29 @@ import defaultSlotConfig from '../data/slot_config.json';
 
 let hasSeeded = false;
 
-export async function ensureDatabaseSeeded() {
-  if (hasSeeded) {
+export async function ensureDatabaseSeeded(force = false) {
+  if (hasSeeded && !force) {
     return { success: true, message: 'Already verified' };
   }
+
   try {
     await connectDB();
+
+    // Clean up any legacy analytics records with null id causing index conflicts
+    try {
+      await mongoose.connection.collection('analyticsevents').deleteMany({ id: null });
+    } catch (_) {}
+
+    // Always keep Blog collection strictly synchronized with the clinical documents
+    const allowedSlugs = defaultBlogs.map((b) => b.slug);
+    await Blog.deleteMany({ slug: { $nin: allowedSlugs } });
+    for (const b of defaultBlogs) {
+      await Blog.findOneAndUpdate(
+        { slug: b.slug },
+        { $set: b },
+        { upsert: true, returnDocument: 'after' }
+      );
+    }
 
     // 1. Roles
     const roleCount = await Role.countDocuments();
@@ -124,22 +142,6 @@ export async function ensureDatabaseSeeded() {
       console.log('[Seed] Slot configuration seeded.');
     }
 
-    // 5. Blogs
-    const blogCount = await Blog.countDocuments();
-    if (blogCount === 0) {
-      console.log('[Seed] Seeding clinical blogs...');
-      await Blog.insertMany(defaultBlogs);
-      console.log(`[Seed] ${defaultBlogs.length} clinical blogs seeded.`);
-    } else if (blogCount < defaultBlogs.length) {
-      console.log('[Seed] Syncing missing clinical blogs...');
-      for (const b of defaultBlogs) {
-        const exists = await Blog.findOne({ slug: b.slug });
-        if (!exists) {
-          await Blog.create(b);
-        }
-      }
-      console.log('[Seed] Clinical blogs synced.');
-    }
 
     // 6. Research Papers
     const paperCount = await ResearchPaper.countDocuments();

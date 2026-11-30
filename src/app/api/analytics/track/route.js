@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import crypto from 'crypto';
 import connectDB from '@/lib/db';
 import { AnalyticsEvent, Session } from '@/models';
 
@@ -13,6 +14,7 @@ export async function POST(req) {
     }
 
     await AnalyticsEvent.create({
+      id: `evt-${crypto.randomUUID()}`,
       eventType,
       sessionId,
       path,
@@ -30,7 +32,7 @@ export async function POST(req) {
         $setOnInsert: { firstPath: path, referrer },
         $inc: { pageViews: 1 }
       },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: 'after' }
     );
 
     return NextResponse.json({ success: true, recorded: true });
