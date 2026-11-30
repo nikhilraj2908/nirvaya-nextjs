@@ -15,7 +15,12 @@ import defaultBlogs from '../data/blogs.json';
 import defaultPapers from '../data/research_papers.json';
 import defaultSlotConfig from '../data/slot_config.json';
 
+let hasSeeded = false;
+
 export async function ensureDatabaseSeeded() {
+  if (hasSeeded) {
+    return { success: true, message: 'Already verified' };
+  }
   try {
     await connectDB();
 
@@ -144,6 +149,7 @@ export async function ensureDatabaseSeeded() {
       console.log(`[Seed] ${defaultPapers.length} research papers seeded.`);
     }
 
+    hasSeeded = true;
     return { success: true, message: 'Database verified / seeded' };
   } catch (err) {
     console.warn('[Seed] Note: Seed check failed (or Atlas connecting in fallback):', err.message);

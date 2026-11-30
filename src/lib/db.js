@@ -1,11 +1,13 @@
 import mongoose from 'mongoose';
 import dns from 'dns';
 
-// Configure public DNS resolvers to handle Atlas SRV query resolution reliably on Windows
-try {
-  dns.setServers(['8.8.8.8', '1.1.1.1', '8.8.4.4']);
-} catch (e) {
-  // Ignore in environments where setServers is restricted
+// Configure public DNS resolvers to handle Atlas SRV query resolution reliably on Windows dev
+if (!process.env.VERCEL && process.env.NODE_ENV !== 'production') {
+  try {
+    dns.setServers(['8.8.8.8', '1.1.1.1', '8.8.4.4']);
+  } catch (e) {
+    // Ignore in environments where setServers is restricted
+  }
 }
 
 const DEFAULT_URI = 'mongodb+srv://nikhilraj2908_db_user:tsHx1KDY6cmj5joj@cluster0.tv1giow.mongodb.net/nirvaya_db?retryWrites=true&w=majority&appName=Cluster0';
@@ -16,6 +18,12 @@ const RAW_MONGODB_URI = process.env.MONGODB_URI || DEFAULT_URI;
  * This resolves Windows & ISP DNS issues where SRV queries fail with querySrv ECONNREFUSED.
  */
 async function resolveAtlasUri(uri) {
+  // On Vercel or Linux serverless, standard system DNS resolves SRV in milliseconds.
+  // Custom public DNS resolver is only used in local Windows dev to overcome ISP SRV blocks.
+  if (process.env.VERCEL || process.env.NODE_ENV === 'production') {
+    return uri;
+  }
+
   if (!uri || !uri.startsWith('mongodb+srv://')) {
     return uri;
   }
@@ -90,7 +98,9 @@ export async function connectDB() {
   if (!cached.promise) {
     const opts = {
       bufferCommands: false,
-      serverSelectionTimeoutMS: 15000
+      serverSelectionTimeoutMS: 3000, // Fail fast in 3s so Vercel never hangs for 15s if Atlas is unreachable
+      connectTimeoutMS: 5000,
+      maxPoolSize: 10
     };
 
     cached.promise = (async () => {

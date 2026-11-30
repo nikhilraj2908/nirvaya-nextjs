@@ -2,6 +2,8 @@ import { getServiceBySlug, SERVICES_DATA, ALL_SERVICES } from '@/data/servicesDa
 import ServiceDetailContent from '@/components/services/ServiceDetailContent';
 import { CLINIC_INFO } from '@/data/siteData';
 
+export const revalidate = 300; // Cache on Vercel Edge CDN for 5 minutes
+
 export function generateStaticParams() {
   return Object.keys(SERVICES_DATA).map((slug) => ({
     slug

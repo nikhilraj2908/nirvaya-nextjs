@@ -15,7 +15,6 @@ export async function GET(req) {
 
   try {
     await connectDB();
-    await ensureDatabaseSeeded();
 
     const filter = {};
     if (status !== 'all') {

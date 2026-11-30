@@ -17,13 +17,18 @@ export function usePageTracking() {
   useEffect(() => {
     if (IS_PREVIEW) return;
 
-    // 1. Internal CRP Analytics
-    trackEvent('page_view', {
-      pathname,
-      search: typeof window !== 'undefined' ? window.location.search : ''
-    });
+    // Defer telemetry execution so it does not block navigation or asset loading
+    const timer = setTimeout(() => {
+      // 1. Internal CRP Analytics
+      trackEvent('page_view', {
+        pathname,
+        search: typeof window !== 'undefined' ? window.location.search : ''
+      }).catch(() => {});
 
-    // 2. Google Analytics 4 (GA4) Page View
-    gaPageview(pathname);
+      // 2. Google Analytics 4 (GA4) Page View
+      gaPageview(pathname);
+    }, 150);
+
+    return () => clearTimeout(timer);
   }, [pathname]);
 }

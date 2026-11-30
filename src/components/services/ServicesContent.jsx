@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import SafeLink from '@/components/common/SafeLink';
 import Container from '@/components/common/Container';
 import { SPECIALTIES, CLINIC_INFO } from '@/data/siteData';
@@ -192,13 +193,13 @@ export default function ServicesContent() {
                   >
                     <div>
                       {/* Clinical Image Header */}
-                      <div className="relative h-48 w-full bg-slate-100 overflow-hidden shrink-0">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
+                      <div className="relative h-48 w-full bg-slate-900 overflow-hidden shrink-0">
+                        <Image
                           src={spec.image || '/images/specialties/retina-vitre.jpg'}
                           alt={spec.title}
-                          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                          loading="lazy"
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#061226]/75 via-[#061226]/20 to-transparent pointer-events-none" />
 

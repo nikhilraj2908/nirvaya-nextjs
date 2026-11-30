@@ -1,6 +1,8 @@
 import ServicesContent from '@/components/services/ServicesContent';
 import { CLINIC_INFO, SPECIALTIES } from '@/data/siteData';
 
+export const revalidate = 300; // Cache on Vercel Edge CDN for 5 minutes
+
 export const metadata = {
   title: 'Eye Care Services & Retina Surgery in Bhopal | Nirvaya Eyecare',
   description:

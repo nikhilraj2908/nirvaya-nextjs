@@ -3,6 +3,14 @@ import { Blog } from '@/models';
 import localBlogs from '@/data/blogs.json';
 import BlogDetailContent from '@/components/blog/BlogDetailContent';
 
+export const revalidate = 60; // Cache on Vercel Edge CDN with ISR
+
+export function generateStaticParams() {
+  return localBlogs.map((b) => ({
+    slug: b.slug
+  }));
+}
+
 async function getArticleData(slug) {
   const localMatch = localBlogs.find(
     (b) => b.slug.toLowerCase() === slug.toLowerCase() || b.id === slug

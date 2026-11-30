@@ -6,14 +6,23 @@ import { Search, Clock, ArrowRight, User, BookOpen, FileText } from 'lucide-reac
 import Container from '@/components/common/Container';
 import { getBlogs, getBlogCategories } from '@/services/api';
 
-export default function BlogListContent() {
-  const [blogs, setBlogs] = useState([]);
-  const [categories, setCategories] = useState([]);
+export default function BlogListContent({ initialBlogs = [], initialCategories = [] }) {
+  const [blogs, setBlogs] = useState(initialBlogs);
+  const [categories, setCategories] = useState(
+    initialCategories.length > 0
+      ? initialCategories
+      : ['All', 'Retina & Vitrectomy', 'Vision & Optics', 'Glaucoma', 'General Eye Health']
+  );
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(initialBlogs.length === 0);
 
   useEffect(() => {
+    // Skip redundant client fetch if initial pre-rendered articles exist and filters are default
+    if (initialBlogs.length > 0 && selectedCategory === 'All' && !searchQuery.trim()) {
+      return;
+    }
+
     let isMounted = true;
 
     Promise.all([
@@ -42,7 +51,7 @@ export default function BlogListContent() {
     return () => {
       isMounted = false;
     };
-  }, [selectedCategory, searchQuery]);
+  }, [selectedCategory, searchQuery, initialBlogs.length]);
 
   return (
     <div className="min-h-screen bg-[#F8FAFC]">
@@ -98,7 +107,10 @@ export default function BlogListContent() {
                   <button
                     key={catName || `cat-${idx}`}
                     type="button"
-                    onClick={() => setSelectedCategory(catName)}
+                    onClick={() => {
+                      setSelectedCategory(catName);
+                      setLoading(true);
+                    }}
                     className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                       selectedCategory === catName
                         ? 'bg-[#0A1E3F] text-white shadow-sm'
@@ -118,7 +130,10 @@ export default function BlogListContent() {
                 type="text"
                 placeholder="Search articles..."
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setLoading(true);
+                }}
                 className="w-full pl-10 pr-4 py-2 bg-white text-sm border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[#C59B27] focus:border-transparent text-slate-800 placeholder-slate-400"
               />
             </div>
@@ -141,6 +156,7 @@ export default function BlogListContent() {
                 onClick={() => {
                   setSelectedCategory('All');
                   setSearchQuery('');
+                  setLoading(true);
                 }}
                 className="mt-4 px-4 py-2 bg-[#0A1E3F] text-white text-xs font-bold rounded-lg hover:bg-[#16325C]"
               >
@@ -163,6 +179,7 @@ export default function BlogListContent() {
                           src={blog.coverImage}
                           alt={blog.coverAlt || blog.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
+                          loading="lazy"
                           onError={(e) => {
                             e.currentTarget.style.display = 'none';
                           }}
