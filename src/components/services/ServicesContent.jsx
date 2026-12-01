@@ -21,17 +21,17 @@ export default function ServicesContent() {
 
   const categories = [
     'All',
-    'Surgical Retina',
-    'Medical Retina',
-    'Refractive & Cornea',
+    'Retina & Vitreous',
+    'Cornea & Refractive Surgery',
     'Cataract & Glaucoma',
-    'Pediatric & Preventive'
+    'Pediatric & General Eye Care',
+    'Uveitis & Ocular Inflammation'
   ];
 
   const filtered = SPECIALTIES.filter((spec) => {
     const matchesCategory =
       selectedFilter === 'All' ||
-      spec.category.toLowerCase().includes(selectedFilter.toLowerCase());
+      spec.category.toLowerCase() === selectedFilter.toLowerCase();
 
     const query = searchQuery.trim().toLowerCase();
     const matchesSearch =
@@ -101,12 +101,12 @@ export default function ServicesContent() {
           {/* Controls Bar: Category Chips + Search Bar */}
           <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs mb-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
             {/* Category Filter Chips */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
+            <div className="flex flex-wrap items-center gap-1.5 pb-1 md:pb-0">
               {categories.map((cat) => {
                 const count =
                   cat === 'All'
                     ? SPECIALTIES.length
-                    : SPECIALTIES.filter((s) => s.category.toLowerCase().includes(cat.toLowerCase())).length;
+                    : SPECIALTIES.filter((s) => s.category.toLowerCase() === cat.toLowerCase()).length;
 
                 return (
                   <button
@@ -195,7 +195,7 @@ export default function ServicesContent() {
                       {/* Clinical Image Header */}
                       <div className="relative h-48 w-full bg-slate-900 overflow-hidden shrink-0">
                         <Image
-                          src={spec.image || '/images/specialties/retina-vitre.jpg'}
+                          src={spec.image || '/images/specialties/vitreoretinal-surgery.jpg'}
                           alt={spec.title}
                           fill
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -209,7 +209,7 @@ export default function ServicesContent() {
                             {spec.category}
                           </span>
                           <span className="text-[10px] font-semibold text-white bg-[#C59B27] px-2.5 py-1 rounded-full shadow-xs">
-                            {spec.badge}
+                            {spec.secondaryLabel || spec.badge}
                           </span>
                         </div>
                       </div>

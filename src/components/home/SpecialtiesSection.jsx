@@ -80,7 +80,7 @@ export default function SpecialtiesSection({ currentLang = 'en' }) {
                       {spec.category}
                     </span>
                     <span className="text-[10px] font-semibold text-white bg-[#C59B27] px-2 py-0.5 rounded-full shadow-xs">
-                      {spec.badge}
+                      {spec.secondaryLabel || spec.badge}
                     </span>
                   </div>
                 </div>

@@ -209,7 +209,7 @@ export default function BlogDetailContent({ blog }) {
                 <div className="relative overflow-hidden rounded-3xl border border-white/20 bg-slate-900 shadow-2xl aspect-[16/10] group">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={blog.coverImage || '/images/specialties/retina-vitre.jpg'}
+                    src={blog.coverImage || '/images/specialties/vitreoretinal-surgery.jpg'}
                     alt={blog.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
@@ -598,7 +598,7 @@ export default function BlogDetailContent({ blog }) {
                     <div className="relative aspect-[16/9] overflow-hidden bg-slate-100">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={rel.coverImage || '/images/specialties/retina-vitre.jpg'}
+                        src={rel.coverImage || '/images/specialties/vitreoretinal-surgery.jpg'}
                         alt={rel.title}
                         className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                         loading="lazy"

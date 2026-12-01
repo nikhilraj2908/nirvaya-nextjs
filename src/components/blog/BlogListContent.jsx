@@ -1,44 +1,40 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import SafeLink from '@/components/common/SafeLink';
 import { Search, Clock, ArrowRight, User, BookOpen, FileText } from 'lucide-react';
 import Container from '@/components/common/Container';
 import { getBlogs, getBlogCategories } from '@/services/api';
 
 export default function BlogListContent({ initialBlogs = [], initialCategories = [] }) {
-  const [blogs, setBlogs] = useState(initialBlogs);
+  const [allBlogs, setAllBlogs] = useState(initialBlogs);
   const [categories, setCategories] = useState(
     initialCategories.length > 0
       ? initialCategories
-      : ['All', 'Retina & Vitrectomy', 'Vision & Optics', 'Glaucoma', 'General Eye Health']
+      : ['All', ...Array.from(new Set(initialBlogs.map((b) => b.category).filter(Boolean)))]
   );
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(initialBlogs.length === 0);
 
+  // Only fetch from API if initial pre-rendered articles were not provided
   useEffect(() => {
-    // Skip redundant client fetch if initial pre-rendered articles exist and filters are default
-    if (initialBlogs.length > 0 && selectedCategory === 'All' && !searchQuery.trim()) {
-      return;
-    }
+    if (initialBlogs.length > 0) return;
 
     let isMounted = true;
 
-    Promise.all([
-      getBlogs({
-        category: selectedCategory !== 'All' ? selectedCategory : '',
-        search: searchQuery
-      }),
-      getBlogCategories()
-    ])
+    Promise.all([getBlogs({}), getBlogCategories()])
       .then(([blogsRes, catsRes]) => {
         if (!isMounted) return;
         if (blogsRes && blogsRes.success) {
-          setBlogs(blogsRes.blogs || []);
+          const fetched = blogsRes.blogs || [];
+          setAllBlogs(fetched);
+          if (!(catsRes && catsRes.success && catsRes.categories?.length)) {
+            setCategories(['All', ...Array.from(new Set(fetched.map((b) => b.category).filter(Boolean)))]);
+          }
         }
-        if (catsRes && catsRes.success) {
-          setCategories(catsRes.categories || []);
+        if (catsRes && catsRes.success && catsRes.categories?.length) {
+          setCategories(catsRes.categories);
         }
       })
       .catch((err) => {
@@ -51,7 +47,25 @@ export default function BlogListContent({ initialBlogs = [], initialCategories =
     return () => {
       isMounted = false;
     };
-  }, [selectedCategory, searchQuery, initialBlogs.length]);
+  }, [initialBlogs.length]);
+
+  const blogs = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    return allBlogs.filter((blog) => {
+      const matchesCategory =
+        selectedCategory === 'All' ||
+        (blog.category && blog.category.toLowerCase() === selectedCategory.toLowerCase());
+
+      const matchesSearch =
+        !query ||
+        (blog.title && blog.title.toLowerCase().includes(query)) ||
+        (blog.excerpt && blog.excerpt.toLowerCase().includes(query)) ||
+        (blog.category && blog.category.toLowerCase().includes(query)) ||
+        (Array.isArray(blog.tags) && blog.tags.some((t) => t.toLowerCase().includes(query)));
+
+      return matchesCategory && matchesSearch;
+    });
+  }, [allBlogs, selectedCategory, searchQuery]);
 
   return (
     <div className="min-h-screen bg-[#F8FAFC]">
@@ -89,15 +103,12 @@ export default function BlogListContent({ initialBlogs = [], initialCategories =
           {/* Controls: Search & Category Chips */}
           <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-10 pb-6 border-b border-slate-200">
             {/* Category Filter Chips */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-none">
+            <div className="flex flex-wrap items-center gap-2 pb-2 md:pb-0">
               {(categories.length > 0
                 ? categories
                 : [
                     'All',
-                    'Retina & Vitrectomy',
-                    'Vision & Optics',
-                    'Glaucoma',
-                    'General Eye Health'
+                    ...Array.from(new Set(allBlogs.map((b) => b.category).filter(Boolean)))
                   ]
               ).map((cat, idx) => {
                 const catName = typeof cat === 'string' ? cat : (cat?.name || String(cat || ''));
@@ -107,10 +118,7 @@ export default function BlogListContent({ initialBlogs = [], initialCategories =
                   <button
                     key={catName || `cat-${idx}`}
                     type="button"
-                    onClick={() => {
-                      setSelectedCategory(catName);
-                      setLoading(true);
-                    }}
+                    onClick={() => setSelectedCategory(catName)}
                     className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                       selectedCategory === catName
                         ? 'bg-[#0A1E3F] text-white shadow-sm'
@@ -130,10 +138,7 @@ export default function BlogListContent({ initialBlogs = [], initialCategories =
                 type="text"
                 placeholder="Search articles..."
                 value={searchQuery}
-                onChange={(e) => {
-                  setSearchQuery(e.target.value);
-                  setLoading(true);
-                }}
+                onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-10 pr-4 py-2 bg-white text-sm border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[#C59B27] focus:border-transparent text-slate-800 placeholder-slate-400"
               />
             </div>
@@ -156,7 +161,6 @@ export default function BlogListContent({ initialBlogs = [], initialCategories =
                 onClick={() => {
                   setSelectedCategory('All');
                   setSearchQuery('');
-                  setLoading(true);
                 }}
                 className="mt-4 px-4 py-2 bg-[#0A1E3F] text-white text-xs font-bold rounded-lg hover:bg-[#16325C]"
               >

@@ -123,7 +123,7 @@ export default function Footer() {
               <li>
                 <SafeLink href="/services#services-uveitis" className="hover:text-[#DFBF64] transition-colors flex items-center gap-1.5">
                   <ChevronRight className="w-3 h-3 text-[#DFBF64]" />
-                  Uveitis & Ocular Immunology
+                  Uveitis & Ocular Inflammation
                 </SafeLink>
               </li>
               <li>

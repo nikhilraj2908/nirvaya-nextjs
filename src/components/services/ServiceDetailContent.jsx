@@ -82,6 +82,11 @@ export default function ServiceDetailContent({ service }) {
                   <ShieldCheck className="w-3.5 h-3.5" />
                   <span>{service.category}</span>
                 </span>
+                {service.secondaryLabel && (
+                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#C59B27] text-white shadow-xs">
+                    {service.secondaryLabel}
+                  </span>
+                )}
                 <span className="text-xs font-semibold px-3 py-1 rounded-full bg-white/10 text-slate-200 border border-white/15">
                   {service.badge}
                 </span>

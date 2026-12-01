@@ -10,10 +10,11 @@ export const SERVICES_DATA = {
     id: 'services-lasers',
     title: 'Retinal Laser Procedures & Barrage Laser',
     shortTitle: 'Retinal Laser Procedures',
-    category: 'Medical Retina',
+    category: 'Retina & Vitreous',
+    secondaryLabel: 'Medical Retina',
     badge: 'Outpatient Laser',
     badgeColor: 'gold',
-    image: '/images/specialties/diabetic-eyecare.jpg',
+    image: '/images/specialties/retinal-lasers.jpg',
     metaTitle: 'Retinal Laser Procedures & Barrage Laser in Bhopal | Nirvaya Eyecare',
     metaDescription: 'Advanced outpatient retinal laser therapy by Dr Sandhya Gaur (MD AIIMS) for retinal tears, diabetic retinopathy, lattice degeneration and vein occlusion in Bhopal.',
     preBookValue: 'Retinal Laser Procedures',
@@ -109,10 +110,11 @@ export const SERVICES_DATA = {
     id: 'services-vitreoretinal',
     title: 'Vitreoretinal Surgery (25G & 27G Vitrectomy)',
     shortTitle: 'Vitreoretinal Surgery',
-    category: 'Surgical Retina',
+    category: 'Retina & Vitreous',
+    secondaryLabel: 'Surgical Retina',
     badge: 'Core Surgical Specialty',
     badgeColor: 'gold',
-    image: '/images/specialties/retina-vitre.jpg',
+    image: '/images/specialties/vitreoretinal-surgery.jpg',
     metaTitle: 'Vitreoretinal Surgery & Vitrectomy in Bhopal | Nirvaya Eyecare',
     metaDescription: 'Advanced sutureless 25G/27G vitrectomy for retinal detachment, macular hole, diabetic bleeding and trauma by AIIMS-trained surgeon Dr Sandhya Gaur in Bhopal.',
     preBookValue: 'Vitreoretinal Surgery',
@@ -202,7 +204,7 @@ export const SERVICES_DATA = {
     id: 'services-refractive',
     title: 'Refractive Surgery (Blade-Free LASIK, Contoura, PRK & ICL)',
     shortTitle: 'Refractive Surgery & LASIK',
-    category: 'Refractive & Cornea',
+    category: 'Cornea & Refractive Surgery',
     badge: 'Freedom from Glasses',
     badgeColor: 'gold',
     image: '/images/specialties/refractive-lasik.jpg',
@@ -295,10 +297,11 @@ export const SERVICES_DATA = {
     id: 'services-injections',
     title: 'Intravitreal Injections (Anti-VEGF & Steroids)',
     shortTitle: 'Intravitreal Injections',
-    category: 'Medical Retina',
+    category: 'Retina & Vitreous',
+    secondaryLabel: 'Medical Retina',
     badge: 'Targeted Pharmacotherapy',
     badgeColor: 'navy',
-    image: '/images/specialties/anti-vegf.jpg',
+    image: '/images/specialties/intravitreal-injections.jpg',
     metaTitle: 'Anti-VEGF & Intravitreal Injections in Bhopal | Nirvaya Eyecare',
     metaDescription: 'Targeted anti-VEGF (Ranibizumab, Aflibercept, Brolucizumab) and steroid implants for wet AMD and diabetic edema by Dr Sandhya Gaur in Bhopal.',
     preBookValue: 'Intravitreal Injections',
@@ -474,7 +477,7 @@ export const SERVICES_DATA = {
     id: 'services-cornea',
     title: 'Cornea & Corneal Disorders (Keratoconus, Infections & Trauma)',
     shortTitle: 'Cornea Services',
-    category: 'Refractive & Cornea',
+    category: 'Cornea & Refractive Surgery',
     badge: 'Anterior Segment',
     badgeColor: 'blue',
     image: '/images/specialties/cornea-services.jpg',
@@ -558,43 +561,39 @@ export const SERVICES_DATA = {
     ]
   },
 
-  'dry-eye-and-pediatric': {
-    slug: 'dry-eye-and-pediatric',
+  'dry-eye-care': {
+    slug: 'dry-eye-care',
     id: 'services-dry-eye',
-    title: 'Dry Eye, Red Eye & Pediatric Amblyopia (Lazy Eye)',
-    shortTitle: 'Dry Eye & Pediatric Amblyopia',
-    category: 'Pediatric & Preventive',
-    badge: 'Surface & Pediatric Care',
+    title: 'Dry Eye & Red Eye Care',
+    shortTitle: 'Dry Eye & Red Eye Care',
+    category: 'Pediatric & General Eye Care',
+    badge: 'Ocular Surface Care',
     badgeColor: 'blue',
-    image: '/images/specialties/dry-eye-pediatric.jpg',
-    metaTitle: 'Dry Eye & Pediatric Amblyopia Specialist in Bhopal | Nirvaya Eyecare',
-    metaDescription: 'Relieve chronic dry eyes, treat red eye safely without steroids, and reverse pediatric lazy eye (Amblyopia) before age 8 with Dr Sandhya Gaur in Bhopal.',
-    preBookValue: 'Dry Eye & Pediatric Eye Care',
-    preBookButtonText: 'Pre-book a Slot for Dry Eye & Pediatric Care',
-    heroLead: 'Specialized ocular surface therapy for chronic dry eye and evidence-based occlusion therapy for children with Amblyopia (Lazy Eye).',
+    image: '/images/specialties/dry-eye-care.jpg',
+    metaTitle: 'Dry Eye & Red Eye Specialist in Bhopal | Nirvaya Eyecare',
+    metaDescription: 'Relieve chronic dry eyes, MGD and treat red eye safely without steroids with Dr Sandhya Gaur in Bhopal.',
+    preBookValue: 'Dry Eye & Red Eye Care',
+    preBookButtonText: 'Pre-book a Slot for Dry Eye Care',
+    heroLead: 'Specialized ocular surface therapy for chronic dry eye, meibomian gland dysfunction (MGD), and safe, zero-steroid red eye management.',
     quickStats: [
       { label: 'Dry Eye Diagnosis', value: 'TBUT & Schirmer Tear Testing' },
-      { label: 'Amblyopia Window', value: 'Critical Treatment Before Age 7–8' },
       { label: 'Red Eye Protocol', value: 'Zero-Steroid Safe Management' },
-      { label: 'Pediatric Checkup', value: 'Gentle, Child-Friendly Clinic' }
+      { label: 'Therapy Options', value: 'Thermal Lid Care & Punctal Plugs' },
+      { label: 'Specialist Care', value: 'Comprehensive Slit-Lamp Exam' }
     ],
-    overview: 'Dry eye occurs when tear production is insufficient or tears evaporate too rapidly due to meibomian gland dysfunction. In children, unequal refractive power or misalignment can lead to Amblyopia (Lazy Eye), where the brain suppresses input from one eye. If caught early before age 7 to 8, Amblyopia can be completely reversed.',
+    overview: 'Dry eye occurs when tear production is insufficient or tears evaporate too rapidly due to meibomian gland dysfunction. Proper slit-lamp evaluation distinguishes dry eye from allergic or infective red eye so patients receive targeted lubrication and inflammation control without unsafe over-the-counter steroid drops.',
     indications: [
       {
         title: 'Evaporative Dry Eye & Meibomian Gland Dysfunction (MGD)',
         desc: 'Blocked oil glands on the eyelid margins causing rapid tear film evaporation, burning, and morning grittiness. Treated with thermal expression, lid hygiene, and preservative-free lubricants.'
       },
       {
-        title: 'Pediatric Amblyopia (Lazy Eye) Occlusion Therapy',
-        desc: 'Prescribing exact corrective spectacles and structured patching (occlusion therapy) of the stronger eye to force the brain to develop crisp vision in the amblyopic eye.'
-      },
-      {
         title: 'Allergic Conjunctivitis & Safe Red Eye Care',
         desc: 'Eliminating itchy, red, watery eyes using safe mast-cell stabilizers and non-steroidal antihistamine drops, strictly avoiding blinding steroid abuse.'
       },
       {
-        title: 'Pediatric Squint (Strabismus) Evaluation',
-        desc: 'Early identification of inward or outward eye turns in infants and children to preserve binocular depth perception.'
+        title: 'Subconjunctival Haemorrhage & Infective Eye Flu',
+        desc: 'Prompt differentiation between mild viral conjunctivitis, harmless surface bleeds, and sight-threatening corneal ulcers.'
       }
     ],
     emergencySigns: {
@@ -615,13 +614,13 @@ export const SERVICES_DATA = {
       },
       {
         step: '02',
-        title: 'Cycloplegic Refraction for Children',
-        desc: 'Dilating drops relax the child’s powerful focusing muscles to reveal the true glasses prescription.'
+        title: 'Slit-Lamp Ocular Surface & Eyelid Evaluation',
+        desc: 'Checks meibomian gland openings, allergic papillae, and corneal staining.'
       },
       {
         step: '03',
-        title: 'Structured Patching & Visual Stimulation',
-        desc: 'Careful calibration of daily patching hours with fun visual exercises and monthly progress tracking.'
+        title: 'Safe Anti-Inflammatory & Lid Hygiene Protocol',
+        desc: 'Targeted preservative-free drops, warm compresses, and safe antihistamine relief.'
       },
       {
         step: '04',
@@ -630,10 +629,99 @@ export const SERVICES_DATA = {
       }
     ],
     whoShouldGetChecked: [
+      'Computer workers experiencing chronic gritty, burning eyes',
+      'Patients suffering from recurrent red, itchy seasonal eye allergies',
+      'Contact lens users with dryness or lens intolerance',
+      'Anyone experiencing red eye with pain, discharge, or light sensitivity'
+    ],
+    faqs: [
+      {
+        q: 'Why do my dry eyes water so much?',
+        a: 'When the eye surface becomes dry and irritated, the brain sends an emergency signal to produce reflex tears. These reflex tears are mostly water and lack protective oils, so they spill over without lubricating the eye.'
+      },
+      {
+        q: 'Are over-the-counter red eye drops safe?',
+        a: 'Many pharmacy red eye drops contain hidden steroids that can worsen infections and silently trigger glaucoma or cataracts. Always get a red eye examined before using medicated drops.'
+      }
+    ]
+  },
+
+  'pediatric-amblyopia': {
+    slug: 'pediatric-amblyopia',
+    id: 'services-amblyopia',
+    title: 'Pediatric Amblyopia (Lazy Eye) & Squint Care',
+    shortTitle: 'Pediatric Amblyopia (Lazy Eye)',
+    category: 'Pediatric & General Eye Care',
+    badge: 'Pediatric Eye Care',
+    badgeColor: 'gold',
+    image: '/images/specialties/pediatric-amblyopia.jpg',
+    metaTitle: 'Pediatric Lazy Eye (Amblyopia) Specialist in Bhopal | Nirvaya Eyecare',
+    metaDescription: 'Early preschool screening, cycloplegic refraction, and occlusion therapy to reverse pediatric lazy eye (Amblyopia) before age 7–8 with Dr Sandhya Gaur in Bhopal.',
+    preBookValue: 'Pediatric Amblyopia (Lazy Eye)',
+    preBookButtonText: 'Pre-book a Slot for Pediatric Eye Check-up',
+    heroLead: 'Evidence-based occlusion therapy, cycloplegic refraction, and childhood squint evaluation to permanently reverse Amblyopia (Lazy Eye) before age 7–8.',
+    quickStats: [
+      { label: 'Amblyopia Window', value: 'Critical Treatment Before Age 7–8' },
+      { label: 'Refraction Method', value: 'Accurate Cycloplegic Refraction' },
+      { label: 'Core Therapy', value: 'Occlusion (Patching) & Glasses' },
+      { label: 'Pediatric Checkup', value: 'Gentle, Child-Friendly Clinic' }
+    ],
+    overview: 'In children, unequal refractive power, squint, or a blocked visual pathway can lead to Amblyopia (Lazy Eye), where the brain suppresses input from one eye. Because children rarely notice or complain about poor vision in one eye, timely preschool screening is vital. If caught early before age 7 to 8, Amblyopia can be completely reversed.',
+    indications: [
+      {
+        title: 'Pediatric Amblyopia (Lazy Eye) Occlusion Therapy',
+        desc: 'Prescribing exact corrective spectacles and structured patching (occlusion therapy) of the stronger eye to force the brain to develop crisp vision in the amblyopic eye.'
+      },
+      {
+        title: 'Pediatric Squint (Strabismus) Evaluation',
+        desc: 'Early identification of inward or outward eye turns in infants and children to preserve binocular depth perception.'
+      },
+      {
+        title: 'Childhood Refractive Errors & School Screening',
+        desc: 'Detecting hidden myopia, hyperopia, or astigmatism affecting reading, classroom board visibility, and attention.'
+      },
+      {
+        title: 'Atropine Penalisation & Vision Stimulation',
+        desc: 'Gentle medicated drop alternatives to patching when advised, alongside guided visual stimulation exercises.'
+      }
+    ],
+    emergencySigns: {
+      title: 'When to Bring Your Child for an Urgent Eye Check',
+      signs: [
+        'One eye drifting inward or outward, even occasionally',
+        'Child sitting very close to the TV or holding books right near the face',
+        'Tilting the head or closing one eye while reading or watching',
+        'White reflex in the pupil (seen in flash photographs) or persistent watering'
+      ],
+      note: 'Children do not complain of poor vision because they assume everyone sees the way they do. Screen before age 5!'
+    },
+    clinicalWorkflow: [
+      {
+        step: '01',
+        title: 'Child-Friendly Visual Acuity Testing',
+        desc: 'Age-appropriate picture, matching, and tumbling-E charts tailored for toddlers and school children.'
+      },
+      {
+        step: '02',
+        title: 'Cycloplegic Refraction for Children',
+        desc: 'Dilating drops relax the child’s powerful focusing muscles to reveal the true glasses prescription.'
+      },
+      {
+        step: '03',
+        title: 'Ocular Alignment & Dilated Fundus Check',
+        desc: 'Assessing eye muscle balance, stereopsis (3D vision), and healthy retina development.'
+      },
+      {
+        step: '04',
+        title: 'Structured Patching & Follow-Up Schedule',
+        desc: 'Careful calibration of daily patching hours with engaging near-visual tasks and regular progress tracking.'
+      }
+    ],
+    whoShouldGetChecked: [
       'Children who squint, sit too close to television, or hold books close',
       'Children with one eye that turns inward or outward',
-      'Computer workers experiencing chronic gritty, burning eyes',
-      'Patients suffering from recurrent red, itchy seasonal eye allergies'
+      'All preschoolers prior to starting primary school',
+      'Children with a family history of lazy eye, squint, or high glasses power'
     ],
     faqs: [
       {
@@ -641,8 +729,8 @@ export const SERVICES_DATA = {
         a: 'The visual pathways in the brain develop rapidly in early childhood. Treatment is most effective before age 7 to 8. After age 10 to 12, reversal becomes significantly more difficult, making early preschool screening crucial.'
       },
       {
-        q: 'Why do my dry eyes water so much?',
-        a: 'When the eye surface becomes dry and irritated, the brain sends an emergency signal to produce reflex tears. These reflex tears are mostly water and lack protective oils, so they spill over without lubricating the eye.'
+        q: 'Will glasses alone fix lazy eye?',
+        a: 'Full-time wear of accurate glasses is the essential first step. If vision in the weaker eye still lags behind, patching the stronger eye for prescribed hours daily helps train the brain to use both eyes equally.'
       }
     ]
   },
@@ -652,7 +740,7 @@ export const SERVICES_DATA = {
     id: 'services-computer-vision',
     title: 'Computer Vision Syndrome & Digital Eye Strain',
     shortTitle: 'Computer Vision Syndrome',
-    category: 'Pediatric & Preventive',
+    category: 'Pediatric & General Eye Care',
     badge: 'Digital Wellness',
     badgeColor: 'blue',
     image: '/images/specialties/computer-vision.jpg',
@@ -741,10 +829,11 @@ export const SERVICES_DATA = {
     id: 'services-rop',
     title: 'ROP Screening & Treatment (Retinopathy of Prematurity)',
     shortTitle: 'ROP Screening & Laser',
-    category: 'Pediatric Retina',
+    category: 'Retina & Vitreous',
+    secondaryLabel: 'Pediatric Retina',
     badge: 'Neonatal Care',
     badgeColor: 'gold',
-    image: '/images/specialties/rop-screening.jpg',
+    image: '/images/specialties/rop-neonatal.jpg',
     metaTitle: 'Neonatal ROP Screening & Treatment in Bhopal | Nirvaya Eyecare',
     metaDescription: 'Timely bedside ROP screening and laser treatment for premature newborns by fellowship-trained pediatric retina surgeon Dr Sandhya Gaur in Bhopal.',
     preBookValue: 'ROP Screening & Treatment',
@@ -912,19 +1001,19 @@ export const SERVICES_DATA = {
   'uveitis-care': {
     slug: 'uveitis-care',
     id: 'services-uveitis',
-    title: 'Uveitis & Ocular Immunology',
+    title: 'Uveitis & Ocular Inflammation',
     shortTitle: 'Uveitis Care',
-    category: 'Ocular Immunology',
+    category: 'Uveitis & Ocular Inflammation',
     badge: 'Complex Diagnostics',
     badgeColor: 'navy',
     image: '/images/specialties/uveitis-care.jpg',
     metaTitle: 'Uveitis Specialist in Bhopal | Nirvaya Eyecare Centre',
     metaDescription: 'Expert diagnosis and immunosuppressive management for anterior, intermediate, posterior and panuveitis with AIIMS-trained specialist Dr Sandhya Gaur.',
-    preBookValue: 'Uveitis & Ocular Immunology',
+    preBookValue: 'Uveitis & Ocular Inflammation',
     preBookButtonText: 'Pre-book a Slot for Uveitis Care',
     heroLead: 'Specialized clinical diagnosis and tailored immunosuppressive therapy for complex ocular inflammation and autoimmune eye diseases in Bhopal.',
     quickStats: [
-      { label: 'Sub-Specialty', value: 'Ocular Immunology & Retina' },
+      { label: 'Sub-Specialty', value: 'Uveitis & Ocular Inflammation' },
       { label: 'Workup', value: 'Comprehensive Systemic Screening' },
       { label: 'Treatments', value: 'Targeted Biologics & Implants' },
       { label: 'Specialist', value: 'Dr. Sandhya Gaur (FVRS AIIMS)' }
@@ -1003,7 +1092,7 @@ export const SERVICES_DATA = {
     id: 'services-comprehensive',
     title: 'Comprehensive Ophthalmology & Preventive Eye Check-up',
     shortTitle: 'Comprehensive Ophthalmology',
-    category: 'Pediatric & Preventive',
+    category: 'Pediatric & General Eye Care',
     badge: 'General Ophthalmology',
     badgeColor: 'blue',
     image: '/images/specialties/comprehensive-eye.jpg',
@@ -1093,5 +1182,8 @@ export const ALL_SERVICES = Object.values(SERVICES_DATA);
 export function getServiceBySlug(slug) {
   if (!slug) return null;
   const cleanSlug = slug.toLowerCase().trim();
+  if (cleanSlug === 'dry-eye-and-pediatric') {
+    return SERVICES_DATA['dry-eye-care'];
+  }
   return SERVICES_DATA[cleanSlug] || ALL_SERVICES.find((s) => s.id === cleanSlug || s.slug === cleanSlug) || null;
 }
