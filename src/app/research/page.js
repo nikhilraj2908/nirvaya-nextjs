@@ -10,7 +10,7 @@ export const metadata = {
   openGraph: {
     title: 'Ophthalmology Research & Surgical Publications | Nirvaya Eyecare',
     description:
-      'Explore published surgical outcomes, retinal clinical trials, and international journal papers authored by Dr Sandhya Gaur (AIIMS New Delhi, FAICO Gold Medalist).',
+      'Explore published surgical outcomes, retinal clinical trials, and international journal papers authored by Dr Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, (FAICO Retina Gold Medalist)).',
     url: 'https://nirvayaeyecare.com/research',
     siteName: 'Nirvaya Eyecare Centre',
     locale: 'en_IN',

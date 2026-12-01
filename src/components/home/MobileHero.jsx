@@ -48,7 +48,7 @@ export default function MobileHero({ onOpenPreBook, onOpenEyeTest, currentLang =
     },
     ...HERO_STAGES.slice(1).map((s) => ({
       stage: s.stage,
-      eyebrow: `STAGE 0${s.stage} • ${s.eyebrow}`,
+      eyebrow: s.eyebrow,
       headline: (
         <>
           {s.headline.split('&').map((part, i, arr) => (
@@ -220,18 +220,14 @@ export default function MobileHero({ onOpenPreBook, onOpenEyeTest, currentLang =
               <div className="mobile-hero-card w-full max-w-md bg-white/95 backdrop-blur-xl rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-[0_16px_40px_-8px_rgba(10,30,63,0.14),0_2px_12px_rgba(197,155,39,0.08)] p-4 sm:p-5 flex flex-col justify-start">
                 {/* Upper Card Content */}
                 <div className="space-y-2.5">
-                  {/* Eyebrow Badge + Slide Counter */}
+                  {/* Eyebrow Badge */}
                   <div className="flex items-center justify-between gap-2">
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold tracking-wider uppercase bg-[#C59B27]/15 text-[#8C6D1F] border border-[#C59B27]/30">
                       {!slide.isHero && (
                         <Layers className="w-3.5 h-3.5 text-[#C59B27] shrink-0" />
                       )}
-                      <span className="truncate max-w-[200px] sm:max-w-none">{slide.eyebrow}</span>
+                      <span className="truncate max-w-[240px] sm:max-w-none">{slide.eyebrow}</span>
                     </div>
-
-                    <span className="text-[11px] font-mono font-bold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full border border-slate-200 shrink-0">
-                      0{slide.stage + 1} / 0{slides.length}
-                    </span>
                   </div>
 
                   {/* Headline */}

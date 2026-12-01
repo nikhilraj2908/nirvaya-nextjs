@@ -362,7 +362,7 @@ export default function BlogDetailContent({ blog }) {
                     <h3 className="mt-1 text-xl font-heading font-extrabold text-[#0A1E3F]">
                       Dr. Sandhya Gaur{' '}
                       <span className="text-sm font-normal text-slate-500">
-                        (MD AIIMS, FVRS, FAICO)
+                        (MD (AIIMS New Delhi), DNB, FVRS, (FAICO Retina Gold Medalist))
                       </span>
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-slate-600 max-w-3xl">
@@ -445,7 +445,7 @@ export default function BlogDetailContent({ blog }) {
                       Dr. Sandhya Gaur
                     </h3>
                     <div className="text-xs text-slate-500 font-medium">
-                      MD (AIIMS), FVRS, FAICO
+                      MD (AIIMS New Delhi), DNB, FVRS, (FAICO Retina Gold Medalist)
                     </div>
                   </div>
                 </div>

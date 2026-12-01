@@ -18,7 +18,7 @@ import {
 export const metadata = {
   title: 'About Nirvaya Eyecare Centre | Dr Sandhya Gaur (MD AIIMS)',
   description:
-    'Learn about Nirvaya Eyecare Centre in Bhopal. Founded by Dr Sandhya Gaur (MD AIIMS New Delhi, FVRS, FAICO Gold Medalist) with dedicated Day-Care vitreoretinal surgery and Class 100 HEPA cleanroom OT.',
+    'Learn about Nirvaya Eyecare Centre in Bhopal. Founded by Dr Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, (FAICO Retina Gold Medalist)) with dedicated Day-Care vitreoretinal surgery and Class 100 HEPA cleanroom OT.',
   alternates: {
     canonical: 'https://nirvayaeyecare.com/about'
   },
@@ -42,7 +42,7 @@ const pillars = [
   {
     icon: Award,
     title: 'AIIMS New Delhi Surgical Rigour',
-    desc: 'Directed by Dr Sandhya Gaur (MD AIIMS, FVRS, FAICO Gold Medalist), bringing apex-institute surgical precision and evidence-based protocols to Bhopal.'
+    desc: 'Directed by Dr Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, (FAICO Retina Gold Medalist)), bringing apex-institute surgical precision and evidence-based protocols to Bhopal.'
   },
   {
     icon: Microscope,
@@ -180,7 +180,7 @@ export default function AboutPage() {
                   In high-volume hospital environments, patients facing sight-threatening conditions like retinal detachment, diabetic vitreous hemorrhage, and advanced cataract often experience rushed consultations and impersonal surgical handoffs.
                 </p>
                 <p>
-                  <strong className="text-[#0A1E3F]">Nirvaya Eyecare Centre</strong> was conceived by <strong className="text-[#0A1E3F]">Dr Sandhya Gaur (MD AIIMS New Delhi, FVRS, FAICO Gold Medalist)</strong> as an antidote to assembly-line medicine. We established an environment where every scan, detailed dilated fundus examination, and surgical plan is conducted directly by the operating specialist.
+                  <strong className="text-[#0A1E3F]">Nirvaya Eyecare Centre</strong> was conceived by <strong className="text-[#0A1E3F]">Dr Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, (FAICO Retina Gold Medalist))</strong> as an antidote to assembly-line medicine. We established an environment where every scan, detailed dilated fundus examination, and surgical plan is conducted directly by the operating specialist.
                 </p>
                 <p>
                   From sutureless 25G/27G vitrectomy and anti-VEGF injections to customized micro-incision cataract surgery, every clinical protocol adheres strictly to international evidence-based standards.
@@ -229,7 +229,7 @@ export default function AboutPage() {
                         Dr Sandhya Gaur
                       </h3>
                       <p className="text-xs text-[#DFBF64] font-medium mt-1 leading-snug">
-                        MD (AIIMS New Delhi) • DNB • FVRS • FAICO (Retina Gold Medalist)
+                        MD (AIIMS New Delhi) • DNB • FVRS • (FAICO Retina Gold Medalist)
                       </p>
                       <p className="text-xs text-slate-400 mt-0.5">
                         Consultant Vitreo-Retinal Surgeon & Medical Director

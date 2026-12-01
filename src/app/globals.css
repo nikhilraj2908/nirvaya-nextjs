@@ -247,7 +247,6 @@ html.font-scale-lg {
 .animate-page-enter {
   animation: pageEnter 0.25s ease-out;
   animation-fill-mode: forwards;
-  contain: paint;
 }
 
 /* Sticky Header stabilization & GPU acceleration to eliminate scroll flicker */

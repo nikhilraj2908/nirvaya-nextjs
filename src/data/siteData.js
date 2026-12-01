@@ -239,7 +239,7 @@ export const DOCTOR_PROFILE = {
   name: "Dr Sandhya Gaur",
   image: "/assets/dr-sandhya-gaur-portrait.jpg",
   designation: "Medical Director & Chief Vitreoretinal Surgeon",
-  degrees: "MD Ophthalmology (AIIMS, New Delhi) · DNB · FVRS (Vitreoretina & Uvea) · FAICO (Retina & Vitreous) – Gold Medalist",
+  degrees: "MD Ophthalmology (AIIMS New Delhi) · DNB · FVRS (Vitreoretina & Uvea) · (FAICO Retina Gold Medalist)",
   qualifications: [
     { title: "MD (Ophthalmology)", institution: "All India Institute of Medical Sciences (AIIMS), New Delhi", note: "Dr. R.P. Centre for Ophthalmic Sciences" },
     { title: "DNB (Ophthalmology)", institution: "National Board of Examinations (NBE)", note: "New Delhi" },

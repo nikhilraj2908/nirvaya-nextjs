@@ -131,7 +131,7 @@ export default function DoctorsContent() {
                   Dr Sandhya Gaur
                 </h1>
                 <p className="text-base sm:text-lg text-[#DFBF64] font-medium leading-relaxed mt-1">
-                  MD (AIIMS New Delhi) • DNB • FVRS • FAICO (Retina Gold Medalist)
+                  MD (AIIMS New Delhi) • DNB • FVRS • (FAICO Retina Gold Medalist)
                 </p>
               </div>
             </div>

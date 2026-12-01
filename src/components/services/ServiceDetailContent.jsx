@@ -387,10 +387,10 @@ export default function ServiceDetailContent({ service }) {
                       Dr. Sandhya Gaur
                     </h3>
                     <p className="text-xs text-[#C59B27] font-semibold">
-                      MD (Ophthalmology) AIIMS New Delhi
+                      MD (AIIMS New Delhi)
                     </p>
                     <p className="text-[11px] text-slate-500">
-                      FVRS, FAICO Gold Medalist (Retina)
+                      DNB, FVRS, (FAICO Retina Gold Medalist)
                     </p>
                   </div>
                 </div>

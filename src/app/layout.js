@@ -77,7 +77,7 @@ export const metadata = {
   },
   openGraph: {
     title: 'Nirvaya Eyecare Centre | Specialist-led Eye Care in Bhopal',
-    description: 'Advanced Vitreo-Retinal & Micro-Incision Cataract Surgery Centre led by Dr Sandhya Gaur (MD AIIMS, FVRS, FAICO Gold Medalist).',
+    description: 'Advanced Vitreo-Retinal & Micro-Incision Cataract Surgery Centre led by Dr Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, (FAICO Retina Gold Medalist)).',
     url: 'https://nirvayaeyecare.com',
     siteName: 'Nirvaya Eyecare Centre',
     locale: 'en_IN',

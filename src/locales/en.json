@@ -29,7 +29,7 @@
     "tagline": "Specialist-led Retina, Cataract & Comprehensive Eye Care",
     "shortDescription": "A specialist-led day-care eye centre in Bhopal delivering evidence-based vitreo-retinal surgery, micro-incision cataract surgery, diabetic eye care, and pediatric ROP screening.",
     "medicalDirector": "Dr Sandhya Gaur",
-    "qualifications": "MD AIIMS New Delhi, DNB, FVRS, FAICO Retina Gold Medalist",
+    "qualifications": "MD (AIIMS New Delhi), DNB, FVRS, (FAICO Retina Gold Medalist)",
     "addressLine1": "Plot No. 7, Rajvansh Colony",
     "addressLine2": "Ayodhya Bypass Road",
     "city": "Bhopal",
@@ -91,7 +91,7 @@
       "description": "Modern micro-incision cataract surgery with premium intraocular lens options, backed by AIIMS training and published research on advanced IOL power calculation.",
       "subDetail": "Day-care stitchless phacoemulsification with rapid visual recovery.",
       "tags": ["Micro-Phaco MICS", "Premium Toric & Multifocal IOLs", "Rapid 24h Recovery"],
-      "stat": { "label": "Incision", "value": "1.8–2.2mm Stitchless" }
+      "stat": { "label": "", "value": "Stitchless" }
     },
     {
       "stage": 2,
@@ -109,7 +109,7 @@
       "description": "Comprehensive care for diabetic retinopathy, age-related macular degeneration (AMD) and retinal vein occlusion — retinal laser photocoagulation and anti-VEGF intravitreal injections.",
       "subDetail": "High-definition optical coherence tomography (OCT) and targeted anti-VEGF therapy under strict aseptic protocols.",
       "tags": ["Anti-VEGF Injections", "Green Laser Photocoagulation", "Diabetic Retinopathy"],
-      "stat": { "label": "Specialty", "value": "FAICO Gold Medalist" }
+      "stat": { "label": "Laser Wavelength", "value": "532nm Green Laser" }
     },
     {
       "stage": 4,
@@ -161,7 +161,7 @@
     "eyebrow": "Clinical Vision & Specialist Leadership",
     "title": "Specialist-Led Eye Care in Central India",
     "lead": "Advanced retina care and precision cataract surgery, guided by experience and compassion.",
-    "p1": "At Nirvaya Eyecare Centre, every patient evaluation, dilated fundus scan, and surgical planning is overseen directly by senior Vitreo-Retinal specialist Dr Sandhya Gaur (MD AIIMS New Delhi, FVRS, FAICO Gold Medalist) with zero assembly-line rushing.",
+    "p1": "At Nirvaya Eyecare Centre, every patient evaluation, dilated fundus scan, and surgical planning is overseen directly by senior Vitreo-Retinal specialist Dr Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, (FAICO Retina Gold Medalist)) with zero assembly-line rushing.",
     "badges": {
       "aiims": {
         "title": "AIIMS Rigour",
@@ -184,7 +184,7 @@
       "description": "Located along Ayodhya Bypass Road, Bhopal, custom-designed for rapid same-day recovery without stressful overnight stays.",
       "clinicalDirectorLabel": "Clinical Director:",
       "surgicalFocusLabel": "Surgical Focus:",
-      "surgicalFocusValue": "Retina & Phaco Cataract",
+      "surgicalFocusValue": "Retina & Cataract",
       "infectionControlLabel": "Infection Control:",
       "infectionControlValue": "Class 100 HEPA Clean Air OT",
       "storyLink": "Read Full Centre Story & Institutional Pillars"
@@ -325,7 +325,7 @@
     "ctaCall": "Call: +91 755 492 8200"
   },
   "footer": {
-    "tagline": "A specialized day-care eye centre in Bhopal focused on vitreo-retinal surgery, micro-incision cataract surgery, diabetic eye disease, and pediatric ROP screening under Dr Sandhya Gaur (MD AIIMS, FVRS, FAICO Gold Medalist).",
+    "tagline": "A specialized day-care eye centre in Bhopal focused on vitreo-retinal surgery, micro-incision cataract surgery, diabetic eye disease, and pediatric ROP screening under Dr Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, (FAICO Retina Gold Medalist)).",
     "legalEntityLabel": "Legal Entity:",
     "medicalDirectorLabel": "Medical Director:",
     "googleBusinessProfile": "Google Business Profile",

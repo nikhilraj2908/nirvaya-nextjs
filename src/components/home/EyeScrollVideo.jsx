@@ -153,13 +153,16 @@ export default function EyeScrollVideo({ onOpenPreBook, currentLang = 'en' }) {
         return;
       }
 
+      // Reset stage to 0 cleanly on mount/navigation
+      setActiveStage(0);
+
       const getDuration = () =>
         video.duration && !isNaN(video.duration) && video.duration > 0
           ? video.duration
-          : 6.0;
+          : 0;
 
-      const duration = getDuration();
-      const playhead = { time: 0 };
+      // Tween normalized progress (0 -> 1) so stage transitions NEVER break if video.duration loads after mount
+      const playhead = { progress: 0 };
       video.pause();
 
       let targetVideoTime = 0;
@@ -169,7 +172,8 @@ export default function EyeScrollVideo({ onOpenPreBook, currentLang = 'en' }) {
       // Safely apply target time on animation frames with zero lag
       const syncVideo = () => {
         rafId = null;
-        if (!video || !video.duration) return;
+        const currDuration = getDuration();
+        if (!video || currDuration <= 0) return;
 
         const diff = Math.abs(video.currentTime - targetVideoTime);
         if (diff > 0.012 && !isSeeking) {
@@ -197,10 +201,27 @@ export default function EyeScrollVideo({ onOpenPreBook, currentLang = 'en' }) {
         }
       };
 
+      // Once metadata arrives (e.g. after client-side route navigation), sync frame & refresh ScrollTrigger
+      const handleDesktopMetadata = () => {
+        video.pause();
+        const currDuration = getDuration();
+        if (currDuration > 0) {
+          targetVideoTime = Math.min(
+            Math.max(playhead.progress * currDuration, 0),
+            Math.max(currDuration - 0.02, 0)
+          );
+          if (!rafId) {
+            rafId = requestAnimationFrame(syncVideo);
+          }
+        }
+        ScrollTrigger.refresh();
+      };
+
       video.addEventListener('seeked', handleSeeked);
+      video.addEventListener('loadedmetadata', handleDesktopMetadata);
 
       const scrubTween = gsap.to(playhead, {
-        time: duration,
+        progress: 1,
         ease: 'none',
         scrollTrigger: {
           trigger: container,
@@ -209,17 +230,13 @@ export default function EyeScrollVideo({ onOpenPreBook, currentLang = 'en' }) {
           scrub: 0.35, // Luxurious momentum smoothing for desktop wheel and trackpad scroll
           fastScrollEnd: true,
           preventOverlaps: true,
+          invalidateOnRefresh: true,
         },
         onUpdate: () => {
-          // Runs on every animation frame as playhead.time smoothly glides!
-          const smoothedTime = playhead.time;
-          const currDuration = getDuration();
-          const smoothedProg =
-            currDuration > 0
-              ? Math.min(Math.max(smoothedTime / currDuration, 0), 1)
-              : 0;
+          // Runs on every animation frame as playhead.progress smoothly glides from 0 to 1
+          const smoothedProg = Math.min(Math.max(playhead.progress, 0), 1);
 
-          // Compute active stage smoothly based on smoothed progress
+          // Compute active stage directly from normalized progress (independent of video metadata timing)
           let nextStage = 0;
           for (let i = HERO_STAGES.length - 1; i >= 0; i--) {
             const rangeStart = HERO_STAGES[i].progressRange?.[0] ?? (i / HERO_STAGES.length);
@@ -231,20 +248,30 @@ export default function EyeScrollVideo({ onOpenPreBook, currentLang = 'en' }) {
 
           setActiveStage((prev) => (prev !== nextStage ? nextStage : prev));
 
-          targetVideoTime = Math.min(
-            Math.max(smoothedTime, 0),
-            Math.max(currDuration - 0.02, 0)
-          );
+          const currDuration = getDuration();
+          if (currDuration > 0) {
+            targetVideoTime = Math.min(
+              Math.max(smoothedProg * currDuration, 0),
+              Math.max(currDuration - 0.02, 0)
+            );
 
-          if (!rafId) {
-            rafId = requestAnimationFrame(syncVideo);
+            if (!rafId) {
+              rafId = requestAnimationFrame(syncVideo);
+            }
           }
         }
       });
 
+      // Refresh after initial layout & route scroll-reset settle
+      const refreshRaf = requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
+
       return () => {
+        cancelAnimationFrame(refreshRaf);
         if (rafId) cancelAnimationFrame(rafId);
         video.removeEventListener('seeked', handleSeeked);
+        video.removeEventListener('loadedmetadata', handleDesktopMetadata);
         scrubTween.scrollTrigger?.kill();
         scrubTween.kill();
       };
@@ -401,7 +428,6 @@ export default function EyeScrollVideo({ onOpenPreBook, currentLang = 'en' }) {
               <video
                 ref={videoRef}
                 src="/assets/demo-video.mp4"
-                autoPlay
                 loop
                 muted
                 playsInline
@@ -457,15 +483,12 @@ export default function EyeScrollVideo({ onOpenPreBook, currentLang = 'en' }) {
                 {/* Subtle top golden accent line */}
                 <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-[#DFBF64] to-transparent opacity-90" />
 
-                {/* Header Row: Eyebrow + Slide Counter */}
+                {/* Header Row: Eyebrow */}
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-bold tracking-wider uppercase bg-[#C59B27]/25 backdrop-blur-md text-[#DFBF64] border border-[#DFBF64]/40 shadow-xs">
                     <Layers className="w-3.5 h-3.5 text-[#DFBF64] shrink-0" />
                     <span className="truncate max-w-[210px]">{currentMobileSlide.eyebrow}</span>
                   </div>
-                  <span className="text-[11px] font-mono font-medium text-slate-200 bg-white/10 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-white/15 shrink-0">
-                    0{mobileSlide + 1} / 0{mobileSlides.length}
-                  </span>
                 </div>
 
                 {/* Slide Body */}
@@ -710,15 +733,12 @@ export default function EyeScrollVideo({ onOpenPreBook, currentLang = 'en' }) {
                         isActive ? 'is-active pointer-events-auto' : 'pointer-events-none'
                       }`}
                     >
-                      {/* Top Header: Eyebrow + Stage Index Badge */}
+                      {/* Top Header: Eyebrow */}
                       <div className="hero-stagger-item hero-stagger-1 flex items-center justify-between gap-3 border-b border-white/10 pb-3">
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase bg-[#C59B27]/25 text-[#DFBF64] border border-[#DFBF64]/40">
                           <Layers className="w-3.5 h-3.5" />
                           <span>{stageItem.eyebrow}</span>
                         </div>
-                        <span className="text-xs font-mono font-bold text-amber-200/80 bg-white/5 border border-amber-300/20 px-2.5 py-0.5 rounded-full">
-                          Stage 0{stageItem.stage} / 0{HERO_STAGES.length - 1}
-                        </span>
                       </div>
 
                       {/* Main Title & Clinical Headline */}
@@ -740,7 +760,9 @@ export default function EyeScrollVideo({ onOpenPreBook, currentLang = 'en' }) {
                         </div>
                         {stageItem.stat && (
                           <div className="text-right shrink-0 pl-2 border-l border-white/15">
-                            <div className="text-[10px] text-slate-400 uppercase tracking-wider">{stageItem.stat.label}</div>
+                            {stageItem.stat.label && (
+                              <div className="text-[10px] text-slate-400 uppercase tracking-wider">{stageItem.stat.label}</div>
+                            )}
                             <div className="text-xs font-bold text-[#DFBF64]">{stageItem.stat.value}</div>
                           </div>
                         )}
@@ -800,8 +822,8 @@ export default function EyeScrollVideo({ onOpenPreBook, currentLang = 'en' }) {
                           ? 'w-2 bg-[#DFBF64]/60 hover:bg-[#DFBF64]'
                           : 'w-2 bg-white/20 hover:bg-white/50'
                     }`}
-                    title={`Jump to Stage 0${s.stage}: ${s.headline || ''}`}
-                    aria-label={`Jump to Stage 0${s.stage}`}
+                    title={s.headline || s.eyebrow || ''}
+                    aria-label={s.headline || s.eyebrow || `Specialty ${s.stage}`}
                   />
                 ))}
               </div>
