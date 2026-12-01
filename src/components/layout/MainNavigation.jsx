@@ -17,6 +17,21 @@ export default function MainNavigation({
   const [activeDropdown, setActiveDropdown] = useState(null);
   const dropdownTimeoutRef = useRef(null);
 
+  const isPathMatch = (href) => {
+    if (!href || !pathname) return false;
+    const baseHref = href.split('#')[0];
+    if (baseHref === '/') return pathname === '/';
+    return pathname === baseHref || pathname.startsWith(`${baseHref}/`);
+  };
+
+  const isItemActive = (item) => {
+    if (isPathMatch(item.href)) return true;
+    if (item.children) {
+      return item.children.some((child) => isPathMatch(child.href));
+    }
+    return false;
+  };
+
   const handleMouseEnter = (label) => {
     if (dropdownTimeoutRef.current) clearTimeout(dropdownTimeoutRef.current);
     setActiveDropdown(label);
@@ -64,6 +79,7 @@ export default function MainNavigation({
           {NAVIGATION_ITEMS.map((item) => {
             const hasChildren = item.isDropdown && item.children;
             const isOpen = activeDropdown === item.label;
+            const isActive = isItemActive(item);
 
             if (hasChildren) {
               return (
@@ -77,15 +93,16 @@ export default function MainNavigation({
                     href={item.href}
                     aria-expanded={isOpen}
                     aria-haspopup="true"
+                    aria-current={isActive ? 'page' : undefined}
                     onClick={() => setActiveDropdown(null)}
                     className={`inline-flex items-center whitespace-nowrap gap-1 px-2 xl:px-2.5 py-1.5 rounded-md hover:text-[#C59B27] hover:bg-slate-50 transition-colors focus-visible:ring-2 focus-visible:ring-[#C59B27] cursor-pointer ${
-                      isOpen ? 'text-[#C59B27] bg-slate-50' : 'text-[#0A1E3F]'
+                      isOpen ? 'text-[#C59B27] bg-slate-50' : isActive ? 'text-[#C59B27]' : 'text-[#0A1E3F]'
                     }`}
                   >
                     <span className="whitespace-nowrap">{item.label}</span>
                     <ChevronDown
                       className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-[#C59B27]' : 'text-slate-400'
+                        isOpen ? 'rotate-180 text-[#C59B27]' : isActive ? 'text-[#C59B27]' : 'text-slate-400'
                       }`}
                       aria-hidden="true"
                     />
@@ -99,25 +116,38 @@ export default function MainNavigation({
                         item.label === 'Services' ? 'w-[520px] grid grid-cols-2 gap-1.5' : 'w-72 flex flex-col space-y-1'
                       }`}
                     >
-                      {item.children.map((child) => (
-                        <SafeLink
-                          key={child.label}
-                          href={child.href}
-                          role="menuitem"
-                          onClick={() => setActiveDropdown(null)}
-                          className="flex flex-col p-2.5 rounded-lg hover:bg-[#F8FAFC] group/item border border-transparent hover:border-slate-100 transition-colors"
-                        >
-                          <span className="text-xs font-bold text-[#0A1E3F] group-hover/item:text-[#C59B27] transition-colors flex items-center justify-between">
-                            {child.label}
-                            <span className="w-1.5 h-1.5 rounded-full bg-transparent group-hover/item:bg-[#C59B27] transition-colors" />
-                          </span>
-                          {child.desc && (
-                            <span className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
-                              {child.desc}
+                      {item.children.map((child) => {
+                        const isChildActive = !child.href.includes('#') && isPathMatch(child.href);
+                        return (
+                          <SafeLink
+                            key={child.label}
+                            href={child.href}
+                            role="menuitem"
+                            onClick={() => setActiveDropdown(null)}
+                            className={`flex flex-col p-2.5 rounded-lg hover:bg-[#F8FAFC] group/item border hover:border-slate-100 transition-colors ${
+                              isChildActive ? 'bg-[#F8FAFC] border-slate-100' : 'border-transparent'
+                            }`}
+                          >
+                            <span
+                              className={`text-xs font-bold group-hover/item:text-[#C59B27] transition-colors flex items-center justify-between ${
+                                isChildActive ? 'text-[#C59B27]' : 'text-[#0A1E3F]'
+                              }`}
+                            >
+                              {child.label}
+                              <span
+                                className={`w-1.5 h-1.5 rounded-full group-hover/item:bg-[#C59B27] transition-colors ${
+                                  isChildActive ? 'bg-[#C59B27]' : 'bg-transparent'
+                                }`}
+                              />
                             </span>
-                          )}
-                        </SafeLink>
-                      ))}
+                            {child.desc && (
+                              <span className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
+                                {child.desc}
+                              </span>
+                            )}
+                          </SafeLink>
+                        );
+                      })}
 
                       {item.label === 'Services' && (
                         <SafeLink
@@ -142,7 +172,10 @@ export default function MainNavigation({
               <SafeLink
                 key={item.label}
                 href={item.href}
-                className="inline-flex items-center whitespace-nowrap px-2 xl:px-2.5 py-1.5 rounded-md hover:text-[#C59B27] hover:bg-slate-50 transition-colors focus-visible:ring-2 focus-visible:ring-[#C59B27] shrink-0"
+                aria-current={isActive ? 'page' : undefined}
+                className={`inline-flex items-center whitespace-nowrap px-2 xl:px-2.5 py-1.5 rounded-md hover:text-[#C59B27] hover:bg-slate-50 transition-colors focus-visible:ring-2 focus-visible:ring-[#C59B27] shrink-0 ${
+                  isActive ? 'text-[#C59B27]' : 'text-[#0A1E3F]'
+                }`}
               >
                 <span className="whitespace-nowrap">{item.label}</span>
               </SafeLink>

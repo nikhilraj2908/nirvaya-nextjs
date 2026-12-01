@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { usePathname } from 'next/navigation';
 import SafeLink from '@/components/common/SafeLink';
 import { X, ChevronDown, ChevronRight, Phone, MessageSquare } from 'lucide-react';
 import { NAVIGATION_ITEMS, CLINIC_INFO } from '@/data/siteData';
@@ -12,8 +13,24 @@ export default function MobileNavigation({
   isOpen,
   onClose
 }) {
+  const pathname = usePathname();
   const [openAccordions, setOpenAccordions] = useState({});
   const [mounted, setMounted] = useState(false);
+
+  const isPathMatch = (href) => {
+    if (!href || !pathname) return false;
+    const baseHref = href.split('#')[0];
+    if (baseHref === '/') return pathname === '/';
+    return pathname === baseHref || pathname.startsWith(`${baseHref}/`);
+  };
+
+  const isItemActive = (item) => {
+    if (isPathMatch(item.href)) return true;
+    if (item.children) {
+      return item.children.some((child) => isPathMatch(child.href));
+    }
+    return false;
+  };
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -84,6 +101,7 @@ export default function MobileNavigation({
           {NAVIGATION_ITEMS.map((item) => {
             const hasChildren = item.isDropdown && item.children;
             const isAccordionOpen = openAccordions[item.label];
+            const isActive = isItemActive(item);
 
             if (hasChildren) {
               return (
@@ -92,7 +110,10 @@ export default function MobileNavigation({
                     <SafeLink
                       href={item.href}
                       onClick={onClose}
-                      className="flex-1 py-3 text-base font-semibold text-[#0A1E3F] hover:text-[#C59B27] transition-colors"
+                      aria-current={isActive ? 'page' : undefined}
+                      className={`flex-1 py-3 px-2 rounded-md text-base font-semibold hover:text-[#C59B27] transition-colors ${
+                        isActive ? 'text-[#C59B27]' : 'text-[#0A1E3F]'
+                      }`}
                     >
                       {item.label}
                     </SafeLink>
@@ -101,7 +122,9 @@ export default function MobileNavigation({
                       onClick={() => toggleAccordion(item.label)}
                       aria-expanded={isAccordionOpen}
                       aria-label={`Toggle ${item.label} submenu`}
-                      className="p-3 text-slate-400 hover:text-[#C59B27] transition-colors cursor-pointer min-w-[44px] min-h-[44px] flex items-center justify-center"
+                      className={`p-3 hover:text-[#C59B27] transition-colors cursor-pointer min-w-[44px] min-h-[44px] flex items-center justify-center ${
+                        isActive ? 'text-[#C59B27]' : 'text-slate-400'
+                      }`}
                     >
                       <ChevronDown
                         className={`w-5 h-5 transition-transform duration-200 ${
@@ -122,23 +145,28 @@ export default function MobileNavigation({
                         <span>Explore All {item.label}</span>
                         <span>→</span>
                       </SafeLink>
-                      {item.children.map((child) => (
-                        <SafeLink
-                          key={child.label}
-                          href={child.href}
-                          onClick={onClose}
-                          className="flex flex-col py-2 px-2.5 rounded text-sm font-medium text-slate-700 hover:text-[#0A1E3F] hover:bg-white transition-colors min-h-[44px] justify-center"
-                        >
-                          <span className="font-semibold text-xs text-[#0A1E3F]">
-                            {child.label}
-                          </span>
-                          {child.desc && (
-                            <span className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
-                              {child.desc}
+                      {item.children.map((child) => {
+                        const isChildActive = !child.href.includes('#') && isPathMatch(child.href);
+                        return (
+                          <SafeLink
+                            key={child.label}
+                            href={child.href}
+                            onClick={onClose}
+                            className={`flex flex-col py-2 px-2.5 rounded text-sm font-medium hover:text-[#0A1E3F] hover:bg-white transition-colors min-h-[44px] justify-center ${
+                              isChildActive ? 'bg-white text-[#C59B27]' : 'text-slate-700'
+                            }`}
+                          >
+                            <span className={`font-semibold text-xs ${isChildActive ? 'text-[#C59B27]' : 'text-[#0A1E3F]'}`}>
+                              {child.label}
                             </span>
-                          )}
-                        </SafeLink>
-                      ))}
+                            {child.desc && (
+                              <span className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
+                                {child.desc}
+                              </span>
+                            )}
+                          </SafeLink>
+                        );
+                      })}
                     </div>
                   )}
                 </div>
@@ -150,10 +178,13 @@ export default function MobileNavigation({
                 key={item.label}
                 href={item.href}
                 onClick={onClose}
-                className="flex items-center justify-between py-3 px-1 text-base font-semibold text-[#0A1E3F] hover:text-[#C59B27] border-b border-slate-100 transition-colors min-h-[44px]"
+                aria-current={isActive ? 'page' : undefined}
+                className={`flex items-center justify-between py-3 px-2 rounded-md text-base font-semibold hover:text-[#C59B27] border-b border-slate-100 transition-colors min-h-[44px] ${
+                  isActive ? 'text-[#C59B27]' : 'text-[#0A1E3F]'
+                }`}
               >
                 <span>{item.label}</span>
-                <ChevronRight className="w-4 h-4 text-slate-300" />
+                <ChevronRight className={`w-4 h-4 ${isActive ? 'text-[#C59B27]' : 'text-slate-300'}`} />
               </SafeLink>
             );
           })}
