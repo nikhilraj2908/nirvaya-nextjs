@@ -18,8 +18,11 @@ import {
   Building2,
   Car
 } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function ContactContent() {
+  const { t } = useLanguage();
+  const cp = t.contactPage;
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -61,15 +64,15 @@ export default function ContactContent() {
           <div className="max-w-3xl space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#DFBF64]/20 text-[#DFBF64] border border-[#DFBF64]/30">
               <MapPin className="w-3.5 h-3.5" />
-              <span>Ayodhya Bypass Road, Bhopal</span>
+              <span>{cp.badge}</span>
             </div>
 
             <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
-              Get in Touch with Our Eye Care Specialists
+              {cp.title}
             </h1>
 
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-              Conveniently located along Ayodhya Bypass Road, Bhopal with hassle-free ground-floor access and dedicated patient parking.
+              {cp.subtitle}
             </p>
 
             <div className="pt-2 flex flex-wrap gap-4">
@@ -78,14 +81,14 @@ export default function ContactContent() {
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#C59B27] hover:bg-[#B38A1F] text-white font-bold text-sm shadow-lg hover:shadow-xl transition-all cursor-pointer"
               >
                 <Calendar className="w-4 h-4" />
-                <span>Pre-book OPD Slot</span>
+                <span>{cp.ctaPreBook}</span>
               </SafeLink>
               <SafeLink
                 href={`tel:${CLINIC_INFO.phoneRaw}`}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white/10 hover:bg-white text-white hover:text-[#0A1E3F] font-semibold text-sm border border-white/20 transition-all cursor-pointer"
               >
                 <Phone className="w-4 h-4 text-[#DFBF64]" />
-                <span>Call {CLINIC_INFO.phone}</span>
+                <span>{cp.ctaCall} {CLINIC_INFO.phone}</span>
               </SafeLink>
             </div>
           </div>
@@ -100,13 +103,13 @@ export default function ContactContent() {
             <div className="lg:col-span-5 space-y-8">
               <div>
                 <span className="text-xs font-bold text-[#C59B27] uppercase tracking-wider">
-                  Direct Clinical Desk
+                  {cp.deskEyebrow}
                 </span>
                 <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#0A1E3F] mt-1 tracking-tight">
-                  Reach Our Care Team
+                  {cp.deskTitle}
                 </h2>
                 <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-                  Have questions about retina procedures, cataract surgery options, or scheduling a dilated exam? We are here to assist you.
+                  {cp.deskSubtitle}
                 </p>
               </div>
 
@@ -118,14 +121,14 @@ export default function ContactContent() {
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div className="space-y-1">
-                    <h3 className="text-sm font-bold text-[#0A1E3F]">Clinic Address</h3>
+                    <h3 className="text-sm font-bold text-[#0A1E3F]">{cp.addressCardTitle}</h3>
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-                      {CLINIC_INFO.addressLine1}, {CLINIC_INFO.addressLine2}
+                      {t.clinic.addressLine1}, {t.clinic.addressLine2}
                       <br />
-                      {CLINIC_INFO.city}, {CLINIC_INFO.state} — {CLINIC_INFO.pincode}
+                      {t.clinic.city}, {t.clinic.state} — {t.clinic.pincode}
                     </p>
                     <p className="text-xs text-slate-500 pt-1">
-                      Landmark: {CLINIC_INFO.landmark}
+                      {cp.landmarkLabel} {t.clinic.landmark}
                     </p>
                   </div>
                 </div>
@@ -136,9 +139,9 @@ export default function ContactContent() {
                     <Phone className="w-5 h-5" />
                   </div>
                   <div className="space-y-1">
-                    <h3 className="text-sm font-bold text-[#0A1E3F]">Helpline & OPD Appointments</h3>
+                    <h3 className="text-sm font-bold text-[#0A1E3F]">{cp.phoneCardTitle}</h3>
                     <p className="text-sm text-slate-600">
-                      General OPD:{' '}
+                      {cp.generalOpd}{' '}
                       <a
                         href={`tel:${CLINIC_INFO.phoneRaw}`}
                         className="font-bold text-[#0A1E3F] hover:text-[#C59B27]"
@@ -147,7 +150,7 @@ export default function ContactContent() {
                       </a>
                     </p>
                     <p className="text-sm text-slate-600">
-                      Emergency Retina Care:{' '}
+                      {cp.emergencyRetina}{' '}
                       <a
                         href={`tel:${CLINIC_INFO.phoneEmergency}`}
                         className="font-bold text-[#DC2626]"
@@ -164,7 +167,7 @@ export default function ContactContent() {
                     <MessageCircle className="w-5 h-5" />
                   </div>
                   <div className="space-y-1">
-                    <h3 className="text-sm font-bold text-[#0A1E3F]">WhatsApp & Email Support</h3>
+                    <h3 className="text-sm font-bold text-[#0A1E3F]">{cp.whatsappEmailTitle}</h3>
                     <p className="text-sm text-slate-600">
                       WhatsApp:{' '}
                       <a
@@ -194,16 +197,16 @@ export default function ContactContent() {
                     <Clock className="w-5 h-5" />
                   </div>
                   <div className="space-y-1">
-                    <h3 className="text-sm font-bold text-[#0A1E3F]">OPD Consultation Hours</h3>
+                    <h3 className="text-sm font-bold text-[#0A1E3F]">{cp.hoursCardTitle}</h3>
                     <p className="text-xs sm:text-sm text-slate-600">
-                      <strong>Monday – Saturday:</strong> 9:30 AM – 7:30 PM
+                      <strong>{cp.weekdaysLabel}</strong> {cp.weekdaysVal}
                     </p>
                     <p className="text-xs sm:text-sm text-slate-600">
-                      <strong>Sunday:</strong> 10:00 AM – 1:00 PM (Emergency & Prior Appointments)
+                      <strong>{cp.sundayLabel}</strong> {cp.sundayVal}
                     </p>
                     <div className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-xs font-semibold">
                       <ShieldCheck className="w-3.5 h-3.5" />
-                      <span>24/7 Ocular Trauma & Retinal Detachment on call</span>
+                      <span>{cp.traumaBadge}</span>
                     </div>
                   </div>
                 </div>
@@ -215,13 +218,13 @@ export default function ContactContent() {
               <div className="bg-[#F8FAFC] p-8 sm:p-10 rounded-3xl border border-slate-200/80 shadow-sm">
                 <div className="mb-6 space-y-1">
                   <span className="text-xs font-bold text-[#C59B27] uppercase tracking-wider">
-                    Quick Clinical Inquiry
+                    {cp.formEyebrow}
                   </span>
                   <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#0A1E3F]">
-                    Send a Message or Request a Callback
+                    {cp.formTitle}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-500">
-                    Our care coordinator will respond promptly during clinic working hours.
+                    {cp.formSubtitle}
                   </p>
                 </div>
 
@@ -231,11 +234,11 @@ export default function ContactContent() {
                       <CheckCircle2 className="w-8 h-8" />
                     </div>
                     <h4 className="font-heading text-xl font-bold text-[#0A1E3F]">
-                      Inquiry Received Successfully!
+                      {cp.successTitle}
                     </h4>
                     <p className="text-sm text-slate-600 max-w-md mx-auto">
-                      Thank you, <strong className="text-[#0A1E3F]">{formData.name}</strong>. Our front desk will call you at{' '}
-                      <strong className="text-[#0A1E3F]">{formData.phone}</strong> shortly to confirm details.
+                      {cp.successThankYou} <strong className="text-[#0A1E3F]">{formData.name}</strong>. {cp.successCallPrefix}{' '}
+                      <strong className="text-[#0A1E3F]">{formData.phone}</strong> {cp.successCallSuffix}
                     </p>
                     <div className="pt-2 flex justify-center gap-3">
                       <button
@@ -243,13 +246,13 @@ export default function ContactContent() {
                         className="px-5 py-2.5 rounded-lg bg-[#059669] hover:bg-[#047857] text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer transition-all"
                       >
                         <MessageCircle className="w-4 h-4" />
-                        <span>Chat via WhatsApp Now</span>
+                        <span>{cp.chatWhatsAppNow}</span>
                       </button>
                       <button
                         onClick={() => setSubmitted(false)}
                         className="px-5 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer transition-all"
                       >
-                        Send Another Inquiry
+                        {cp.sendAnother}
                       </button>
                     </div>
                   </div>
@@ -258,28 +261,28 @@ export default function ContactContent() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-xs font-bold text-[#0A1E3F] uppercase tracking-wider mb-1.5">
-                          Patient Full Name *
+                          {cp.nameLabel}
                         </label>
                         <input
                           type="text"
                           required
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          placeholder="e.g. Rajesh Sharma"
+                          placeholder={cp.namePlaceholder}
                           className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0A1E3F] focus:border-transparent transition-all"
                         />
                       </div>
 
                       <div>
                         <label className="block text-xs font-bold text-[#0A1E3F] uppercase tracking-wider mb-1.5">
-                          Phone Number *
+                          {cp.phoneLabel}
                         </label>
                         <input
                           type="tel"
                           required
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          placeholder="e.g. +91 98765 43210"
+                          placeholder={cp.phonePlaceholder}
                           className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0A1E3F] focus:border-transparent transition-all"
                         />
                       </div>
@@ -288,47 +291,44 @@ export default function ContactContent() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-xs font-bold text-[#0A1E3F] uppercase tracking-wider mb-1.5">
-                          Email Address (Optional)
+                          {cp.emailLabel}
                         </label>
                         <input
                           type="email"
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          placeholder="e.g. rajesh@example.com"
+                          placeholder={cp.emailPlaceholder}
                           className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0A1E3F] focus:border-transparent transition-all"
                         />
                       </div>
 
                       <div>
                         <label className="block text-xs font-bold text-[#0A1E3F] uppercase tracking-wider mb-1.5">
-                          Primary Eye Concern
+                          {cp.concernLabel}
                         </label>
                         <select
                           value={formData.concern}
                           onChange={(e) => setFormData({ ...formData, concern: e.target.value })}
                           className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0A1E3F] focus:border-transparent transition-all"
                         >
-                          <option value="">Select Specialty / Concern</option>
-                          <option value="Retina & Macula Consultation">Retina & Macula Consultation</option>
-                          <option value="Cataract & Lens Replacement">Cataract & Lens Replacement</option>
-                          <option value="Diabetic Retinopathy Screening">Diabetic Retinopathy Screening</option>
-                          <option value="Intravitreal Injections (Anti-VEGF)">Intravitreal Injections (Anti-VEGF)</option>
-                          <option value="Floaters & Sudden Flashes">Floaters & Sudden Flashes (Urgent)</option>
-                          <option value="Glaucoma Evaluation">Glaucoma Evaluation</option>
-                          <option value="Comprehensive Eye Checkup">Comprehensive Eye Checkup</option>
+                          {cp.concernOptions.map((opt) => (
+                            <option key={opt.value} value={opt.value}>
+                              {opt.label}
+                            </option>
+                          ))}
                         </select>
                       </div>
                     </div>
 
                     <div>
                       <label className="block text-xs font-bold text-[#0A1E3F] uppercase tracking-wider mb-1.5">
-                        Describe Symptoms or Queries
+                        {cp.messageLabel}
                       </label>
                       <textarea
                         rows={4}
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        placeholder="Please share details such as duration of blurred vision, diabetic history, previous reports, or preferred consultation dates..."
+                        placeholder={cp.messagePlaceholder}
                         className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0A1E3F] focus:border-transparent transition-all resize-none"
                       />
                     </div>
@@ -339,7 +339,7 @@ export default function ContactContent() {
                         className="flex-1 py-3.5 px-6 rounded-xl bg-[#0A1E3F] hover:bg-[#122B55] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
                       >
                         <Send className="w-4 h-4 text-[#DFBF64]" />
-                        <span>Submit Consultation Inquiry</span>
+                        <span>{cp.submitBtn}</span>
                       </button>
 
                       <button
@@ -348,12 +348,12 @@ export default function ContactContent() {
                         className="py-3.5 px-6 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0"
                       >
                         <MessageCircle className="w-4 h-4" />
-                        <span>Quick WhatsApp</span>
+                        <span>{cp.quickWhatsApp}</span>
                       </button>
                     </div>
 
                     <p className="text-[11.5px] text-slate-500 text-center pt-2">
-                      🔒 Your clinical data is strictly private. We never share patient information.
+                      {cp.privacyNote}
                     </p>
                   </form>
                 )}
@@ -368,13 +368,13 @@ export default function ContactContent() {
         <Container>
           <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
             <span className="text-xs font-bold text-[#C59B27] uppercase tracking-wider">
-              Easy Location & Travel
+              {cp.routeEyebrow}
             </span>
             <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#0A1E3F]">
-              How to Reach Nirvaya Eyecare Centre
+              {cp.routeTitle}
             </h2>
             <p className="text-sm text-slate-600">
-              Situated in an easily accessible zone of Bhopal with seamless connectivity from major city nodes.
+              {cp.routeSubtitle}
             </p>
           </div>
 
@@ -383,9 +383,9 @@ export default function ContactContent() {
               <div className="w-10 h-10 rounded-xl bg-[#0A1E3F]/5 text-[#C59B27] flex items-center justify-center">
                 <Navigation className="w-5 h-5" />
               </div>
-              <h3 className="font-heading font-bold text-[#0A1E3F] text-base">From Bhopal Railway Station</h3>
+              <h3 className="font-heading font-bold text-[#0A1E3F] text-base">{cp.routeNodes[0].title}</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Approx. 15–20 minutes via Ayodhya Bypass. Direct auto-rickshaws and cabs are readily available round-the-clock.
+                {cp.routeNodes[0].desc}
               </p>
             </div>
 
@@ -393,9 +393,9 @@ export default function ContactContent() {
               <div className="w-10 h-10 rounded-xl bg-[#0A1E3F]/5 text-[#C59B27] flex items-center justify-center">
                 <Building2 className="w-5 h-5" />
               </div>
-              <h3 className="font-heading font-bold text-[#0A1E3F] text-base">From MP Nagar / New Market</h3>
+              <h3 className="font-heading font-bold text-[#0A1E3F] text-base">{cp.routeNodes[1].title}</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Approx. 20–25 minutes via Link Road 1 / Chetak Bridge to Ayodhya Bypass. Smooth arterial road transit.
+                {cp.routeNodes[1].desc}
               </p>
             </div>
 
@@ -403,9 +403,9 @@ export default function ContactContent() {
               <div className="w-10 h-10 rounded-xl bg-[#0A1E3F]/5 text-[#C59B27] flex items-center justify-center">
                 <Car className="w-5 h-5" />
               </div>
-              <h3 className="font-heading font-bold text-[#0A1E3F] text-base">Parking & Accessibility</h3>
+              <h3 className="font-heading font-bold text-[#0A1E3F] text-base">{cp.routeNodes[2].title}</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Dedicated on-premises ground-level vehicle parking with ramp accessibility for elderly and wheelchair-assisted patients.
+                {cp.routeNodes[2].desc}
               </p>
             </div>
           </div>

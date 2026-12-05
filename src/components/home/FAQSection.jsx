@@ -14,17 +14,16 @@ import {
   ExternalLink
 } from 'lucide-react';
 import { HOMEPAGE_FAQS, ALL_FAQS } from '@/data/faqData';
-import en from '@/locales/en.json';
+import { useLanguage } from '@/context/LanguageContext';
 
 // Backwards compatibility alias for exports
 export const CLINICAL_FAQS = ALL_FAQS.slice(0, 5);
 export const DOCTOR_LICENSE_FAQS = CLINICAL_FAQS;
 
-export default function FAQSection({ currentLang = 'en' }) {
+export default function FAQSection() {
+  const { lang, t } = useLanguage();
   // First item open by default
   const [openIndex, setOpenIndex] = useState(0);
-
-  const lang = currentLang === 'hi' ? 'hi' : 'en';
 
   const toggleFaq = (index) => {
     setOpenIndex((prev) => (prev === index ? null : index));
@@ -133,13 +132,9 @@ export default function FAQSection({ currentLang = 'en' }) {
           <div className="reveal-up text-center mb-10 sm:mb-14">
             <SectionHeading
               align="center"
-              eyebrow={lang === 'hi' ? 'मरीजों के सामान्य प्रश्न' : en.faq.eyebrow}
-              title={lang === 'hi' ? 'अक्सर पूछे जाने वाले प्रश्न' : en.faq.title}
-              description={
-                lang === 'hi'
-                  ? 'अपॉइंटमेंट प्रक्रिया, पुतली फैलाने का समय, मोतियाबिंद डे-केयर सर्जरी और निर्वाया आईकेयर सेंटर में आपकी यात्रा से संबंधित स्पष्ट जानकारी।'
-                  : en.faq.description
-              }
+              eyebrow={t.faq.eyebrow}
+              title={t.faq.title}
+              description={t.faq.description}
             />
           </div>
 
@@ -147,6 +142,8 @@ export default function FAQSection({ currentLang = 'en' }) {
           <div className="space-y-3.5">
             {HOMEPAGE_FAQS.map((faq, index) => {
               const isOpen = openIndex === index;
+              const categoryLabel = typeof faq.categoryLabel === 'object' ? (faq.categoryLabel[lang] || faq.categoryLabel.en) : faq.categoryLabel;
+              const keyTakeaway = typeof faq.keyTakeaway === 'object' ? (faq.keyTakeaway[lang] || faq.keyTakeaway.en) : faq.keyTakeaway;
               return (
                 <div
                   key={faq.id}
@@ -175,7 +172,7 @@ export default function FAQSection({ currentLang = 'en' }) {
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 mb-0.5">
                           <span className="text-[10px] font-bold uppercase tracking-wider text-[#C59B27] bg-[#C59B27]/10 px-2 py-0.5 rounded border border-[#C59B27]/20">
-                            {faq.categoryLabel}
+                            {categoryLabel}
                           </span>
                         </div>
                         <h3 className="font-heading font-bold text-sm sm:text-base text-[#0A1E3F] leading-snug">
@@ -200,10 +197,10 @@ export default function FAQSection({ currentLang = 'en' }) {
                         {faq.answer[lang]}
                       </p>
 
-                      {faq.keyTakeaway && (
+                      {keyTakeaway && (
                         <div className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-700 font-medium">
                           <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                          <span>{faq.keyTakeaway}</span>
+                          <span>{keyTakeaway}</span>
                         </div>
                       )}
                     </div>
@@ -219,7 +216,7 @@ export default function FAQSection({ currentLang = 'en' }) {
               href="/faq"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white border border-slate-300 hover:border-[#DFBF64] text-[#0A1E3F] font-bold text-xs sm:text-sm shadow-xs hover:shadow-md transition-all group"
             >
-              <span>{en.faq.dedicatedPageCTA}</span>
+              <span>{t.faq.dedicatedPageCTA}</span>
               <ArrowRight className="w-4 h-4 text-[#DFBF64] group-hover:translate-x-1 transition-transform" />
             </SafeLink>
           </div>
@@ -232,25 +229,21 @@ export default function FAQSection({ currentLang = 'en' }) {
               </div>
               <div>
                 <h4 className="font-bold text-sm sm:text-base text-[#0A1E3F]">
-                  {lang === 'hi'
-                    ? 'क्या आपका कोई ऐसा प्रश्न है जिसका उत्तर यहां नहीं है?'
-                    : en.faq.unansweredTitle}
+                  {t.faq.unansweredTitle}
                 </h4>
                 <p className="text-xs text-slate-600 mt-0.5">
-                  {lang === 'hi'
-                    ? 'हमारे क्लिनिक समन्वयक से +91 755 492 8200 पर बात करें या व्हाट्सएप पर पूछें।'
-                    : en.faq.unansweredDesc}
+                  {t.faq.unansweredDesc}
                 </p>
               </div>
             </div>
 
             <div className="flex items-center gap-2.5 shrink-0 w-full sm:w-auto">
               <SafeLink
-                href={`tel:${en.faq.phone.replace(/[^0-9+]/g, '')}`}
+                href={`tel:${t.faq.phone.replace(/[^0-9+]/g, '')}`}
                 className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-[#0A1E3F] font-bold text-xs shadow-2xs hover:bg-slate-50 transition"
               >
                 <PhoneCall className="w-3.5 h-3.5 text-[#00aeef]" />
-                <span>{en.faq.phone}</span>
+                <span>{t.faq.phone}</span>
               </SafeLink>
               <SafeLink
                 href="https://wa.me/917554928200"
@@ -259,7 +252,7 @@ export default function FAQSection({ currentLang = 'en' }) {
                 className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-2xs transition"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
-                <span>{en.faq.whatsapp}</span>
+                <span>{t.faq.whatsapp}</span>
               </SafeLink>
             </div>
           </div>

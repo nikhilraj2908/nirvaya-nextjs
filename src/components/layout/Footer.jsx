@@ -14,7 +14,7 @@ import {
   ExternalLink,
   X
 } from 'lucide-react';
-import en from '@/locales/en.json';
+import { useLanguage } from '@/context/LanguageContext';
 
 const InstagramIcon = ({ className = 'w-4 h-4' }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -33,6 +33,7 @@ const LinkedinIcon = ({ className = 'w-4 h-4' }) => (
 );
 
 export default function Footer() {
+  const { t } = useLanguage();
   const [legalModal, setLegalModal] = useState(null);
 
   return (
@@ -44,12 +45,12 @@ export default function Footer() {
             <Logo type="round" size="md" />
 
             <p className="text-slate-300 text-xs leading-relaxed pt-2">
-              {en.footer.tagline}
+              {t.footer.tagline}
             </p>
 
             <div className="pt-2 text-[11px] text-slate-400 space-y-1">
-              <p>{en.footer.legalEntityLabel} <span className="text-slate-200 font-semibold">{CLINIC_INFO.legalEntity}</span></p>
-              <p>{en.footer.medicalDirectorLabel} <span className="text-[#DFBF64] font-semibold">{CLINIC_INFO.medicalDirector}</span></p>
+              <p>{t.footer.legalEntityLabel} <span className="text-slate-200 font-semibold">{t.clinic.legalEntity}</span></p>
+              <p>{t.footer.medicalDirectorLabel} <span className="text-[#DFBF64] font-semibold">{t.clinic.medicalDirector}</span></p>
             </div>
 
             {/* Social Links */}
@@ -78,7 +79,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition-colors"
               >
-                <span>{en.footer.googleBusinessProfile}</span>
+                <span>{t.footer.googleBusinessProfile}</span>
                 <ExternalLink className="w-3 h-3 text-[#DFBF64]" />
               </SafeLink>
             </div>
@@ -87,49 +88,49 @@ export default function Footer() {
           {/* Column 2: Clinical Services (3 cols) */}
           <div className="lg:col-span-3 space-y-3">
             <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-4 border-b border-slate-800 pb-2">
-              {en.footer.clinicalSpecialtiesTitle}
+              {t.footer.clinicalSpecialtiesTitle}
             </h4>
             <ul className="space-y-2 text-xs text-slate-300">
               <li>
-                <SafeLink href="/services#services-retina" className="hover:text-[#DFBF64] transition-colors flex items-center gap-1.5">
+                <SafeLink href="/services#services-vitreoretinal" className="hover:text-[#DFBF64] transition-colors flex items-center gap-1.5">
                   <ChevronRight className="w-3 h-3 text-[#DFBF64]" />
-                  Retina & Vitreoretinal Surgery
+                  {t.footer.specialtiesLinks[0]}
                 </SafeLink>
               </li>
               <li>
                 <SafeLink href="/services#services-injections" className="hover:text-[#DFBF64] transition-colors flex items-center gap-1.5">
                   <ChevronRight className="w-3 h-3 text-[#DFBF64]" />
-                  Intravitreal Anti-VEGF Injections
+                  {t.footer.specialtiesLinks[1]}
                 </SafeLink>
               </li>
               <li>
-                <SafeLink href="/services#services-diabetic" className="hover:text-[#DFBF64] transition-colors flex items-center gap-1.5">
+                <SafeLink href="/services#services-lasers" className="hover:text-[#DFBF64] transition-colors flex items-center gap-1.5">
                   <ChevronRight className="w-3 h-3 text-[#DFBF64]" />
-                  Diabetic Retinopathy Care
+                  {t.footer.specialtiesLinks[2]}
                 </SafeLink>
               </li>
               <li>
                 <SafeLink href="/services#services-rop" className="hover:text-[#DFBF64] transition-colors flex items-center gap-1.5">
                   <ChevronRight className="w-3 h-3 text-[#DFBF64]" />
-                  Neonatal ROP Screening
+                  {t.footer.specialtiesLinks[3]}
                 </SafeLink>
               </li>
               <li>
                 <SafeLink href="/services#services-cataract" className="hover:text-[#DFBF64] transition-colors flex items-center gap-1.5">
                   <ChevronRight className="w-3 h-3 text-[#DFBF64]" />
-                  Micro-Incision Cataract (Phaco)
+                  {t.footer.specialtiesLinks[4]}
                 </SafeLink>
               </li>
               <li>
-                <SafeLink href="/services#services-uveitis" className="hover:text-[#DFBF64] transition-colors flex items-center gap-1.5">
+                <SafeLink href="/services#services-lasik" className="hover:text-[#DFBF64] transition-colors flex items-center gap-1.5">
                   <ChevronRight className="w-3 h-3 text-[#DFBF64]" />
-                  Uveitis & Ocular Inflammation
+                  {t.footer.specialtiesLinks[5]}
                 </SafeLink>
               </li>
               <li>
                 <SafeLink href="/services" className="hover:text-[#DFBF64] transition-colors flex items-center gap-1.5">
                   <ChevronRight className="w-3 h-3 text-[#DFBF64]" />
-                  {en.footer.viewAllSpecialties}
+                  {t.footer.viewAllSpecialties}
                 </SafeLink>
               </li>
             </ul>
@@ -138,47 +139,47 @@ export default function Footer() {
           {/* Column 3: Patient Resources & Quick Links (2 cols) */}
           <div className="lg:col-span-2 space-y-3">
             <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-4 border-b border-slate-800 pb-2">
-              {en.footer.patientCareTitle}
+              {t.footer.patientCareTitle}
             </h4>
             <ul className="space-y-2 text-xs text-slate-300">
               <li>
                 <SafeLink href="/about" className="hover:text-[#DFBF64] transition-colors">
-                  About Nirvaya
+                  {t.footer.patientCareLinks[0]}
                 </SafeLink>
               </li>
               <li>
                 <SafeLink href="/doctors" className="hover:text-[#DFBF64] transition-colors">
-                  Dr Sandhya Gaur
+                  {t.footer.patientCareLinks[1]}
                 </SafeLink>
               </li>
               <li>
                 <SafeLink href="/services" className="hover:text-[#DFBF64] transition-colors">
-                  Clinical Services
+                  {t.footer.patientCareLinks[2]}
                 </SafeLink>
               </li>
               <li>
                 <SafeLink href="/technology" className="hover:text-[#DFBF64] transition-colors">
-                  Technology & OT
+                  {t.footer.patientCareLinks[3]}
                 </SafeLink>
               </li>
               <li>
                 <SafeLink href="/contact" className="hover:text-[#DFBF64] transition-colors">
-                  Clinic Location & Map
+                  {t.footer.patientCareLinks[4]}
                 </SafeLink>
               </li>
               <li>
                 <SafeLink href="/article" className="hover:text-[#DFBF64] transition-colors">
-                  Articles & Eye Guides
+                  {t.footer.patientCareLinks[5]}
                 </SafeLink>
               </li>
               <li>
                 <SafeLink href="/research" className="hover:text-[#DFBF64] transition-colors">
-                  Research Publications
+                  {t.footer.patientCareLinks[6]}
                 </SafeLink>
               </li>
               <li>
                 <SafeLink href="/faq" className="hover:text-[#DFBF64] transition-colors">
-                  Patient FAQs
+                  {t.footer.patientCareLinks[7]}
                 </SafeLink>
               </li>
               <li>
@@ -186,7 +187,7 @@ export default function Footer() {
                   href="/pre-book"
                   className="hover:text-[#DFBF64] text-amber-300 font-bold block pt-1"
                 >
-                  {en.footer.preBookSlot}
+                  {t.footer.preBookSlot}
                 </SafeLink>
               </li>
             </ul>
@@ -195,13 +196,13 @@ export default function Footer() {
           {/* Column 4: Contact, Timings & Emergency (3 cols) */}
           <div className="lg:col-span-3 space-y-3">
             <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-4 border-b border-slate-800 pb-2">
-              {en.footer.clinicContactHoursTitle}
+              {t.footer.clinicContactHoursTitle}
             </h4>
             <div className="space-y-2.5 text-xs text-slate-300">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
                 <span>
-                  {CLINIC_INFO.addressLine1}, {CLINIC_INFO.addressLine2}, {CLINIC_INFO.city} - {CLINIC_INFO.pincode}
+                  {t.clinic.addressLine1}, {t.clinic.addressLine2}, {t.clinic.city} - {t.clinic.pincode}
                 </span>
               </div>
               <div className="flex items-center gap-2.5">
@@ -219,8 +220,8 @@ export default function Footer() {
               <div className="flex items-start gap-2.5 pt-1">
                 <Clock className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-semibold text-white">Mon - Sat: 9:30 AM - 7:30 PM</p>
-                  <p className="text-[11px] text-slate-400">Sunday: Prior Slots / Emergency</p>
+                  <p className="font-semibold text-white">{t.footer.timingsMain}</p>
+                  <p className="text-[11px] text-slate-400">{t.footer.timingsSunday}</p>
                 </div>
               </div>
             </div>
@@ -230,17 +231,17 @@ export default function Footer() {
         {/* Medical & Statutory Disclaimer */}
         <div className="py-6 border-b border-slate-800 text-[11px] text-slate-400 leading-relaxed space-y-1.5">
           <p>
-            <strong className="text-slate-300">{en.footer.disclaimerTitle}</strong> {en.footer.disclaimerText}
+            <strong className="text-slate-300">{t.footer.disclaimerTitle}</strong> {t.footer.disclaimerText}
           </p>
           <p>
-            {en.footer.dpdpNotice}
+            {t.footer.dpdpNotice}
           </p>
         </div>
 
         {/* Bottom Bar: Copyright & Legal Policies */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
           <p>
-            © 2026 {CLINIC_INFO.legalEntity}. {en.footer.allRightsReserved}
+            © 2026 {t.clinic.legalEntity}. {t.footer.allRightsReserved}
           </p>
           <div className="flex items-center gap-4">
             <button
@@ -248,7 +249,7 @@ export default function Footer() {
               onClick={() => setLegalModal('privacy')}
               className="hover:text-slate-200 transition-colors underline cursor-pointer"
             >
-              {en.footer.privacyPolicy}
+              {t.footer.privacyPolicy}
             </button>
             <span>•</span>
             <button
@@ -256,7 +257,7 @@ export default function Footer() {
               onClick={() => setLegalModal('terms')}
               className="hover:text-slate-200 transition-colors underline cursor-pointer"
             >
-              {en.footer.termsOfUse}
+              {t.footer.termsOfUse}
             </button>
             <span>•</span>
             <button
@@ -264,7 +265,7 @@ export default function Footer() {
               onClick={() => setLegalModal('disclaimer')}
               className="hover:text-slate-200 transition-colors underline cursor-pointer"
             >
-              {en.footer.patientCharter}
+              {t.footer.patientCharter}
             </button>
           </div>
         </div>
@@ -282,17 +283,13 @@ export default function Footer() {
                 <X className="w-5 h-5" />
               </button>
               <h3 className="text-lg font-bold text-[#0A1E3F] mb-3 capitalize">
-                {legalModal === 'privacy' && 'Privacy Policy & DPDP Notice'}
-                {legalModal === 'terms' && 'Terms of Use'}
-                {legalModal === 'disclaimer' && 'Patient Rights & Clinical Charter'}
+                {legalModal === 'privacy' && t.footer.legalModals.privacyTitle}
+                {legalModal === 'terms' && t.footer.legalModals.termsTitle}
+                {legalModal === 'disclaimer' && t.footer.legalModals.disclaimerTitle}
               </h3>
               <div className="text-xs text-slate-600 space-y-3 max-h-[60vh] overflow-y-auto pr-1">
-                <p>
-                  At M/s Nirvaya Health, patient confidentiality is held with the highest ethical commitment. We do not sell or monetize personal contact data. Pre-booking submissions are strictly utilized by our front-desk coordinators to coordinate clinic appointments and patient follow-ups.
-                </p>
-                <p>
-                  Diagnostic procedures and surgical interventions are discussed transparently with patients prior to execution, detailing clinical indications, alternative options, and projected recovery courses.
-                </p>
+                <p>{t.footer.legalModals.p1}</p>
+                <p>{t.footer.legalModals.p2}</p>
               </div>
               <div className="mt-6 flex justify-end">
                 <button
@@ -300,7 +297,7 @@ export default function Footer() {
                   onClick={() => setLegalModal(null)}
                   className="px-4 py-2 rounded-xl bg-[#0A1E3F] text-white text-xs font-semibold cursor-pointer"
                 >
-                  {en.footer.close}
+                  {t.footer.close}
                 </button>
               </div>
             </div>

@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Check, Award, Clock } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 function DoctorAvatar({ doctor, isSelected, initials }) {
   const [imgError, setImgError] = useState(false);
@@ -33,11 +34,14 @@ export default function DoctorSelector({
   onSelectDoctor,
   loading = false
 }) {
+  const { t } = useLanguage();
+  const pb = t.preBookPage;
+
   if (loading) {
     return (
       <div className="space-y-3">
         <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">
-          Step 1 • Select Consulting Eye Surgeon
+          {pb.step1DoctorLabel}
         </label>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {[1, 2, 3].map((i) => (
@@ -61,10 +65,10 @@ export default function DoctorSelector({
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <label id="doctor-selector-label" className="block text-xs font-bold uppercase tracking-wider text-slate-600">
-          Step 1 • Select Consulting Eye Surgeon
+          {pb.step1DoctorLabel}
         </label>
         <span className="text-[11px] font-medium text-slate-400">
-          {doctors.length} Specialists Available
+          {doctors.length} {pb.specialistsAvailable}
         </span>
       </div>
 
@@ -84,9 +88,9 @@ export default function DoctorSelector({
 
           const workingDaysLabel = Array.isArray(doctor.availableDays)
             ? doctor.availableDays.length === 6
-              ? 'Mon - Sat'
+              ? pb.monToSat
               : doctor.availableDays.map((d) => d.slice(0, 3)).join(', ')
-            : 'Clinical Sessions';
+            : pb.clinicalSessions;
 
           return (
             <button
@@ -132,7 +136,7 @@ export default function DoctorSelector({
                     </h4>
                   </div>
                   <p className="text-[11px] font-semibold text-slate-500 truncate">
-                    {doctor.qualification || 'Specialist Eye Surgeon'}
+                    {doctor.qualification || pb.specialistSurgeon}
                   </p>
                   <p className="text-[11px] text-slate-600 line-clamp-1 mt-0.5 font-medium">
                     {doctor.specialties && doctor.specialties[0]

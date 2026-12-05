@@ -29,6 +29,7 @@ import {
   ShieldCheck,
   Building2
 } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 const isAbortError = (err) => {
   if (!err) return false;
@@ -45,6 +46,8 @@ const isAbortError = (err) => {
 };
 
 export default function PreBookContent() {
+  const { t } = useLanguage();
+  const pb = t.preBookPage;
   const searchParams = useSearchParams();
   const queryDoctorId = searchParams.get('doctorId');
   const querySpecialty = searchParams.get('specialty');
@@ -335,9 +338,7 @@ export default function PreBookContent() {
       console.warn('[PreBookPage] Booking failed:', err.message);
       if (err.status === 409 || err.code === 'SLOT_CONFLICT') {
         setIsSlotConflict(true);
-        setSubmitError(
-          'This consultation slot was just taken by another patient. Your contact details have been preserved — please choose another open slot.'
-        );
+        setSubmitError(pb.slotConflictMsg);
         fetchSlotsForDate(selectedDoctorId, selectedDate);
       } else {
         setSubmitError(err.message || 'An unexpected error occurred while saving your appointment.');
@@ -379,15 +380,14 @@ export default function PreBookContent() {
         <div className="mb-8 max-w-3xl">
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#0A1E3F]/5 border border-[#0A1E3F]/10 text-xs font-bold text-[#0A1E3F] mb-3 animate-fade-in-up stagger-1">
             <ShieldCheck className="w-3.5 h-3.5 text-[#C59B27]" />
-            <span>Real-Time Clinical Scheduling Engine</span>
+            <span>{pb.badge}</span>
           </div>
 
           <h1 className="text-2xl sm:text-4xl font-extrabold text-[#0A1E3F] tracking-tight animate-fade-in-up stagger-2">
-            Book an Eye Care Consultation
+            {pb.title}
           </h1>
           <p className="text-sm sm:text-base text-slate-600 mt-2 font-medium animate-fade-in-up stagger-3">
-            Select your consulting ophthalmologist, view verified calendar availability, and
-            reserve your consultation with immediate confirmation.
+            {pb.subtitle}
           </p>
 
           {/* Stepper Indicator */}
@@ -406,7 +406,7 @@ export default function PreBookContent() {
               >
                 1
               </span>
-              <span>Doctor, Date & Slot</span>
+              <span>{pb.step1}</span>
             </div>
 
             <span className="text-slate-300 shrink-0">→</span>
@@ -431,7 +431,7 @@ export default function PreBookContent() {
               >
                 2
               </span>
-              <span>Patient Details</span>
+              <span>{pb.step2}</span>
             </div>
 
             <span className="text-slate-300 shrink-0">→</span>
@@ -450,7 +450,7 @@ export default function PreBookContent() {
               >
                 3
               </span>
-              <span>Confirmation</span>
+              <span>{pb.step3}</span>
             </div>
           </div>
         </div>
@@ -507,24 +507,24 @@ export default function PreBookContent() {
               <div className="bg-white p-3.5 rounded-xl border border-slate-200 flex items-center space-x-3">
                 <ShieldCheck className="w-5 h-5 text-[#DFBF64] shrink-0" />
                 <div>
-                  <span className="font-bold text-slate-800 block">AIIMS Faculty Led</span>
-                  <span>Direct consultation with fellowship-trained surgeon.</span>
+                  <span className="font-bold text-slate-800 block">{pb.trustCards[0].title}</span>
+                  <span>{pb.trustCards[0].desc}</span>
                 </div>
               </div>
 
               <div className="bg-white p-3.5 rounded-xl border border-slate-200 flex items-center space-x-3">
                 <Clock className="w-5 h-5 text-[#DFBF64] shrink-0" />
                 <div>
-                  <span className="font-bold text-slate-800 block">Unhurried Clinical Care</span>
-                  <span>Discrete 30-minute consultation window.</span>
+                  <span className="font-bold text-slate-800 block">{pb.trustCards[1].title}</span>
+                  <span>{pb.trustCards[1].desc}</span>
                 </div>
               </div>
 
               <div className="bg-white p-3.5 rounded-xl border border-slate-200 flex items-center space-x-3">
                 <Building2 className="w-5 h-5 text-[#DFBF64] shrink-0" />
                 <div>
-                  <span className="font-bold text-slate-800 block">Class 100 HEPA OT</span>
-                  <span>Super-specialty vitreoretinal & phaco surgical suite.</span>
+                  <span className="font-bold text-slate-800 block">{pb.trustCards[2].title}</span>
+                  <span>{pb.trustCards[2].desc}</span>
                 </div>
               </div>
             </div>

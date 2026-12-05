@@ -5,8 +5,12 @@ import SafeLink from '@/components/common/SafeLink';
 import { Search, Clock, ArrowRight, User, BookOpen, FileText } from 'lucide-react';
 import Container from '@/components/common/Container';
 import { getBlogs, getBlogCategories } from '@/services/api';
+import { useLanguage } from '@/context/LanguageContext';
+import blogsHi from '@/locales/blogs_hi.json';
 
 export default function BlogListContent({ initialBlogs = [], initialCategories = [] }) {
+  const { isHindi, t } = useLanguage();
+  const ap = t.articlesPage;
   const [allBlogs, setAllBlogs] = useState(initialBlogs);
   const [categories, setCategories] = useState(
     initialCategories.length > 0
@@ -51,21 +55,38 @@ export default function BlogListContent({ initialBlogs = [], initialCategories =
 
   const blogs = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
-    return allBlogs.filter((blog) => {
-      const matchesCategory =
-        selectedCategory === 'All' ||
-        (blog.category && blog.category.toLowerCase() === selectedCategory.toLowerCase());
+    return allBlogs
+      .filter((blog) => {
+        const matchesCategory =
+          selectedCategory === 'All' ||
+          (blog.category && blog.category.toLowerCase() === selectedCategory.toLowerCase());
 
-      const matchesSearch =
-        !query ||
-        (blog.title && blog.title.toLowerCase().includes(query)) ||
-        (blog.excerpt && blog.excerpt.toLowerCase().includes(query)) ||
-        (blog.category && blog.category.toLowerCase().includes(query)) ||
-        (Array.isArray(blog.tags) && blog.tags.some((t) => t.toLowerCase().includes(query)));
+        const hiData = isHindi && blog.slug ? blogsHi.articles?.[blog.slug] : null;
+        const matchesSearch =
+          !query ||
+          (blog.title && blog.title.toLowerCase().includes(query)) ||
+          (blog.excerpt && blog.excerpt.toLowerCase().includes(query)) ||
+          (blog.category && blog.category.toLowerCase().includes(query)) ||
+          (hiData?.title && hiData.title.toLowerCase().includes(query)) ||
+          (hiData?.excerpt && hiData.excerpt.toLowerCase().includes(query)) ||
+          (hiData?.category && hiData.category.toLowerCase().includes(query)) ||
+          (Array.isArray(blog.tags) && blog.tags.some((t) => t.toLowerCase().includes(query)));
 
-      return matchesCategory && matchesSearch;
-    });
-  }, [allBlogs, selectedCategory, searchQuery]);
+        return matchesCategory && matchesSearch;
+      })
+      .map((blog) => {
+        if (!isHindi || !blog.slug || !blogsHi.articles?.[blog.slug]) {
+          return blog;
+        }
+        const hiArticle = blogsHi.articles[blog.slug];
+        return {
+          ...blog,
+          title: hiArticle.title || blog.title,
+          category: hiArticle.category || blogsHi.categories?.[blog.category] || blog.category,
+          excerpt: hiArticle.excerpt || blog.excerpt
+        };
+      });
+  }, [allBlogs, selectedCategory, searchQuery, isHindi]);
 
   return (
     <div className="min-h-screen bg-[#F8FAFC]">
@@ -74,24 +95,25 @@ export default function BlogListContent({ initialBlogs = [], initialCategories =
         <Container>
           <nav className="flex items-center gap-2 text-xs text-slate-400 mb-6 font-medium">
             <SafeLink href="/" className="hover:text-[#DFBF64] transition-colors">
-              Home
+              {t.common.home}
             </SafeLink>
             <span>/</span>
-            <span className="text-[#DFBF64]">Clinical Blog</span>
+            <span className="text-[#DFBF64]">{ap.breadcrumb}</span>
           </nav>
 
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase bg-[#C59B27]/20 text-[#DFBF64] border border-[#C59B27]/40 mb-4">
               <BookOpen className="w-3.5 h-3.5" />
-              <span>Patient Education & Medical Guides</span>
+              <span>{ap.badge}</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-white tracking-tight">
-              Clinical Articles & Insights
+              {ap.title}
             </h1>
 
             <p className="mt-3.5 text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
-              Practical medical perspectives on vitreoretinal health, diabetic eye disease, early warning signs, and modern ophthalmic surgical care by <span className="text-[#DFBF64] font-medium">Dr. Sandhya Gaur (MD AIIMS)</span>.
+              {ap.subtitlePrefix}{' '}
+              <span className="text-[#DFBF64] font-medium">{ap.subtitleAuthor}</span>
             </p>
           </div>
         </Container>
@@ -112,6 +134,7 @@ export default function BlogListContent({ initialBlogs = [], initialCategories =
                   ]
               ).map((cat, idx) => {
                 const catName = typeof cat === 'string' ? cat : (cat?.name || String(cat || ''));
+                const displayCatName = isHindi ? (blogsHi.categories?.[catName] || catName) : catName;
                 const count = typeof cat === 'object' && cat?.count !== undefined ? `(${cat.count})` : '';
 
                 return (
@@ -125,7 +148,7 @@ export default function BlogListContent({ initialBlogs = [], initialCategories =
                         : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300 hover:bg-slate-50'
                     }`}
                   >
-                    {catName} {count}
+                    {displayCatName} {count}
                   </button>
                 );
               })}
@@ -136,7 +159,7 @@ export default function BlogListContent({ initialBlogs = [], initialCategories =
               <Search className="w-4 h-4 absolute left-3.5 top-3 text-slate-400" />
               <input
                 type="text"
-                placeholder="Search articles..."
+                placeholder={ap.searchPlaceholder}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-10 pr-4 py-2 bg-white text-sm border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[#C59B27] focus:border-transparent text-slate-800 placeholder-slate-400"
@@ -148,14 +171,14 @@ export default function BlogListContent({ initialBlogs = [], initialCategories =
           {loading ? (
             <div className="py-20 text-center">
               <div className="w-10 h-10 border-3 border-[#C59B27] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-              <p className="text-sm text-slate-500">Loading articles from clinical database...</p>
+              <p className="text-sm text-slate-500">{ap.loadingText}</p>
             </div>
           ) : blogs.length === 0 ? (
             <div className="py-20 text-center bg-white rounded-2xl border border-slate-200 p-8 max-w-md mx-auto">
               <FileText className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-              <h3 className="text-lg font-bold text-[#0A1E3F]">No articles found</h3>
+              <h3 className="text-lg font-bold text-[#0A1E3F]">{ap.emptyTitle}</h3>
               <p className="text-sm text-slate-500 mt-1">
-                Try selecting another category or clearing your search query.
+                {ap.emptyDesc}
               </p>
               <button
                 onClick={() => {
@@ -164,7 +187,7 @@ export default function BlogListContent({ initialBlogs = [], initialCategories =
                 }}
                 className="mt-4 px-4 py-2 bg-[#0A1E3F] text-white text-xs font-bold rounded-lg hover:bg-[#16325C]"
               >
-                Reset Filters
+                {ap.resetFilters}
               </button>
             </div>
           ) : (
@@ -202,17 +225,17 @@ export default function BlogListContent({ initialBlogs = [], initialCategories =
                       <div className="flex items-center gap-3 text-xs text-slate-400 mb-2.5 font-medium">
                         <span className="flex items-center gap-1">
                           <Clock className="w-3.5 h-3.5" />
-                          {blog.readingMinutes || 5} min read
+                          {blog.readingMinutes || 5} {ap.minRead}
                         </span>
                         <span>•</span>
                         <span>
                           {blog.publishedAt
-                            ? new Date(blog.publishedAt).toLocaleDateString('en-US', {
+                            ? new Date(blog.publishedAt).toLocaleDateString(isHindi ? 'hi-IN' : 'en-US', {
                                 month: 'short',
                                 day: 'numeric',
                                 year: 'numeric'
                               })
-                            : 'Recent'}
+                            : ap.recentDate}
                         </span>
                       </div>
 
@@ -223,7 +246,7 @@ export default function BlogListContent({ initialBlogs = [], initialCategories =
                       </h2>
 
                       <p className="text-sm text-slate-600 line-clamp-3 leading-relaxed mb-4">
-                        {blog.excerpt || 'Read the full clinical perspective by Dr. Sandhya Gaur.'}
+                        {blog.excerpt || ap.defaultExcerpt}
                       </p>
                     </div>
                   </div>
@@ -233,7 +256,7 @@ export default function BlogListContent({ initialBlogs = [], initialCategories =
                     <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
                       <User className="w-3.5 h-3.5 text-[#C59B27]" />
                       <span className="truncate max-w-[140px]">
-                        {blog.author || 'Dr. Sandhya Gaur'}
+                        {isHindi ? t.clinic.medicalDirector : (blog.author || t.clinic.medicalDirector)}
                       </span>
                     </div>
 
@@ -241,7 +264,7 @@ export default function BlogListContent({ initialBlogs = [], initialCategories =
                       href={`/article/${blog.slug}`}
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C59B27] group-hover:translate-x-0.5 transition-transform"
                     >
-                      <span>Read Article</span>
+                      <span>{ap.readArticle}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </SafeLink>
                   </div>

@@ -21,7 +21,13 @@
     "aiimsTrained": "AIIMS Trained",
     "call": "Call",
     "whatsApp": "WhatsApp",
-    "preBook": "Pre-book"
+    "preBook": "Pre-book",
+    "home": "Home",
+    "details": "Details",
+    "readMore": "Read More",
+    "close": "Close",
+    "backToHome": "Back to Home",
+    "loading": "Loading..."
   },
   "clinic": {
     "name": "Nirvaya Eyecare Centre",
@@ -53,7 +59,57 @@
     "technology": "Technology",
     "contact": "Contact",
     "emergencyCall": "Emergency 24/7",
-    "preBookAppointment": "Pre-Book Appointment"
+    "preBookAppointment": "Pre-Book Appointment",
+    "topBarAddressShort": "Bhopal",
+    "topBarAddress": "Ayodhya Bypass Road, Bhopal",
+    "topBarOpd": "OPD: 9:30 AM – 7:30 PM (Mon–Sat)",
+    "exploreAllServices": "Explore All Clinical Services Directory",
+    "viewAllServicesArrow": "View All Services →",
+    "whatsappDrawer": "WhatsApp",
+    "callClinicDrawer": "Call Clinic",
+    "drawerFooter": "Ayodhya Bypass Road, Bhopal • Mon-Sat 9:30 AM - 7:30 PM"
+  },
+  "navDropdown": {
+    "services": [
+      {
+        "label": "Retina & Vitreoretinal Surgery",
+        "desc": "Vitrectomy for detachment, macular hole & trauma"
+      },
+      {
+        "label": "Intravitreal Injections (Anti-VEGF)",
+        "desc": "Precision therapy for AMD, DME & vein occlusions"
+      },
+      {
+        "label": "Diabetic Eye Care",
+        "desc": "Routine screening, lasers & maculopathy control"
+      },
+      {
+        "label": "ROP Screening & Treatment",
+        "desc": "Bedside laser & Anti-VEGF care for premature neonates"
+      },
+      {
+        "label": "Cataract Surgery (Phaco)",
+        "desc": "Micro-incision stitchless phaco & premium IOLs"
+      },
+      {
+        "label": "Uveitis & Ocular Immunology",
+        "desc": "Diagnosis and targeted therapy for eye inflammation"
+      },
+      {
+        "label": "Comprehensive Eye Exam",
+        "desc": "Detailed anterior & dilated retinal check-up"
+      }
+    ],
+    "knowledgeHub": [
+      {
+        "label": "Articles & Patient Guides",
+        "desc": "Simple, verified information on eye health and retinal care"
+      },
+      {
+        "label": "Research Publications",
+        "desc": "18+ indexed international clinical papers by Dr. Sandhya Gaur"
+      }
+    ]
   },
   "mobileHero": {
     "eyebrow": "SPECIALIST EYE CARE IN BHOPAL",
@@ -161,6 +217,8 @@
     "eyebrow": "Clinical Vision & Specialist Leadership",
     "title": "Specialist-Led Eye Care in Central India",
     "lead": "Advanced retina care and precision cataract surgery, guided by experience and compassion.",
+    "narrativePrefix": "every patient evaluation, dilated fundus scan, and surgical planning is overseen directly by senior Vitreo-Retinal specialist",
+    "narrativeSuffix": "with zero assembly-line rushing.",
     "p1": "At Nirvaya Eyecare Centre, every patient evaluation, dilated fundus scan, and surgical planning is overseen directly by senior Vitreo-Retinal specialist Dr Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, (FAICO Retina Gold Medalist)) with zero assembly-line rushing.",
     "badges": {
       "aiims": {
@@ -203,6 +261,8 @@
   },
   "doctor": {
     "eyebrow": "CHIEF VITREORETINAL SURGEON",
+    "designation": "Medical Director & Chief Vitreoretinal Surgeon",
+    "degrees": "MD Ophthalmology (AIIMS New Delhi) · DNB · FVRS (Vitreoretina & Uvea) · (FAICO Retina Gold Medalist)",
     "experienceLabel": "Experience:",
     "experienceValue": "12+ Years Dedicated",
     "opdHoursLabel": "OPD Hours:",
@@ -301,7 +361,13 @@
     "parkingFeature": "Ample Dedicated Parking",
     "accessibleFeature": "Senior Citizen & Wheelchair Friendly",
     "directionsCTA": "Get Directions in Google Maps",
-    "openInNav": "Open in Navigation App"
+    "openInNav": "Open in Navigation App",
+    "mapSubtitle": "Direct main road access.",
+    "transitNodes": [
+      { "label": "Square Access", "title": "Ayodhya Nagar", "distance": "2 mins away" },
+      { "label": "Rail Transit", "title": "Bhopal Central", "distance": "~15 mins drive" },
+      { "label": "Airport Corridor", "title": "Raja Bhoj BHO", "distance": "~25 mins drive" }
+    ]
   },
   "faq": {
     "eyebrow": "Clinical Guidance & Patient FAQ",
@@ -311,7 +377,9 @@
     "unansweredTitle": "Have a specific clinical question?",
     "unansweredDesc": "Speak directly with our clinic coordinator or message us on WhatsApp for personal guidance.",
     "phone": "+91 755 492 8200",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "showLess": "Show Less",
+    "moreQuestions": "More Questions"
   },
   "finalCTA": {
     "badge": "Specialist Ophthalmology in Bhopal",
@@ -341,6 +409,614 @@
     "privacyPolicy": "Privacy Policy",
     "termsOfUse": "Terms of Use",
     "patientCharter": "Patient Charter",
-    "close": "Close"
+    "close": "Close",
+    "timingsMain": "Mon - Sat: 9:30 AM - 7:30 PM",
+    "timingsSunday": "Sunday: Prior Slots / Emergency",
+    "legalModals": {
+      "privacyTitle": "Privacy Policy & DPDP Notice",
+      "termsTitle": "Terms of Use",
+      "disclaimerTitle": "Patient Rights & Clinical Charter",
+      "p1": "At M/s Nirvaya Health, patient confidentiality is held with the highest ethical commitment. We do not sell or monetize personal contact data. Pre-booking submissions are strictly utilized by our front-desk coordinators to coordinate clinic appointments and patient follow-ups.",
+      "p2": "Diagnostic procedures and surgical interventions are discussed transparently with patients prior to execution, detailing clinical indications, alternative options, and projected recovery courses."
+    },
+    "specialtiesLinks": [
+      "Retina & Vitreoretinal Surgery",
+      "Intravitreal Anti-VEGF Injections",
+      "Diabetic Retinopathy & Lasers",
+      "ROP Screening for Premature Babies",
+      "Sutureless Phaco Cataract Surgery",
+      "LASIK & Laser Vision Correction",
+      "Pediatric Eye Care & Squint"
+    ],
+    "patientCareLinks": [
+      "About Nirvaya Centre",
+      "Dr Sandhya Gaur",
+      "Clinical Services",
+      "Technology & OT",
+      "Clinic Location & Map",
+      "Articles & Eye Guides",
+      "Research Publications",
+      "Patient FAQs"
+    ]
+  },
+  "servicesPage": {
+    "breadcrumb": "Clinical Services & Specialties",
+    "badgePrefix": "Full Clinical Portfolio",
+    "badgeSuffix": "Sub-Specialties",
+    "heroTitle": "Specialized Vitreo-Retinal & Advanced Eye Care",
+    "heroLeadPrefix": "Evidence-based surgical, laser, and diagnostic protocols performed directly by",
+    "heroLeadSuffix": "in Bhopal.",
+    "ctaBook": "Pre-book an Appointment",
+    "searchPlaceholder": "Search procedure, symptom...",
+    "allCategory": "All",
+    "foundPrefix": "Found",
+    "specialtySingular": "specialty",
+    "specialtyPlural": "specialties",
+    "matchingLabel": "matching",
+    "clearSearch": "Clear search",
+    "emptyTitle": "No specialties match your filter",
+    "emptyDesc": "Try selecting another category or clearing your search term.",
+    "resetFilters": "Reset All Filters",
+    "indicationsLabel": "Key Indications & Symptoms",
+    "preBookBtn": "Pre-book Slot",
+    "detailsBtn": "Details"
+  },
+  "serviceDetailPage": {
+    "notFoundTitle": "Service Not Found",
+    "notFoundDesc": "The clinical service you are looking for may have been updated or moved.",
+    "exploreAll": "Explore All Specialties",
+    "breadcrumb": "Clinical Services",
+    "overviewHeading": "Clinical Procedure Overview",
+    "consultantLabel": "Consultant",
+    "scheduleInitialBtn": "Schedule Initial Consultation →",
+    "callOpd": "Call OPD:",
+    "whatsappEnquire": "WhatsApp Enquire",
+    "emergencyDeskPrefix": "Emergency Desk:",
+    "understandingEyebrow": "Clinical Understanding",
+    "understandingPrefix": "Understanding",
+    "understandingHeading": "Clinical Details",
+    "conditionsHeading": "Key Indications & Conditions Treated",
+    "conditionsSub": "Clinical treatment protocols delivered for this specialty.",
+    "patientExperienceEyebrow": "Patient Experience",
+    "workflowHeading": "Step-by-Step Clinical & Surgical Protocol",
+    "workflowSub": "What patients can expect from initial consultation to complete recovery.",
+    "riskGroupsEyebrow": "Clinical Risk Groups",
+    "whoHeading": "Who Should Get Checked for",
+    "patientQueriesEyebrow": "Patient Queries",
+    "faqHeading": "Frequently Asked Questions",
+    "bannerEyebrow": "Evidence-Based Ophthalmic Care",
+    "bannerTitle": "Protect Your Sight with Dr. Sandhya Gaur",
+    "bannerDesc": "Schedule your clinical evaluation at Nirvaya Eyecare Centre, Ayodhya Bypass Road, Bhopal.",
+    "relatedHeading": "Other Clinical Sub-Specialties",
+    "relatedCta": "Explore Procedure",
+    "sidebarDoctorRole": "Senior Vitreo-Retinal Surgeon",
+    "sidebarDoctorDesc": "Specialized vitreoretinal surgeon with extensive clinical training at AIIMS New Delhi and Sadguru Netra Chikitsalaya, Chitrakoot. Operating directly on complex retinal and anterior segment conditions in Bhopal.",
+    "sidebarCall": "Call:",
+    "clinicDetailsTitle": "OPD Timings & Hospital Location",
+    "timingsLabel": "OPD Hours",
+    "sundayLabel": "Sunday",
+    "locationLabel": "Location",
+    "viewMap": "View Google Maps Directions →"
+  },
+  "articlesPage": {
+    "breadcrumb": "Clinical Articles",
+    "badge": "Patient Education & Clinical Guidance",
+    "title": "Clinical Articles & Eye Health Guides",
+    "subtitlePrefix": "Practical, doctor-verified insights on vitreoretinal health, diabetic eye disease, early warning signs, and modern ophthalmic surgery — authored for patients by",
+    "subtitleAuthor": "Dr. Sandhya Gaur (MD AIIMS)",
+    "recentDate": "Recent",
+    "defaultExcerpt": "Read the full clinical perspective by Dr. Sandhya Gaur.",
+    "allCategory": "All",
+    "searchPlaceholder": "Search articles...",
+    "loadingText": "Loading articles from clinical database...",
+    "emptyTitle": "No matching articles found",
+    "emptyDesc": "Try selecting another category or clearing your search term.",
+    "resetFilters": "Reset Filters",
+    "minRead": "min read",
+    "readArticle": "Read Article",
+    "backToAll": "Back to All Articles",
+    "notFoundTitle": "Article Not Found",
+    "notFoundDesc": "The clinical guide you are looking for may have been moved or updated.",
+    "medicallyVerified": "Medically Verified",
+    "haveQuestionsTitle": "Have Questions About Your Eyes?",
+    "haveQuestionsDesc": "Consult directly with Dr Sandhya Gaur at Nirvaya Eyecare Centre, Bhopal.",
+    "callHospital": "Call Hospital",
+    "tagsLabel": "Focus Topics:",
+    "shareLabel": "Share this clinical guide:",
+    "copyLink": "Copy Link",
+    "copied": "Copied!",
+    "aboutSurgeon": "About the Consulting Surgeon",
+    "surgeonBio": "Senior Vitreoretinal Consultant & Eye Surgeon from AIIMS New Delhi with over 12+ years of clinical excellence. Dedicated to advanced retinal repair, precision laser vision correction, and accessible patient-first education.",
+    "readCredentials": "Read Full Credentials",
+    "onThisPage": "On this page",
+    "clinicalConsultation": "Clinical Consultation",
+    "scheduleEvaluation": "Schedule an Eye Evaluation",
+    "scheduleDesc": "Consult directly with Dr. Sandhya Gaur for thorough diagnostic clarity and ethical care.",
+    "inquireWhatsapp": "Inquire on WhatsApp",
+    "centreDetailsTitle": "Centre Details",
+    "consultantRow": "Consultant",
+    "facilityRow": "Facility",
+    "facilityVal": "Day-Care OT & Diagnostics",
+    "opdRow": "OPD Timings",
+    "emergencyRow": "Emergency",
+    "emergencyVal": "Priority Evaluation",
+    "locationRow": "Location",
+    "continueExploring": "Continue Exploring",
+    "relatedGuides": "Related Clinical Guides",
+    "viewAllArticles": "View All Articles",
+    "readGuide": "Read Guide",
+    "questionBadge": "Question",
+    "answerBadge": "Clinical Answer",
+    "heroRole": "Senior Vitreoretinal Consultant & Eye Surgeon • Nirvaya Eyecare Bhopal",
+    "consultingSurgeon": "Consulting Surgeon",
+    "sidebarSurgeonBio": "Senior Vitreoretinal Consultant & Eye Surgeon with sub-specialty clinical excellence from AIIMS New Delhi, dedicated to precision diagnostics and ethical care.",
+    "factSheetTitle": "Clinical Fact Sheet",
+    "consultantShort": "Dr. Sandhya Gaur (AIIMS)",
+    "opdVal": "Mon–Sat, 9:30 AM – 7:30 PM",
+    "locationVal": "Ayodhya Bypass Rd, Bhopal",
+    "directHelpline": "Direct OPD Helpline",
+    "immediateQuestionsTitle": "Have Immediate Questions?",
+    "immediateQuestionsDesc": "Our clinical team is available to assist you with symptom guidance, doctor availability, and priority booking.",
+    "whatsappInquiryPrefix": "Hello Nirvaya Eyecare, I am inquiring about"
+  },
+  "contactPage": {
+    "breadcrumb": "Contact & Location",
+    "badge": "Ayodhya Bypass Road, Bhopal",
+    "title": "Get in Touch with Our Eye Care Specialists",
+    "subtitle": "Conveniently located along Ayodhya Bypass Road, Bhopal with hassle-free ground-floor access and dedicated patient parking.",
+    "ctaPreBook": "Pre-book OPD Slot",
+    "ctaCall": "Call",
+    "deskEyebrow": "Direct Clinical Desk",
+    "deskTitle": "Reach Our Care Team",
+    "deskSubtitle": "Have questions about retina procedures, cataract surgery options, or scheduling a dilated exam? We are here to assist you.",
+    "addressCardTitle": "Clinic Address",
+    "landmarkLabel": "Landmark:",
+    "phoneCardTitle": "Helpline & OPD Appointments",
+    "generalOpd": "General OPD:",
+    "emergencyRetina": "Emergency Retina Care:",
+    "whatsappEmailTitle": "WhatsApp & Email Support",
+    "hoursCardTitle": "OPD Consultation Hours",
+    "weekdaysLabel": "Monday – Saturday:",
+    "weekdaysVal": "9:30 AM – 7:30 PM",
+    "sundayLabel": "Sunday:",
+    "sundayVal": "10:00 AM – 1:00 PM (Emergency & Prior Appointments)",
+    "traumaBadge": "24/7 Ocular Trauma & Retinal Detachment on call",
+    "formEyebrow": "Quick Clinical Inquiry",
+    "formTitle": "Send a Message or Request a Callback",
+    "formSubtitle": "Our care coordinator will respond promptly during clinic working hours.",
+    "nameLabel": "Patient Full Name *",
+    "namePlaceholder": "e.g. Rajesh Sharma",
+    "phoneLabel": "Phone Number *",
+    "phonePlaceholder": "e.g. +91 98765 43210",
+    "emailLabel": "Email Address (Optional)",
+    "emailPlaceholder": "e.g. rajesh@example.com",
+    "concernLabel": "Primary Eye Concern",
+    "concernOptions": [
+      { "value": "", "label": "Select Specialty / Concern" },
+      { "value": "Retina & Macula Consultation", "label": "Retina & Macula Consultation" },
+      { "value": "Cataract & Lens Replacement", "label": "Cataract & Lens Replacement" },
+      { "value": "Diabetic Retinopathy Screening", "label": "Diabetic Retinopathy Screening" },
+      { "value": "Intravitreal Injections (Anti-VEGF)", "label": "Intravitreal Injections (Anti-VEGF)" },
+      { "value": "Floaters & Sudden Flashes", "label": "Floaters & Sudden Flashes (Urgent)" },
+      { "value": "Glaucoma Evaluation", "label": "Glaucoma Evaluation" },
+      { "value": "Comprehensive Eye Checkup", "label": "Comprehensive Eye Checkup" }
+    ],
+    "messageLabel": "Describe Symptoms or Queries",
+    "messagePlaceholder": "Please share details such as duration of blurred vision, diabetic history, previous reports, or preferred consultation dates...",
+    "submitBtn": "Submit Consultation Inquiry",
+    "quickWhatsApp": "Quick WhatsApp",
+    "privacyNote": "🔒 Your clinical data is strictly private. We never share patient information.",
+    "successTitle": "Inquiry Received Successfully!",
+    "successThankYou": "Thank you,",
+    "successCallPrefix": "Our front desk will call you at",
+    "successCallSuffix": "shortly to confirm details.",
+    "chatWhatsAppNow": "Chat via WhatsApp Now",
+    "sendAnother": "Send Another Inquiry",
+    "routeEyebrow": "Easy Location & Travel",
+    "routeTitle": "How to Reach Nirvaya Eyecare Centre",
+    "routeSubtitle": "Situated in an easily accessible zone of Bhopal with seamless connectivity from major city nodes.",
+    "routeNodes": [
+      {
+        "title": "From Bhopal Railway Station",
+        "desc": "Approx. 15–20 minutes via Ayodhya Bypass. Direct auto-rickshaws and cabs are readily available round-the-clock."
+      },
+      {
+        "title": "From MP Nagar / New Market",
+        "desc": "Approx. 20–25 minutes via Link Road 1 / Chetak Bridge to Ayodhya Bypass. Smooth arterial road transit."
+      },
+      {
+        "title": "Parking & Accessibility",
+        "desc": "Dedicated on-premises ground-level vehicle parking with ramp accessibility for elderly and wheelchair-assisted patients."
+      }
+    ]
+  },
+  "faqPage": {
+    "breadcrumb": "Patient FAQ",
+    "badge": "Comprehensive Knowledge Base",
+    "title": "Frequently Asked Questions",
+    "subtitle": "Everything you need to know about your consultation, dilated retina checkups, micro-incision cataract day-care surgery, anti-VEGF injections, and insurance protocols under Dr. Sandhya Gaur.",
+    "searchPlaceholder": "Search questions (e.g., cataract, dilation, injection, insurance, pain)...",
+    "showingPrefix": "Showing",
+    "resultSingular": "result",
+    "resultPlural": "results",
+    "forLabel": "for",
+    "clearFilter": "Clear filter",
+    "noResultsTitle": "No questions matched your search",
+    "noResultsDesc": "Try different keywords or browse by category above.",
+    "resetFilters": "Reset Search Filters",
+    "keyTakeaway": "Key Takeaway:",
+    "supportEyebrow": "Personal Patient Support",
+    "stillQuestionsTitle": "Still Have Questions Regarding Your Eye Care?",
+    "stillQuestionsDesc": "Our front-desk clinical team is readily available to assist with appointment slots, second opinions, and procedure details."
+  },
+  "researchPage": {
+    "breadcrumb": "Research & Publications",
+    "badge": "Evidence-Based Medicine",
+    "title": "Peer-Reviewed Ophthalmology Research",
+    "subtitlePrefix": "Scientific contributions authored and co-authored by",
+    "subtitleDoctor": "Dr. Sandhya Gaur (MD AIIMS, FVRS)",
+    "subtitleSuffix": "in leading international ophthalmic journals.",
+    "allPublications": "All Publications",
+    "specialtiesMap": {
+      "ALL": "All Publications",
+      "Vitreoretinal Surgery": "Vitreoretinal Surgery",
+      "Retinopathy of Prematurity (ROP)": "Retinopathy of Prematurity (ROP)",
+      "Diabetic Macular Edema (DME)": "Diabetic Macular Edema (DME)",
+      "Surgical Innovation": "Surgical Innovation"
+    },
+    "searchPlaceholder": "Search by keyword, author, DOI...",
+    "loadingText": "Loading indexed scientific publications...",
+    "errorText": "Unable to load clinical research publications at this time.",
+    "retryBtn": "Retry Loading",
+    "noResultsTitle": "No publications found",
+    "noResultsDesc": "Try selecting another specialty or resetting search.",
+    "resetBtn": "Reset Search",
+    "citationsLabel": "Citations",
+    "authorsLabel": "Authors:",
+    "collapseAbstract": "Collapse Abstract",
+    "readFullAbstract": "Read Full Abstract",
+    "publisherIndex": "Publisher Index",
+    "consultAuthor": "Consult Author",
+    "ctaEyebrow": "Evidence-Led Clinical Ophthalmology",
+    "ctaTitle": "Every Surgery Informed by Peer-Reviewed Scientific Excellence",
+    "ctaDesc": "At Nirvaya Eyecare Centre, your treatment is not guided by commercial targets, but by published clinical trials, precise micro-surgical protocols, and international vitreoretinal benchmarks.",
+    "ctaBookBtn": "Book Specialist Consultation",
+    "ctaProfileBtn": "View Dr Sandhya Gaur’s Full Profile"
+  },
+  "aboutPage": {
+    "breadcrumb": "About Nirvaya",
+    "badge": "Specialist-Led Day-Care Centre",
+    "title": "A Specialist-Led Vision for Precision Eye Care in Bhopal",
+    "subtitle": "Founded on the belief that delicate retina and cataract surgeries require unhurried diagnostic listening, academic integrity, and world-class microsurgical technology.",
+    "ctaConsult": "Pre-book a Consultation",
+    "storyEyebrow": "Our Story & Vision",
+    "storyTitle": "Bridging the Gap in Vitreo-Retinal Healthcare",
+    "storyDesc": "Why Nirvaya Eyecare Centre was built as a dedicated day-care surgical center.",
+    "storyP1": "In high-volume hospital environments, patients facing sight-threatening conditions like retinal detachment, diabetic vitreous hemorrhage, and advanced cataract often experience rushed consultations and impersonal surgical handoffs.",
+    "storyP2Prefix": "was conceived by",
+    "storyP2Suffix": "as an antidote to assembly-line medicine. We established an environment where every scan, detailed dilated fundus examination, and surgical plan is conducted directly by the operating specialist.",
+    "storyP3": "From sutureless 25G/27G vitrectomy and anti-VEGF injections to customized micro-incision cataract surgery, every clinical protocol adheres strictly to international evidence-based standards.",
+    "highlights": [
+      "Direct consultation with senior AIIMS specialist",
+      "Purpose-designed Day-Care surgical model",
+      "Class 100 HEPA-filtered sterile air OT",
+      "Ethical diagnostics with zero commercial targets",
+      "Dilated high-definition fundus biomicroscopy",
+      "Same-day discharge with rapid visual rehabilitation"
+    ],
+    "cardBadge": "Clinical Leadership",
+    "cardRole": "Consultant Vitreo-Retinal Surgeon & Medical Director",
+    "cardQuote": "Preserving sight demands technical mastery and patient trust. We prioritize transparent discussions, explaining exactly what is happening inside the eye before recommending any intervention.",
+    "cardSpecLabel": "Primary Specialization:",
+    "cardSpecVal": "Vitreo-Retina & Cataract",
+    "cardPapersLabel": "Research & Papers:",
+    "cardPapersVal": "18+ Peer-Reviewed Publications",
+    "cardFocusLabel": "Consultation Focus:",
+    "cardFocusVal": "Unhurried Dilated Evaluations",
+    "cardProfileLink": "View Full Academic & Surgical Profile",
+    "pillarsEyebrow": "Clinical Excellence",
+    "pillarsTitle": "Our Four Pillars of Patient Care",
+    "pillarsDesc": "The values and institutional standards that guide every consultation and procedure at Nirvaya.",
+    "pillars": [
+      {
+        "title": "Ethical & Transparent Ophthalmology",
+        "desc": "Clear surgical prognosis discussions, upfront diagnostic breakdowns, and an absolute institutional policy against unnecessary investigations or forced surgeries."
+      },
+      {
+        "title": "AIIMS New Delhi Surgical Rigour",
+        "desc": "Directed by Dr Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, (FAICO Retina Gold Medalist)), bringing apex-institute surgical precision and evidence-based protocols to Bhopal."
+      },
+      {
+        "title": "Micro-Incision Vitreo-Retina",
+        "desc": "Advanced 25G/27G sutureless vitrectomy, precision intravitreal therapy, and custom phacoemulsification utilizing international-grade optics and fluidics."
+      },
+      {
+        "title": "Unhurried Day-Care Experience",
+        "desc": "A calm, modern clinic setting dedicated to respectful patient listening, same-day recovery without stressful overnight stays, and compassionate post-op care."
+      }
+    ],
+    "milestonesEyebrow": "Background & Rigour",
+    "milestonesTitle": "The Journey Behind Nirvaya",
+    "milestonesDesc": "Grounded in continuous academic excellence and dedicated microsurgical practice.",
+    "milestones": [
+      {
+        "year": "Apex Training",
+        "title": "Residency at AIIMS New Delhi",
+        "desc": "Specialized training in complex ocular diseases and retinal pathology at India's premier medical institute."
+      },
+      {
+        "year": "Sub-Specialty Mastery",
+        "title": "Advanced Vitreo-Retinal Fellowship",
+        "desc": "Extensive surgical fellowship managing thousands of complex retinal detachments, diabetic eye emergencies, and macular surgeries."
+      },
+      {
+        "year": "Academic Honors",
+        "title": "FAICO Gold Medal & 18+ Publications",
+        "desc": "Awarded Gold Medal in Retina and contributed international peer-reviewed ophthalmology research."
+      },
+      {
+        "year": "Center Launch",
+        "title": "Nirvaya Eyecare Centre, Bhopal",
+        "desc": "Establishing a dedicated day-care centre on Ayodhya Bypass Road equipped with modular Class 100 HEPA OT facilities."
+      }
+    ],
+    "ctaEyebrow": "Expert Retina & Cataract Care in Bhopal",
+    "ctaTitle": "Schedule a Detailed Consultation Today",
+    "ctaDesc": "Dilated fundus evaluations, diabetic retinopathy screening, and surgical opinions under Dr Sandhya Gaur.",
+    "ctaFindClinic": "Find Our Clinic"
+  },
+  "doctorsPage": {
+    "breadcrumb": "Our Doctors",
+    "badge": "Medical Leadership & Specialist Faculty",
+    "heroDesc": "Senior Consultant Vitreo-Retinal Surgeon & Medical Director at Nirvaya Eyecare Centre, bringing apex institute surgical rigour and patient-centred clinical empathy to Bhopal.",
+    "ctaPreBook": "Pre-book Consultation Slot",
+    "ctaCall": "Call Clinic Desk",
+    "ctaPapers": "View 18+ Research Papers",
+    "bioEyebrow": "Academic Excellence",
+    "bioTitle": "Trained at India's Foremost Institute: AIIMS, New Delhi",
+    "bioDesc": "Rigorous clinical grounding, ethical diagnosis, and high-complexity vitreo-retinal surgery.",
+    "bioP1Start": "Dr Sandhya Gaur completed her postgraduate medical residency (MD Ophthalmology) at the prestigious",
+    "bioP1Highlight": "Dr. Rajendra Prasad Centre for Ophthalmic Sciences, All India Institute of Medical Sciences (AIIMS, New Delhi)",
+    "bioP1End": "— the country's apex eye care institute.",
+    "bioP2Start": "Following her residency, she undertook rigorous advanced fellowship training in",
+    "bioP2Highlight": "Vitreo-Retinal Surgery (FVRS)",
+    "bioP2End": ", mastering state-of-the-art sutureless vitrectomy techniques, delicate macular peeling, and pediatric retinal screening.",
+    "bioP3Start": "She was conferred the prestigious",
+    "bioP3Highlight": "FAICO Gold Medal in Vitreo-Retina",
+    "bioP3End": "by the All India Ophthalmological Society and has published 18+ research articles in national and international peer-reviewed journals.",
+    "qualificationsHeading": "Formal Qualifications & Certifications",
+    "credentials": [
+      {
+        "degree": "MD (Ophthalmology)",
+        "institute": "Dr. R.P. Centre for Ophthalmic Sciences, AIIMS, New Delhi",
+        "highlight": "Premier Apex Medical Institute of India"
+      },
+      {
+        "degree": "Fellowship in Vitreo-Retinal Surgery (FVRS)",
+        "institute": "Sadguru Netra Chikitsalaya, Chitrakoot",
+        "highlight": "High-Volume Vitreoretinal Microsurgery"
+      },
+      {
+        "degree": "FAICO (Vitreo-Retina - Gold Medalist)",
+        "institute": "All India Ophthalmological Society (AIOS)",
+        "highlight": "National Gold Medal Honor"
+      },
+      {
+        "degree": "Diplomate of National Board (DNB)",
+        "institute": "National Board of Examinations, New Delhi",
+        "highlight": "National Board Certification"
+      }
+    ],
+    "opdBoxTitle": "OPD Consultation Hours",
+    "monFri": "Monday – Friday:",
+    "sat": "Saturday:",
+    "sun": "Sunday:",
+    "emergenciesOnly": "Emergencies Only",
+    "policyTitle": "Clinical Policy:",
+    "policyDesc": "Consultations are intentionally spaced to ensure thorough dilated fundus evaluation without assembly-line rushing.",
+    "reserveSlot": "Reserve Slot with Dr Sandhya Gaur",
+    "researchCardTitle": "Research Publications",
+    "viewAll": "View All",
+    "researchCardDesc": "Active academician with 18+ publications in indexed journals focusing on surgical outcomes in retinal detachment, diabetic maculopathy, and pediatric ROP management.",
+    "teamEyebrow": "Clinical Specialists",
+    "teamTitle": "Our Specialist Eye Surgeons & Consultants",
+    "teamDesc": "Fellowship-trained ophthalmologists delivering comprehensive eye care across Cornea, Glaucoma, and Anterior Segment.",
+    "experienceWord": "Experience",
+    "yearsWord": "+ Years",
+    "expertiseLabel": "Areas of Expertise",
+    "opdDaysLabel": "OPD Days:",
+    "feeLabel": "Consultation:",
+    "surgicalEyebrow": "Surgical Expertise",
+    "surgicalTitle": "Core Specialized Surgical Procedures",
+    "surgicalDesc": "Dedicated microsurgical capabilities performed in our Class 100 HEPA clean air modular OT.",
+    "surgicalExpertise": [
+      {
+        "title": "Advanced Sutureless Vitrectomy (25G / 27G)",
+        "desc": "Precision micro-vitrectomy for rhegmatogenous retinal detachments, vitreous hemorrhages, and complex proliferative diabetic retinopathy."
+      },
+      {
+        "title": "Macular Surgery & Membrane Peeling",
+        "desc": "Delicate sub-millimeter internal limiting membrane (ILM) peeling for full-thickness macular holes and epiretinal membranes."
+      },
+      {
+        "title": "Micro-Incision Cataract Surgery (Phaco)",
+        "desc": "Topical blade-free phacoemulsification with customized monofocal, toric, and extended depth of focus (EDOF) intraocular lenses."
+      },
+      {
+        "title": "Targeted Intravitreal Therapy (Anti-VEGF)",
+        "desc": "Protocol-guided intravitreal injections for neovascular AMD, diabetic macular edema, and retinal vein occlusion maculopathy."
+      },
+      {
+        "title": "Pediatric ROP Screening & Bedside Laser",
+        "desc": "Expert neonatal fundus screening and laser photocoagulation for retinopathy of prematurity in high-risk preterm infants."
+      },
+      {
+        "title": "Diabetic Retinal Laser Photocoagulation",
+        "desc": "Green 532nm pattern-scan retinal laser treatments for proliferative diabetic retinopathy and retinal tears."
+      }
+    ]
+  },
+  "technologyPage": {
+    "breadcrumb": "Technology & Facility",
+    "badge": "International Medical Infrastructure",
+    "title": "State-of-the-Art Surgical & Diagnostic Infrastructure",
+    "subtitle": "Sub-millimeter retinal microsurgery demands uncompromising optics, clean-air sterilization, and advanced fluidics. Discover the technology underpinning Nirvaya Eyecare Centre.",
+    "ctaEval": "Pre-book an Evaluation",
+    "ctaVisit": "Visit Our Centre",
+    "gridEyebrow": "Precision Instrumentation",
+    "gridTitle": "Surgical Platforms & Ophthalmic Diagnostics",
+    "gridDesc": "Our centre is purpose-built to execute micro-incision vitrectomy and premium cataract procedures with zero compromise.",
+    "equipment": [
+      {
+        "name": "Alcon Constellation Vision System",
+        "category": "Vitreoretinal Surgical Engine",
+        "spec": "Ultravit 7500 cpm High-Speed Micro-Vitrectomy",
+        "desc": "Unmatched fluidic control, pressurized infusion, and high-cut-rate duty cycle control for exceptionally safe 25G and 27G micro-incision sutureless vitrectomy."
+      },
+      {
+        "name": "Carl Zeiss Lumera Ophthalmic Microscope",
+        "category": "Microsurgical Visualisation",
+        "spec": "Stereo Coaxial Illumination (SCI) & Deep Red Reflex",
+        "desc": "World-renowned German optics providing crystal-clear red reflex, exquisite depth perception, and brilliant visualization during subtle macular ILM peeling."
+      },
+      {
+        "name": "Spectral-Domain Optical Coherence Tomography (SD-OCT)",
+        "category": "Diagnostic Retina & Macula",
+        "spec": "High-Resolution Axial Micron Precision",
+        "desc": "Micro-structural cross-sectional scans of the neurosensory retina, foveal layers, and choroid to detect sub-retinal fluid and macular traction."
+      },
+      {
+        "name": "Green 532nm Pattern Scanning Retinal Laser",
+        "category": "Therapeutic Retinal Laser",
+        "spec": "Frequency-Doubled Nd:YAG Laser (532nm)",
+        "desc": "Targeted retinal photocoagulation for proliferative diabetic retinopathy, retinal vascular occlusions, and peripheral retinal tears without collateral burns."
+      },
+      {
+        "name": "Class 100 HEPA Clean Air Modular OT",
+        "category": "Sterility & Infection Control",
+        "spec": "Positive Pressure Laminar Airflow (ISO 5 / Class 100)",
+        "desc": "Engineered air filtration with 0.3-micron particulate capture, surgical scrub zones, and dedicated autoclave sterility to eliminate endophthalmitis risks."
+      },
+      {
+        "name": "Optical Biometry & Ultrasonic A/B-Scan",
+        "category": "Cataract & Structural Diagnostics",
+        "spec": "Swept-Source Optical Biometry & 10MHz Ultrasound",
+        "desc": "Sub-millimeter axial length calculations for customized toric, multifocal, and monofocal IOL power selection with zero post-refractive surprises."
+      }
+    ],
+    "sterilityBadge": "Infection Control Protocols",
+    "sterilityTitle": "Zero-Tolerance Sterility & Cleanroom Airflow",
+    "sterilityDesc": "Post-operative endophthalmitis is the most critical risk in intraocular surgery. At Nirvaya, our modular operating theatre is built to Class 100 HEPA air filtration standards, maintaining constant positive pressure air exchange and micro-particulate elimination.",
+    "sterilityBullets": [
+      "ISO 5 / Class 100 HEPA laminar airflow directly over surgical field",
+      "Dedicated multi-stage autoclave sterilization protocols",
+      "Single-use sterile surgical consumables and micro-vitrectomy cutters",
+      "Regular microbial air sampling and strict OT entry isolation"
+    ],
+    "cleanroomCardTitle": "Class 100 HEPA Cleanroom",
+    "cleanroomCardDesc": "Engineered to maintain less than 100 particles of size 0.5 micron per cubic foot of air, matching international ophthalmic surgical cleanroom benchmarks.",
+    "cleanroomCardFoot": "Designed for safe same-day vitrectomy & cataract discharge."
+  },
+  "preBookPage": {
+    "badge": "Real-Time Clinical Scheduling Engine",
+    "title": "Book an Eye Care Consultation",
+    "subtitle": "Select your consulting ophthalmologist, view verified calendar availability, and reserve your consultation with immediate confirmation.",
+    "step1": "Doctor, Date & Slot",
+    "step2": "Patient Details",
+    "step3": "Confirmation",
+    "step1DoctorLabel": "Step 1 • Select Consulting Eye Surgeon",
+    "specialistsAvailable": "Specialists Available",
+    "monToSat": "Mon - Sat",
+    "clinicalSessions": "Clinical Sessions",
+    "specialistSurgeon": "Specialist Eye Surgeon",
+    "step2DateLabel": "Step 2 • Select Date",
+    "checkingSlots": "Checking slots...",
+    "scheduleLoadError": "Could not load clinic schedule.",
+    "retry": "Retry",
+    "legendToday": "Today",
+    "legendSelected": "Selected",
+    "legendClosed": "Closed / Full",
+    "step3SlotLabel": "Step 3 • Choose Consultation Time",
+    "selectDatePromptTitle": "Select a Clinical Date",
+    "selectDatePromptDesc": "Pick an available day on the calendar to view real-time appointment consultation slots.",
+    "loadingSlotsTitle": "Loading Available Slots",
+    "loadingSlotsDesc": "Querying schedule for",
+    "dateUnavailableTitle": "Date Unavailable",
+    "dateUnavailableDefault": "No clinical consultations scheduled for this date.",
+    "dateUnavailableHint": "Please select another open date on the calendar.",
+    "slotsErrorTitle": "Unable to Fetch Slots",
+    "allBookedTitle": "All Slots Booked",
+    "allBookedWith": "There are no remaining consultation slots with",
+    "allBookedOn": "on",
+    "allBookedHint": "Please choose an alternate date.",
+    "slotsAvailableCount": "slots available",
+    "slotsWord": "Slots",
+    "periodNames": {
+      "Morning": "Morning",
+      "Afternoon": "Afternoon",
+      "Evening": "Evening"
+    },
+    "slotWindowNote": "Discrete 30-minute consultation slot. Availability is re-verified at confirmation.",
+    "summaryTitle": "Booking Summary",
+    "summarySurgeonLabel": "Consulting Surgeon",
+    "summaryPickDoctor": "Select a doctor",
+    "summaryDateLabel": "Consultation Date",
+    "summaryPickDate": "Pick a date on the calendar",
+    "summaryTimeLabel": "Appointment Time",
+    "summaryPickSlot": "Select an available slot",
+    "summaryLocationLabel": "Hospital Location",
+    "summaryLocationVal": "Nirvaya Eyecare Centre, Ayodhya Bypass Road, Bhopal",
+    "continueBtn": "Continue to Patient Details",
+    "summaryFootnote": "Slot reservation confirmed upon details submission.",
+    "trustCards": [
+      { "title": "AIIMS Faculty Led", "desc": "Direct consultation with fellowship-trained surgeon." },
+      { "title": "Unhurried Clinical Care", "desc": "Discrete 30-minute consultation window." },
+      { "title": "Class 100 HEPA OT", "desc": "Super-specialty vitreoretinal & phaco surgical suite." }
+    ],
+    "changeSlotDate": "Change Slot / Date",
+    "step4Desktop": "Step 4 of 4 • ",
+    "step4Mobile": "Step 4 • ",
+    "step4Label": "Patient Details",
+    "specialistShort": "Specialist",
+    "dateShort": "Date",
+    "timeSlotShort": "Time Slot",
+    "slotConflictTitle": "Time Slot Conflict",
+    "bookingErrorTitle": "Booking Error",
+    "chooseAnotherSlot": "Choose another slot (Your form inputs are saved)",
+    "nameLabel": "Patient Full Name",
+    "namePlaceholder": "e.g. Ramesh Chandra Verma",
+    "phoneLabel": "Mobile Number",
+    "emailLabel": "Email Address",
+    "optionalLabel": "(Optional)",
+    "reasonLabel": "Symptoms / Reason for Visit",
+    "reasonPlaceholder": "e.g. Blurred vision in right eye, diabetic checkup, foreign body sensation",
+    "consentText": "I confirm the above details are accurate and authorize Nirvaya Eyecare Centre to contact me via call/SMS regarding this consultation schedule.",
+    "backToSlots": "Back to Slots",
+    "reservingBtn": "Reserving Appointment Slot...",
+    "confirmReserveBtn": "Confirm & Reserve Appointment",
+    "valName": "Please enter the patient's full name (at least 2 letters)",
+    "valPhone1": "Please provide a valid 10-digit mobile number",
+    "valPhone2": "Please enter a valid 10-digit Indian mobile number starting with 6-9",
+    "valEmail": "Please provide a valid email address",
+    "valConsent": "Consent is required to schedule clinical consultation",
+    "slotConflictMsg": "This consultation slot was just taken by another patient. Your contact details have been preserved — please choose another open slot.",
+    "consultationForPrefix": "Consultation for",
+    "confirmedBadge": "Consultation Confirmed",
+    "confirmedTitle": "Appointment Confirmed",
+    "confirmedDesc": "Your clinical consultation has been booked and reserved in our hospital schedule.",
+    "refIdLabel": "Booking Reference ID",
+    "patientNameLabel": "Patient Name",
+    "apptDateLabel": "Appointment Date",
+    "inClinicOpd": "In-Clinic OPD",
+    "discreteWindow": "Discrete 30-min window",
+    "hospitalAddressLabel": "Hospital Address:",
+    "prepTitle": "Patient Preparation for Dilated Eye Examination",
+    "prepItems": [
+      "Please arrive 15 minutes before your scheduled slot for registration & visual acuity.",
+      "Dilated retina evaluations require diagnostic drops causing temporary blurred vision (2-3 hours). We recommend bringing sunglasses and an accompanying attendant.",
+      "Carry your previous eye prescriptions, spectacles, and recent medical reports (especially diabetes or hypertension records)."
+    ],
+    "returnHome": "Return to Homepage",
+    "bookAnother": "Book Another Appointment"
   }
 }

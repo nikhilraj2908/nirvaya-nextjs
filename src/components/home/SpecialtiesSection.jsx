@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import SafeLink from '@/components/common/SafeLink';
 import { SPECIALTIES } from '@/data/siteData';
@@ -9,10 +11,16 @@ import {
   Calendar,
   Layers
 } from 'lucide-react';
-import en from '@/locales/en.json';
+import { useLanguage } from '@/context/LanguageContext';
+import servicesHi from '@/locales/services_hi.json';
 
-export default function SpecialtiesSection({ currentLang = 'en' }) {
-  const flagshipSpecialties = SPECIALTIES.slice(0, 4);
+export default function SpecialtiesSection() {
+  const { isHindi, t } = useLanguage();
+  const flagshipSpecialties = SPECIALTIES.slice(0, 4).map((spec) => {
+    if (!isHindi) return spec;
+    const hiOverride = servicesHi.specialties[spec.id];
+    return hiOverride ? { ...spec, ...hiOverride } : spec;
+  });
 
   return (
     <section id="services" className="relative py-16 lg:py-24 bg-gradient-to-b from-[#EEF3F8] via-[#E5EDF6] to-[#EEF3F8] border-t border-slate-200/90 scroll-mt-24 overflow-hidden">
@@ -39,9 +47,9 @@ export default function SpecialtiesSection({ currentLang = 'en' }) {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <SectionHeading
             align="left"
-            eyebrow={en.specialties.eyebrow}
-            title={en.specialties.title}
-            description={en.specialties.description}
+            eyebrow={t.specialties.eyebrow}
+            title={t.specialties.title}
+            description={t.specialties.description}
             className="mb-0! lg:mb-0 max-w-3xl"
           />
           <div className="shrink-0">
@@ -49,7 +57,7 @@ export default function SpecialtiesSection({ currentLang = 'en' }) {
               href="/services"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#0A1E3F] bg-white hover:bg-slate-100 border border-slate-200 shadow-xs hover:shadow transition-all"
             >
-              <span>{en.specialties.viewAll}</span>
+              <span>{t.specialties.viewAll}</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#C59B27]" />
             </SafeLink>
           </div>
@@ -118,13 +126,13 @@ export default function SpecialtiesSection({ currentLang = 'en' }) {
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0A1E3F] hover:text-[#C59B27] transition-colors"
                   >
                     <Calendar className="w-3.5 h-3.5 text-[#C59B27]" />
-                    <span>{en.common.preBookSlot}</span>
+                    <span>{t.common.preBookSlot}</span>
                   </SafeLink>
                   <SafeLink
                     href={`/services/${spec.slug || spec.id.replace('services-', '')}`}
                     className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0A1E3F] hover:text-[#C59B27] transition-colors"
                   >
-                    <span>{en.specialties.details}</span>
+                    <span>{t.specialties.details}</span>
                     <ArrowRight className="w-3 h-3 text-[#C59B27]" />
                   </SafeLink>
                 </div>
@@ -145,10 +153,10 @@ export default function SpecialtiesSection({ currentLang = 'en' }) {
             </div>
             <div>
               <p className="text-xs sm:text-sm font-bold text-white tracking-tight">
-                {en.specialties.reassuranceTitle}
+                {t.specialties.reassuranceTitle}
               </p>
               <p className="text-xs text-slate-300 mt-0.5">
-                {en.specialties.reassuranceDesc}
+                {t.specialties.reassuranceDesc}
               </p>
             </div>
           </div>
@@ -163,7 +171,7 @@ export default function SpecialtiesSection({ currentLang = 'en' }) {
               iconPosition="right"
               className="w-full sm:w-auto text-xs font-bold px-5 py-2.5 shadow-sm hover:shadow cursor-pointer"
             >
-              {en.specialties.directoryCTA}
+              {t.specialties.directoryCTA}
             </Button>
           </div>
         </div>

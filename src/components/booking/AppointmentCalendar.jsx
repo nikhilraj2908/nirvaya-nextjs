@@ -13,6 +13,7 @@ import {
   HOSPITAL_TIME_ZONE,
   TIME_ZONE_LABEL
 } from '@/utils/bookingDateHelpers';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function AppointmentCalendar({
   selectedDoctorId,
@@ -25,6 +26,8 @@ export default function AppointmentCalendar({
   currentMonth,
   onMonthChange
 }) {
+  const { t } = useLanguage();
+  const pb = t.preBookPage;
   const todayDateStr = formatToHospitalDateStr(new Date());
 
   // Convert selectedDate YYYY-MM-DD string to local Date object for DayPicker
@@ -82,7 +85,7 @@ export default function AppointmentCalendar({
             </div>
             <div>
               <h3 className="font-bold text-sm text-[#0A1E3F]">
-                Step 2 • Select Date
+                {pb.step2DateLabel}
               </h3>
               <p className="text-[11px] text-slate-500 font-medium">
                 {TIME_ZONE_LABEL}
@@ -93,7 +96,7 @@ export default function AppointmentCalendar({
           {loadingAvailability && (
             <div className="flex items-center space-x-1.5 text-xs text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200/60 font-medium">
               <Loader2 className="w-3 h-3 animate-spin" />
-              <span>Checking slots...</span>
+              <span>{pb.checkingSlots}</span>
             </div>
           )}
         </div>
@@ -103,7 +106,7 @@ export default function AppointmentCalendar({
           <div className="my-3 p-3 bg-red-50 border border-red-200 rounded-xl flex items-center justify-between text-xs text-red-700">
             <div className="flex items-center space-x-2">
               <AlertTriangle className="w-4 h-4 shrink-0 text-red-500" />
-              <span>Could not load clinic schedule.</span>
+              <span>{pb.scheduleLoadError}</span>
             </div>
             <button
               type="button"
@@ -111,7 +114,7 @@ export default function AppointmentCalendar({
               className="inline-flex items-center space-x-1 font-semibold text-red-800 hover:text-red-950 underline ml-2 cursor-pointer"
             >
               <RotateCcw className="w-3 h-3" />
-              <span>Retry</span>
+              <span>{pb.retry}</span>
             </button>
           </div>
         )}
@@ -191,15 +194,15 @@ export default function AppointmentCalendar({
       <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between text-[11px] text-slate-500 gap-2">
         <div className="flex items-center space-x-1.5">
           <span className="w-3 h-3 rounded-full border-1.5 border-[#DFBF64] inline-block" />
-          <span>Today</span>
+          <span>{pb.legendToday}</span>
         </div>
         <div className="flex items-center space-x-1.5">
           <span className="w-3 h-3 rounded-full bg-[#0A1E3F] inline-block" />
-          <span className="font-semibold text-slate-700">Selected</span>
+          <span className="font-semibold text-slate-700">{pb.legendSelected}</span>
         </div>
         <div className="flex items-center space-x-1.5">
           <span className="w-3 h-3 rounded-full bg-slate-200 inline-block opacity-60" />
-          <span>Closed / Full</span>
+          <span>{pb.legendClosed}</span>
         </div>
       </div>
     </div>

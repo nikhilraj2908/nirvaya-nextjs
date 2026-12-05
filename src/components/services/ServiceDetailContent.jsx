@@ -20,22 +20,26 @@ import {
   HelpCircle,
   Stethoscope
 } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
+import servicesHi from '@/locales/services_hi.json';
 
-export default function ServiceDetailContent({ service }) {
-  if (!service) {
+export default function ServiceDetailContent({ service: rawService }) {
+  const { isHindi, t } = useLanguage();
+
+  if (!rawService) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center py-24">
         <Container>
           <div className="max-w-md mx-auto bg-white p-8 rounded-2xl border border-slate-200 text-center">
-            <h2 className="text-xl font-bold text-[#0A1E3F] mb-2">Service Not Found</h2>
+            <h2 className="text-xl font-bold text-[#0A1E3F] mb-2">{t.serviceDetailPage.notFoundTitle}</h2>
             <p className="text-sm text-slate-500 mb-6">
-              The clinical service you are looking for may have been updated or moved.
+              {t.serviceDetailPage.notFoundDesc}
             </p>
             <Link
               href="/services"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0A1E3F] text-white text-xs font-bold hover:bg-[#16325C]"
             >
-              <span>Explore All Specialties</span>
+              <span>{t.serviceDetailPage.exploreAll}</span>
             </Link>
           </div>
         </Container>
@@ -43,12 +47,21 @@ export default function ServiceDetailContent({ service }) {
     );
   }
 
-  const preBookUrl = `/pre-book?specialty=${encodeURIComponent(service.preBookValue || service.title)}`;
+  const hiOverride = isHindi ? servicesHi.services[rawService.slug] : null;
+  const service = hiOverride ? { ...rawService, ...hiOverride } : rawService;
+
+  const preBookUrl = `/pre-book?specialty=${encodeURIComponent(rawService.preBookValue || rawService.title)}`;
   const whatsappUrl = `https://wa.me/${CLINIC_INFO.whatsappRaw}?text=${encodeURIComponent(
-    `Hello Nirvaya Eyecare, I would like to enquire about ${service.title}.`
+    `Hello Nirvaya Eyecare, I would like to enquire about ${rawService.title}.`
   )}`;
 
-  const relatedServices = ALL_SERVICES.filter((s) => s.slug !== service.slug).slice(0, 3);
+  const relatedServices = ALL_SERVICES.filter((s) => s.slug !== rawService.slug)
+    .slice(0, 3)
+    .map((rel) => {
+      if (!isHindi) return rel;
+      const relHi = servicesHi.services[rel.slug];
+      return relHi ? { ...rel, ...relHi } : rel;
+    });
 
   return (
     <div className="min-h-screen bg-[#F8FAFC]">
@@ -62,11 +75,11 @@ export default function ServiceDetailContent({ service }) {
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 text-xs text-slate-400 mb-6 font-medium">
             <Link href="/" className="hover:text-[#DFBF64] transition-colors">
-              Home
+              {t.common.home}
             </Link>
             <span>/</span>
             <Link href="/services" className="hover:text-[#DFBF64] transition-colors">
-              Clinical Services
+              {t.serviceDetailPage.breadcrumb}
             </Link>
             <span>/</span>
             <span className="text-[#DFBF64] truncate max-w-[200px] sm:max-w-none">
@@ -109,7 +122,7 @@ export default function ServiceDetailContent({ service }) {
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#C59B27] hover:bg-[#B38A1F] text-white font-bold text-sm shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all cursor-pointer"
                 >
                   <Calendar className="w-4 h-4" />
-                  <span>{service.preBookButtonText || `Pre-book a Slot for ${service.shortTitle || service.title}`}</span>
+                  <span>{service.preBookButtonText || `${t.common.preBookSlot} — ${service.shortTitle || service.title}`}</span>
                 </Link>
 
                 <a
@@ -117,7 +130,7 @@ export default function ServiceDetailContent({ service }) {
                   className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white text-white hover:text-[#0A1E3F] font-semibold text-sm border border-white/20 transition-all cursor-pointer"
                 >
                   <Phone className="w-4 h-4 text-[#DFBF64]" />
-                  <span>Call OPD: {CLINIC_INFO.phone}</span>
+                  <span>{t.serviceDetailPage.callOpd} {CLINIC_INFO.phone}</span>
                 </a>
 
                 <a
@@ -127,7 +140,7 @@ export default function ServiceDetailContent({ service }) {
                   className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-all cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  <span>WhatsApp Enquire</span>
+                  <span>{t.serviceDetailPage.whatsappEnquire}</span>
                 </a>
               </div>
             </div>
@@ -136,7 +149,7 @@ export default function ServiceDetailContent({ service }) {
             <div className="lg:col-span-4 bg-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10 text-white space-y-4 shadow-xl">
               <div className="flex items-center gap-2 pb-3 border-b border-white/10 text-xs font-bold uppercase tracking-wider text-[#DFBF64]">
                 <Activity className="w-4 h-4" />
-                <span>Clinical Procedure Overview</span>
+                <span>{t.serviceDetailPage.overviewHeading}</span>
               </div>
 
               <div className="space-y-3.5 text-xs">
@@ -149,8 +162,8 @@ export default function ServiceDetailContent({ service }) {
                   ))}
 
                 <div className="flex items-start justify-between gap-3 pt-1">
-                  <span className="text-slate-400 font-medium">Consultant</span>
-                  <span className="font-bold text-[#DFBF64] text-right">Dr. Sandhya Gaur (MD AIIMS)</span>
+                  <span className="text-slate-400 font-medium">{t.serviceDetailPage.consultantLabel}</span>
+                  <span className="font-bold text-[#DFBF64] text-right">{t.finalCTA.trust1}</span>
                 </div>
               </div>
 
@@ -159,7 +172,7 @@ export default function ServiceDetailContent({ service }) {
                   href={preBookUrl}
                   className="w-full py-2.5 px-4 rounded-lg bg-white text-[#0A1E3F] font-bold text-xs text-center block hover:bg-slate-100 transition-colors shadow-xs cursor-pointer"
                 >
-                  Schedule Initial Consultation →
+                  {t.serviceDetailPage.scheduleInitialBtn}
                 </Link>
               </div>
             </div>
@@ -203,7 +216,7 @@ export default function ServiceDetailContent({ service }) {
                           className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:text-amber-950 underline underline-offset-4 cursor-pointer"
                         >
                           <Phone className="w-3.5 h-3.5" />
-                          <span>Emergency Desk: {CLINIC_INFO.phone}</span>
+                          <span>{t.serviceDetailPage.emergencyDeskPrefix} {CLINIC_INFO.phone}</span>
                         </a>
                       </div>
                     </div>
@@ -215,10 +228,10 @@ export default function ServiceDetailContent({ service }) {
               <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-4">
                 <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C59B27]">
                   <Stethoscope className="w-4 h-4" />
-                  <span>Clinical Understanding</span>
+                  <span>{t.serviceDetailPage.understandingEyebrow}</span>
                 </div>
                 <h2 className="text-2xl font-heading font-bold text-[#0A1E3F]">
-                  Understanding {service.shortTitle || service.title}
+                  {t.serviceDetailPage.understandingPrefix} {service.shortTitle || service.title}
                 </h2>
                 <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
                   {service.overview}
@@ -231,10 +244,10 @@ export default function ServiceDetailContent({ service }) {
                   <div className="flex items-center justify-between">
                     <div>
                       <h2 className="text-2xl font-heading font-bold text-[#0A1E3F]">
-                        Key Indications & Conditions Treated
+                        {t.serviceDetailPage.conditionsHeading}
                       </h2>
                       <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-                        Clinical treatment protocols delivered for this specialty.
+                        {t.serviceDetailPage.conditionsSub}
                       </p>
                     </div>
                   </div>
@@ -268,13 +281,13 @@ export default function ServiceDetailContent({ service }) {
                   <div>
                     <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C59B27] mb-1">
                       <Activity className="w-4 h-4" />
-                      <span>Patient Experience</span>
+                      <span>{t.serviceDetailPage.patientExperienceEyebrow}</span>
                     </div>
                     <h2 className="text-2xl font-heading font-bold text-[#0A1E3F]">
-                      Step-by-Step Clinical & Surgical Protocol
+                      {t.serviceDetailPage.workflowHeading}
                     </h2>
                     <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                      What patients can expect from initial consultation to complete recovery.
+                      {t.serviceDetailPage.workflowSub}
                     </p>
                   </div>
 
@@ -303,10 +316,10 @@ export default function ServiceDetailContent({ service }) {
                 <div className="bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200 space-y-4">
                   <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0A1E3F]">
                     <UserCheck className="w-4 h-4 text-[#C59B27]" />
-                    <span>Clinical Risk Groups</span>
+                    <span>{t.serviceDetailPage.riskGroupsEyebrow}</span>
                   </div>
                   <h2 className="text-xl sm:text-2xl font-heading font-bold text-[#0A1E3F]">
-                    Who Should Get Checked for {service.shortTitle || service.title}?
+                    {t.serviceDetailPage.whoHeading} {service.shortTitle || service.title}{isHindi ? '' : '?'}
                   </h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                     {service.whoShouldGetChecked.map((item, i) => (
@@ -324,10 +337,10 @@ export default function ServiceDetailContent({ service }) {
                 <div className="space-y-4">
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C59B27]">
                     <HelpCircle className="w-4 h-4" />
-                    <span>Patient Queries</span>
+                    <span>{t.serviceDetailPage.patientQueriesEyebrow}</span>
                   </div>
                   <h2 className="text-2xl font-heading font-bold text-[#0A1E3F]">
-                    Frequently Asked Questions
+                    {t.serviceDetailPage.faqHeading}
                   </h2>
 
                   <div className="space-y-3">
@@ -337,7 +350,7 @@ export default function ServiceDetailContent({ service }) {
                         className="bg-white rounded-xl p-5 border border-slate-200/90 shadow-xs space-y-2"
                       >
                         <h3 className="text-sm font-bold text-[#0A1E3F] flex items-start gap-2">
-                          <span className="text-[#C59B27] font-extrabold">Q.</span>
+                          <span className="text-[#C59B27] font-extrabold">{isHindi ? 'प्र.' : 'Q.'}</span>
                           <span>{faq.q}</span>
                         </h3>
                         <p className="text-xs sm:text-sm text-slate-600 leading-relaxed pl-5">
@@ -353,13 +366,13 @@ export default function ServiceDetailContent({ service }) {
               <div className="rounded-2xl p-6 sm:p-8 bg-gradient-to-r from-[#061226] via-[#0A1E3F] to-[#122B55] text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6 border border-[#DFBF64]/40">
                 <div className="space-y-1.5 text-center sm:text-left">
                   <div className="text-xs font-bold uppercase tracking-widest text-[#DFBF64]">
-                    Evidence-Based Ophthalmic Care
+                    {t.serviceDetailPage.bannerEyebrow}
                   </div>
                   <h3 className="text-xl sm:text-2xl font-heading font-bold text-white">
-                    Protect Your Sight with Dr. Sandhya Gaur
+                    {t.serviceDetailPage.bannerTitle}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-300 max-w-lg">
-                    Schedule your clinical evaluation at Nirvaya Eyecare Centre, Ayodhya Bypass Road, Bhopal.
+                    {t.serviceDetailPage.bannerDesc}
                   </p>
                 </div>
 
@@ -368,7 +381,7 @@ export default function ServiceDetailContent({ service }) {
                     href={preBookUrl}
                     className="w-full sm:w-auto text-center px-6 py-3 rounded-xl bg-[#C59B27] hover:bg-[#B38A1F] text-white font-bold text-xs sm:text-sm shadow-md transition-all cursor-pointer whitespace-nowrap"
                   >
-                    <span>{service.preBookButtonText || `Pre-book a Slot for ${service.shortTitle || service.title}`}</span>
+                    <span>{service.preBookButtonText || `${t.common.preBookSlot} — ${service.shortTitle || service.title}`}</span>
                   </Link>
                 </div>
               </div>
@@ -383,13 +396,13 @@ export default function ServiceDetailContent({ service }) {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src="/assets/dr-sandhya-gaur-portrait.jpg"
-                      alt="Dr. Sandhya Gaur"
+                      alt={t.clinic.medicalDirector}
                       className="w-full h-full object-cover object-top"
                     />
                   </div>
                   <div>
                     <h3 className="text-base font-bold text-[#0A1E3F]">
-                      Dr. Sandhya Gaur
+                      {t.clinic.medicalDirector}
                     </h3>
                     <p className="text-xs text-[#C59B27] font-semibold">
                       MD (AIIMS New Delhi)
@@ -401,7 +414,7 @@ export default function ServiceDetailContent({ service }) {
                 </div>
 
                 <p className="text-xs text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                  Specialized vitreoretinal surgeon with extensive clinical training at AIIMS New Delhi and Sadguru Netra Chikitsalaya, Chitrakoot. Operating directly on complex retinal and anterior segment conditions in Bhopal.
+                  {t.serviceDetailPage.sidebarDoctorDesc}
                 </p>
 
                 <div className="pt-2 border-t border-slate-100 space-y-2">
@@ -409,14 +422,14 @@ export default function ServiceDetailContent({ service }) {
                     href={preBookUrl}
                     className="w-full py-3 px-4 rounded-xl bg-[#0A1E3F] hover:bg-[#16325C] text-white font-bold text-xs text-center block transition-all shadow-sm cursor-pointer"
                   >
-                    {service.preBookButtonText || `Pre-book Slot for ${service.shortTitle || service.title}`}
+                    {service.preBookButtonText || `${t.common.preBookSlot} — ${service.shortTitle || service.title}`}
                   </Link>
 
                   <a
                     href={`tel:${CLINIC_INFO.phoneRaw}`}
                     className="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs text-center block transition-colors cursor-pointer"
                   >
-                    Call: {CLINIC_INFO.phone}
+                    {t.serviceDetailPage.sidebarCall} {CLINIC_INFO.phone}
                   </a>
                 </div>
               </div>
@@ -425,11 +438,11 @@ export default function ServiceDetailContent({ service }) {
               <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm space-y-3">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0A1E3F]">
                   <Clock className="w-4 h-4 text-[#C59B27]" />
-                  <span>OPD Timings & Hospital Location</span>
+                  <span>{t.serviceDetailPage.clinicDetailsTitle}</span>
                 </div>
                 <div className="text-xs text-slate-600 space-y-1">
-                  <p className="font-semibold text-slate-800">Monday – Saturday: 9:30 AM – 7:30 PM</p>
-                  <p className="text-slate-500">Ayodhya Bypass Road, Near D-Mart, Bhopal, MP 462041</p>
+                  <p className="font-semibold text-slate-800">{t.clinic.timings.weekdays}</p>
+                  <p className="text-slate-500">{t.clinic.fullAddress}</p>
                 </div>
               </div>
 
@@ -437,7 +450,7 @@ export default function ServiceDetailContent({ service }) {
               {relatedServices.length > 0 && (
                 <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm space-y-4">
                   <h4 className="text-xs font-bold uppercase tracking-wider text-[#0A1E3F]">
-                    Other Clinical Sub-Specialties
+                    {t.serviceDetailPage.relatedHeading}
                   </h4>
                   <div className="space-y-2.5">
                     {relatedServices.map((rel) => (

@@ -3,8 +3,10 @@
 import React, { useState, useEffect } from 'react';
 import { CLINIC_INFO } from '@/data/siteData';
 import SafeLink from '@/components/common/SafeLink';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function FloatingWhatsApp() {
+  const { t } = useLanguage();
   const [isGlowing, setIsGlowing] = useState(false);
 
   const whatsappUrl = `https://wa.me/${CLINIC_INFO.whatsappRaw}?text=${encodeURIComponent(
@@ -45,7 +47,7 @@ export default function FloatingWhatsApp() {
       {/* Floating Tooltip (Desktop) */}
       <span className="hidden lg:flex items-center gap-1.5 absolute right-full mr-3.5 px-3.5 py-1.5 rounded-full bg-[#0A1E3F]/95 backdrop-blur-md text-white text-xs font-semibold shadow-xl border border-[#C59B27]/40 whitespace-nowrap opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-200 pointer-events-none">
         <span className="w-2 h-2 rounded-full bg-[#25D366] animate-pulse" />
-        Chat with us on WhatsApp
+        {t.common.chatWhatsApp}
       </span>
 
       {/* Floating Pulse Rings: Only activates during the 10-second interval */}

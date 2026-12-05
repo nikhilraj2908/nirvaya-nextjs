@@ -8,11 +8,13 @@ import FloatingWhatsApp from '@/components/common/FloatingWhatsApp';
 import { usePageTracking } from '@/hooks/usePageTracking';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { IS_PREVIEW } from '@/lib/preview';
+import { LanguageProvider, useLanguage } from '@/context/LanguageContext';
 
-export default function AppLayoutClient({ children }) {
+function AppLayoutShell({ children }) {
   const pathname = usePathname();
   const router = useRouter();
   const isAdminRoute = pathname?.startsWith('/admin');
+  const { lang: currentLang, setLang: setCurrentLang } = useLanguage();
 
   // Secret Staff/Admin shortcut: Ctrl + , (or Cmd + ,) navigates directly to Admin login
   useEffect(() => {
@@ -28,7 +30,6 @@ export default function AppLayoutClient({ children }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [router]);
 
-  const [currentLang, setCurrentLang] = useState('en');
   const [currentFontScale, setCurrentFontScale] = useState('md');
 
   const [navKey, setNavKey] = useState(pathname);
@@ -62,7 +63,6 @@ export default function AppLayoutClient({ children }) {
   };
 
   const handleLangChange = (lang) => {
-    if (lang === 'hi') return; // Hindi deferred until content finalised
     setCurrentLang(lang);
   };
 
@@ -120,5 +120,13 @@ export default function AppLayoutClient({ children }) {
         </div>
       )}
     </div>
+  );
+}
+
+export default function AppLayoutClient({ children }) {
+  return (
+    <LanguageProvider>
+      <AppLayoutShell>{children}</AppLayoutShell>
+    </LanguageProvider>
   );
 }

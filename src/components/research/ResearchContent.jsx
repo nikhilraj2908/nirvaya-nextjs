@@ -14,8 +14,11 @@ import {
   Quote,
   Award
 } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function ResearchContent() {
+  const { t } = useLanguage();
+  const rp = t.researchPage;
   const [papers, setPapers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -75,26 +78,26 @@ export default function ResearchContent() {
         <Container>
           <nav className="flex items-center gap-2 text-xs text-slate-400 mb-6 font-medium">
             <SafeLink href="/" className="hover:text-[#DFBF64] transition-colors">
-              Home
+              {t.common.home}
             </SafeLink>
             <span>/</span>
-            <span className="text-[#DFBF64]">Research & Publications</span>
+            <span className="text-[#DFBF64]">{rp.breadcrumb}</span>
           </nav>
 
           <div className="max-w-3xl space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase bg-[#C59B27]/20 text-[#DFBF64] border border-[#C59B27]/40">
               <Award className="w-3.5 h-3.5" />
-              <span>Evidence-Based Medicine</span>
+              <span>{rp.badge}</span>
             </div>
 
             <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
-              Peer-Reviewed Ophthalmology Research
+              {rp.title}
             </h1>
 
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
-              Scientific contributions authored and co-authored by{' '}
-              <strong className="text-[#DFBF64]">Dr. Sandhya Gaur (MD AIIMS, FVRS)</strong> in leading
-              international ophthalmic journals.
+              {rp.subtitlePrefix}{' '}
+              <strong className="text-[#DFBF64]">{rp.subtitleDoctor}</strong>{' '}
+              {rp.subtitleSuffix}
             </p>
           </div>
         </Container>
@@ -117,7 +120,7 @@ export default function ResearchContent() {
                       : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300 hover:bg-slate-50'
                   }`}
                 >
-                  {spec === 'ALL' ? 'All Publications' : spec}
+                  {rp.specialtiesMap?.[spec] || spec}
                 </button>
               ))}
             </div>
@@ -127,7 +130,7 @@ export default function ResearchContent() {
               <Search className="w-4 h-4 absolute left-3.5 top-3 text-slate-400" />
               <input
                 type="text"
-                placeholder="Search by keyword, author, DOI..."
+                placeholder={rp.searchPlaceholder}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-10 pr-4 py-2 bg-white text-sm border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[#C59B27] focus:border-transparent text-slate-800 placeholder-slate-400"
@@ -139,23 +142,23 @@ export default function ResearchContent() {
           {loading ? (
             <div className="py-20 text-center">
               <div className="w-10 h-10 border-3 border-[#C59B27] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-              <p className="text-sm text-slate-500">Loading indexed scientific publications...</p>
+              <p className="text-sm text-slate-500">{rp.loadingText}</p>
             </div>
           ) : error ? (
             <div className="py-16 text-center bg-white rounded-2xl border border-red-200 p-8 max-w-md mx-auto">
-              <p className="text-sm text-red-600 mb-4">{error}</p>
+              <p className="text-sm text-red-600 mb-4">{rp.errorText}</p>
               <button
                 onClick={fetchPapers}
                 className="px-4 py-2 bg-[#0A1E3F] text-white text-xs font-bold rounded-lg hover:bg-[#16325C]"
               >
-                Retry Loading
+                {rp.retryBtn}
               </button>
             </div>
           ) : papers.length === 0 ? (
             <div className="py-20 text-center bg-white rounded-2xl border border-slate-200 p-8 max-w-md mx-auto">
               <BookOpen className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-              <h3 className="text-lg font-bold text-[#0A1E3F]">No publications found</h3>
-              <p className="text-sm text-slate-500 mt-1">Try selecting another specialty or resetting search.</p>
+              <h3 className="text-lg font-bold text-[#0A1E3F]">{rp.noResultsTitle}</h3>
+              <p className="text-sm text-slate-500 mt-1">{rp.noResultsDesc}</p>
               <button
                 onClick={() => {
                   setSelectedSpecialty('ALL');
@@ -163,7 +166,7 @@ export default function ResearchContent() {
                 }}
                 className="mt-4 px-4 py-2 bg-[#0A1E3F] text-white text-xs font-bold rounded-lg hover:bg-[#16325C]"
               >
-                Reset Search
+                {rp.resetBtn}
               </button>
             </div>
           ) : (
@@ -198,7 +201,7 @@ export default function ResearchContent() {
                         {paper.citationCount > 0 && (
                           <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100">
                             <Quote className="w-3 h-3" />
-                            {paper.citationCount} Citations
+                            {paper.citationCount} {rp.citationsLabel}
                           </span>
                         )}
                         <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-600">
@@ -214,7 +217,7 @@ export default function ResearchContent() {
 
                     {/* Authors */}
                     <div className="text-xs text-slate-600 mb-4 flex flex-wrap items-center gap-1">
-                      <span className="font-semibold text-slate-700">Authors:</span>
+                      <span className="font-semibold text-slate-700">{rp.authorsLabel}</span>
                       <span>
                         {paper.authors?.map((author, idx) => (
                           <span key={idx}>
@@ -248,12 +251,12 @@ export default function ResearchContent() {
                         >
                           {isExpanded ? (
                             <>
-                              <span>Collapse Abstract</span>
+                              <span>{rp.collapseAbstract}</span>
                               <ChevronUp className="w-3.5 h-3.5" />
                             </>
                           ) : (
                             <>
-                              <span>Read Full Abstract</span>
+                              <span>{rp.readFullAbstract}</span>
                               <ChevronDown className="w-3.5 h-3.5" />
                             </>
                           )}
@@ -298,7 +301,7 @@ export default function ResearchContent() {
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-[#0A1E3F] text-slate-700 hover:text-white text-xs font-semibold transition-all"
                           >
-                            <span>Publisher Index</span>
+                            <span>{rp.publisherIndex}</span>
                             <ExternalLink className="w-3.5 h-3.5" />
                           </SafeLink>
                         )}
@@ -306,7 +309,7 @@ export default function ResearchContent() {
                           href="/pre-book"
                           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#C59B27] hover:bg-[#B38A1F] text-white text-xs font-bold transition-all shadow-xs"
                         >
-                          <span>Consult Author</span>
+                          <span>{rp.consultAuthor}</span>
                         </SafeLink>
                       </div>
                     </div>
@@ -320,26 +323,26 @@ export default function ResearchContent() {
           <div className="mt-16 rounded-3xl bg-gradient-to-br from-[#0A1E3F] to-[#122B55] p-8 sm:p-10 text-white shadow-xl relative overflow-hidden">
             <div className="relative z-10 max-w-2xl space-y-4">
               <span className="text-xs font-bold uppercase tracking-widest text-[#DFBF64]">
-                Evidence-Led Clinical Ophthalmology
+                {rp.ctaEyebrow}
               </span>
               <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-white">
-                Every Surgery Informed by Peer-Reviewed Scientific Excellence
+                {rp.ctaTitle}
               </h2>
               <p className="text-sm text-slate-300 leading-relaxed">
-                At Nirvaya Eyecare Centre, your treatment is not guided by commercial targets, but by published clinical trials, precise micro-surgical protocols, and international vitreoretinal benchmarks.
+                {rp.ctaDesc}
               </p>
               <div className="pt-2 flex flex-wrap items-center gap-4">
                 <SafeLink
                   href="/pre-book"
                   className="px-6 py-3 rounded-lg bg-[#C59B27] hover:bg-[#B38A1F] text-white font-bold text-sm shadow-md transition-all"
                 >
-                  Book Specialist Consultation
+                  {rp.ctaBookBtn}
                 </SafeLink>
                 <SafeLink
                   href="/doctors"
                   className="px-6 py-3 rounded-lg bg-white/10 hover:bg-white text-white hover:text-[#0A1E3F] font-semibold text-sm border border-white/20 transition-all"
                 >
-                  View Dr Sandhya Gaur’s Full Profile
+                  {rp.ctaProfileBtn}
                 </SafeLink>
               </div>
             </div>

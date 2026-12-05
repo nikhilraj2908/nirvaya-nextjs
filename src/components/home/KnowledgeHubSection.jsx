@@ -5,9 +5,10 @@ import SafeLink from '@/components/common/SafeLink';
 import { FileText, BookOpen, ArrowRight } from 'lucide-react';
 import Container from '@/components/common/Container';
 import { getResourceHub } from '@/services/api';
-import en from '@/locales/en.json';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function KnowledgeHubSection() {
+  const { isHindi, t } = useLanguage();
   const [hubData, setHubData] = useState(null);
 
   useEffect(() => {
@@ -27,13 +28,15 @@ export default function KnowledgeHubSection() {
     };
   }, []);
 
-  const defaultSubOptions = en.knowledgeHub.subOptions.map((opt) => ({
+  const defaultSubOptions = t.knowledgeHub.subOptions.map((opt) => ({
     ...opt,
     slug: opt.id === 'blogs' ? 'article' : 'research',
     route: opt.id === 'blogs' ? '/article' : '/research'
   }));
 
-  const subOptions = hubData?.subOptions || defaultSubOptions;
+  const subOptions = isHindi
+    ? defaultSubOptions
+    : hubData?.subOptions || defaultSubOptions;
 
   return (
     <section className="relative py-20 lg:py-28 bg-gradient-to-b from-[#FAFBFD] via-[#F3F7FC] to-[#FAFBFD] border-t border-slate-200/80 overflow-hidden">
@@ -99,15 +102,15 @@ export default function KnowledgeHubSection() {
         <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0A1E3F]/5 text-[#0A1E3F] text-xs font-bold uppercase tracking-wider mb-4 border border-[#0A1E3F]/10">
             <BookOpen className="w-3.5 h-3.5 text-[#C59B27]" />
-            <span>{en.knowledgeHub.badge}</span>
+            <span>{t.knowledgeHub.badge}</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl font-heading font-extrabold text-[#0A1E3F] tracking-tight">
-            {en.knowledgeHub.title}
+            {t.knowledgeHub.title}
           </h2>
 
           <p className="mt-3.5 text-base sm:text-lg text-slate-600 leading-relaxed">
-            {en.knowledgeHub.description}
+            {t.knowledgeHub.description}
           </p>
         </div>
 

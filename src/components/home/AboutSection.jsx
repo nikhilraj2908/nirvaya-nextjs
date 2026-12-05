@@ -1,13 +1,15 @@
+'use client';
+
 import React from 'react';
 import SafeLink from '@/components/common/SafeLink';
 import { ShieldCheck, Award, Building2, Calendar, ArrowRight, Microscope } from 'lucide-react';
 import Container from '@/components/common/Container';
 import SectionHeading from '@/components/common/SectionHeading';
 import Button from '@/components/common/Button';
-
-import en from '@/locales/en.json';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function AboutSection() {
+  const { isHindi, t } = useLanguage();
   return (
     <section id="about" className="relative py-16 lg:py-24 bg-gradient-to-b from-[#FAFBFD] via-[#F3F7FC] to-[#FAFBFD] border-b border-slate-200/80 overflow-hidden">
       {/* Background Pattern: Optical Dotted Grid & Gentle Ambient Glows */}
@@ -41,16 +43,20 @@ export default function AboutSection() {
           <div className="lg:col-span-7 space-y-6">
             <SectionHeading
               align="left"
-              eyebrow={en.about.eyebrow}
-              title={en.about.title}
+              eyebrow={t.about.eyebrow}
+              title={t.about.title}
               className="mb-4!"
             />
 
             <div className="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
-              <p>{en.about.lead}</p>
+              <p>{t.about.lead}</p>
               <p>
-                At <strong className="text-[#0A1E3F]">{en.clinic.name}</strong>, every patient evaluation, dilated fundus scan, and surgical planning is overseen directly by senior Vitreo-Retinal specialist{' '}
-                <strong className="text-[#0A1E3F]">{en.clinic.medicalDirector} ({en.clinic.qualifications})</strong> with zero assembly-line rushing.
+                {isHindi ? '' : 'At '}
+                <strong className="text-[#0A1E3F]">{t.clinic.name}</strong>
+                {isHindi ? ' ' : ', '}
+                {t.about.narrativePrefix}{' '}
+                <strong className="text-[#0A1E3F]">{t.clinic.medicalDirector} ({t.clinic.qualifications})</strong>{' '}
+                {t.about.narrativeSuffix}
               </p>
             </div>
 
@@ -61,8 +67,8 @@ export default function AboutSection() {
                   <Award className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-[#0A1E3F]">{en.about.badges.aiims.title}</h4>
-                  <p className="text-[11px] text-slate-500">{en.about.badges.aiims.desc}</p>
+                  <h4 className="text-xs font-bold text-[#0A1E3F]">{t.about.badges.aiims.title}</h4>
+                  <p className="text-[11px] text-slate-500">{t.about.badges.aiims.desc}</p>
                 </div>
               </div>
 
@@ -71,8 +77,8 @@ export default function AboutSection() {
                   <ShieldCheck className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-[#0A1E3F]">{en.about.badges.ethical.title}</h4>
-                  <p className="text-[11px] text-slate-500">{en.about.badges.ethical.desc}</p>
+                  <h4 className="text-xs font-bold text-[#0A1E3F]">{t.about.badges.ethical.title}</h4>
+                  <p className="text-[11px] text-slate-500">{t.about.badges.ethical.desc}</p>
                 </div>
               </div>
 
@@ -81,8 +87,8 @@ export default function AboutSection() {
                   <Microscope className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-[#0A1E3F]">{en.about.badges.microIncision.title}</h4>
-                  <p className="text-[11px] text-slate-500">{en.about.badges.microIncision.desc}</p>
+                  <h4 className="text-xs font-bold text-[#0A1E3F]">{t.about.badges.microIncision.title}</h4>
+                  <p className="text-[11px] text-slate-500">{t.about.badges.microIncision.desc}</p>
                 </div>
               </div>
             </div>
@@ -97,7 +103,7 @@ export default function AboutSection() {
                 icon={ArrowRight}
                 iconPosition="right"
               >
-                {en.about.cta}
+                {t.about.cta}
               </Button>
               <Button
                 href="/pre-book"
@@ -106,7 +112,7 @@ export default function AboutSection() {
                 size="md"
                 icon={Calendar}
               >
-                {en.about.ctaSecondary}
+                {t.about.ctaSecondary}
               </Button>
             </div>
           </div>
@@ -119,36 +125,36 @@ export default function AboutSection() {
               <div className="relative z-10 space-y-5">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#C59B27]/20 text-[#DFBF64] border border-[#C59B27]/40">
                   <Building2 className="w-3.5 h-3.5" />
-                  <span>{en.about.card.badge}</span>
+                  <span>{t.about.card.badge}</span>
                 </div>
 
                 <h3 className="font-heading text-xl sm:text-2xl font-bold text-white tracking-tight">
-                  {en.about.card.title}
+                  {t.about.card.title}
                 </h3>
 
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  {en.about.card.description}
+                  {t.about.card.description}
                 </p>
 
                 <div className="space-y-2.5 pt-2 border-t border-slate-700/80 text-xs">
                   <div className="flex items-center justify-between text-slate-300">
-                    <span>{en.about.card.clinicalDirectorLabel}</span>
+                    <span>{t.about.card.clinicalDirectorLabel}</span>
                     <span className="inline-flex items-center gap-2 text-white font-bold">
                       <img
                         src="/assets/dr-sandhya-gaur-portrait.jpg"
                         alt="Dr Sandhya Gaur"
                         className="w-6 h-6 rounded-full object-cover object-top border border-[#C59B27]"
                       />
-                      {en.clinic.medicalDirector}
+                      {t.clinic.medicalDirector}
                     </span>
                   </div>
                   <div className="flex items-center justify-between text-slate-300">
-                    <span>{en.about.card.surgicalFocusLabel}</span>
-                    <strong className="text-[#DFBF64]">{en.about.card.surgicalFocusValue}</strong>
+                    <span>{t.about.card.surgicalFocusLabel}</span>
+                    <strong className="text-[#DFBF64]">{t.about.card.surgicalFocusValue}</strong>
                   </div>
                   <div className="flex items-center justify-between text-slate-300">
-                    <span>{en.about.card.infectionControlLabel}</span>
-                    <strong className="text-white">{en.about.card.infectionControlValue}</strong>
+                    <span>{t.about.card.infectionControlLabel}</span>
+                    <strong className="text-white">{t.about.card.infectionControlValue}</strong>
                   </div>
                 </div>
 
@@ -157,7 +163,7 @@ export default function AboutSection() {
                     href="/about"
                     className="inline-flex items-center gap-2 text-xs font-bold text-[#DFBF64] hover:text-white transition-colors"
                   >
-                    <span>{en.about.card.storyLink}</span>
+                    <span>{t.about.card.storyLink}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </SafeLink>
                 </div>

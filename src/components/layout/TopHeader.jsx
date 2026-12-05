@@ -4,6 +4,7 @@ import React from 'react';
 import { MapPin, Phone, Clock, Languages } from 'lucide-react';
 import { CLINIC_INFO } from '@/data/siteData';
 import SafeLink from '@/components/common/SafeLink';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function TopHeader({
   currentLang = 'en',
@@ -11,6 +12,7 @@ export default function TopHeader({
   currentFontScale = 'md',
   onFontScaleChange
 }) {
+  const { t } = useLanguage();
   return (
     <div
       role="region"
@@ -21,13 +23,13 @@ export default function TopHeader({
         <div className="flex items-center gap-3 sm:gap-6 min-w-0">
           <div className="flex items-center gap-1 sm:gap-1.5 text-slate-300 font-medium text-[11px] sm:text-xs truncate">
             <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#DFBF64] shrink-0" aria-hidden="true" />
-            <span className="sm:hidden truncate">Bhopal</span>
-            <span className="hidden sm:inline truncate">Ayodhya Bypass Road, Bhopal</span>
+            <span className="sm:hidden truncate">{t.nav.topBarAddressShort}</span>
+            <span className="hidden sm:inline truncate">{t.nav.topBarAddress}</span>
           </div>
 
           <div className="hidden md:flex items-center gap-1.5 text-slate-400 text-xs">
             <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" aria-hidden="true" />
-            <span>OPD: 9:30 AM – 7:30 PM (Mon–Sat)</span>
+            <span>{t.nav.topBarOpd}</span>
           </div>
 
           <SafeLink

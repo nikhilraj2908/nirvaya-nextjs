@@ -22,6 +22,8 @@ import Container from '@/components/common/Container';
 import Button from '@/components/common/Button';
 import { CLINIC_INFO } from '@/data/siteData';
 import localBlogs from '@/data/blogs.json';
+import { useLanguage } from '@/context/LanguageContext';
+import blogsHi from '@/locales/blogs_hi.json';
 
 function slugify(text) {
   return String(text || '')
@@ -30,8 +32,25 @@ function slugify(text) {
     .replace(/(^-|-$)/g, '');
 }
 
-export default function BlogDetailContent({ blog }) {
+export default function BlogDetailContent({ blog: rawBlog }) {
+  const { isHindi, t } = useLanguage();
+  const ap = t.articlesPage;
   const [copied, setCopied] = useState(false);
+
+  const blog = useMemo(() => {
+    if (!rawBlog) return null;
+    if (!isHindi || !rawBlog.slug || !blogsHi.articles?.[rawBlog.slug]) {
+      return rawBlog;
+    }
+    const hiArticle = blogsHi.articles[rawBlog.slug];
+    return {
+      ...rawBlog,
+      title: hiArticle.title || rawBlog.title,
+      category: hiArticle.category || blogsHi.categories?.[rawBlog.category] || rawBlog.category,
+      excerpt: hiArticle.excerpt || rawBlog.excerpt,
+      body: hiArticle.body || rawBlog.body
+    };
+  }, [rawBlog, isHindi]);
 
   const handleShare = () => {
     if (typeof window !== 'undefined' && navigator.clipboard) {
@@ -68,7 +87,11 @@ export default function BlogDetailContent({ blog }) {
       (match, levelStr, attrs, innerText) => {
         const level = parseInt(levelStr, 10);
         const cleanText = innerText.replace(/<[^>]+>/g, '').trim();
-        const id = slugify(cleanText);
+        const existingIdMatch = attrs.match(/\bid="([^"]*)"/i);
+        const id =
+          (existingIdMatch && existingIdMatch[1]) ||
+          slugify(cleanText) ||
+          `section-${hList.length + 1}`;
         hList.push({ id, text: cleanText, level });
 
         const cleanId = id;
@@ -86,21 +109,40 @@ export default function BlogDetailContent({ blog }) {
     return { processedBody: processed, headings: hList };
   }, [blogBody]);
 
+  const relatedArticles = useMemo(() => {
+    if (!rawBlog) return [];
+    return localBlogs
+      .filter((b) => b.slug !== rawBlog.slug)
+      .slice(0, 3)
+      .map((rel) => {
+        if (!isHindi || !rel.slug || !blogsHi.articles?.[rel.slug]) {
+          return rel;
+        }
+        const hiRel = blogsHi.articles[rel.slug];
+        return {
+          ...rel,
+          title: hiRel.title || rel.title,
+          category: hiRel.category || blogsHi.categories?.[rel.category] || rel.category,
+          excerpt: hiRel.excerpt || rel.excerpt
+        };
+      });
+  }, [rawBlog, isHindi]);
+
   if (!blog) {
     return (
       <div className="min-h-screen bg-[#F8FAFC] py-28 text-center">
         <Container>
           <div className="max-w-md mx-auto bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
-            <h2 className="text-xl font-bold text-[#0A1E3F] mb-2 font-heading">Article Not Found</h2>
+            <h2 className="text-xl font-bold text-[#0A1E3F] mb-2 font-heading">{ap.notFoundTitle}</h2>
             <p className="text-sm text-slate-500 mb-6">
-              The requested clinical article may have been relocated or updated.
+              {ap.notFoundDesc}
             </p>
             <SafeLink
               href="/article"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0A1E3F] text-white text-xs font-bold hover:bg-[#16325C] transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>Back to all articles</span>
+              <span>{ap.backToAll}</span>
             </SafeLink>
           </div>
         </Container>
@@ -108,18 +150,14 @@ export default function BlogDetailContent({ blog }) {
     );
   }
 
-  const relatedArticles = localBlogs
-    .filter((b) => b.slug !== blog.slug)
-    .slice(0, 3);
-
-  const prebookUrl = `/pre-book?specialty=${encodeURIComponent(blog.category || 'general')}`;
+  const prebookUrl = `/pre-book?specialty=${encodeURIComponent(rawBlog?.category || 'general')}`;
   const formattedDate = blog.publishedAt
-    ? new Date(blog.publishedAt).toLocaleDateString('en-GB', {
+    ? new Date(blog.publishedAt).toLocaleDateString(isHindi ? 'hi-IN' : 'en-GB', {
         day: 'numeric',
         month: 'short',
         year: 'numeric'
       })
-    : 'Recent';
+    : ap.recentDate;
 
   return (
     <div className="min-h-screen bg-[#F8FAFC]">
@@ -133,7 +171,7 @@ export default function BlogDetailContent({ blog }) {
               className="inline-flex items-center gap-2 text-sm font-medium text-[#DFBF64] transition-colors hover:text-white mb-8"
             >
               <ArrowLeft className="h-4 w-4" />
-              <span>Back to all articles</span>
+              <span>{ap.backToAll}</span>
             </SafeLink>
 
             {/* Split Hero Grid: Left Content / Right Featured Image Card */}
@@ -147,11 +185,11 @@ export default function BlogDetailContent({ blog }) {
                   </span>
                   <span className="inline-flex items-center gap-1.5 font-medium bg-white/10 px-3 py-1 rounded-full border border-white/10">
                     <Clock className="h-3.5 w-3.5 text-[#DFBF64]" />
-                    {blog.readingMinutes || 5} min read
+                    {blog.readingMinutes || 5} {ap.minRead}
                   </span>
                   <span className="inline-flex items-center gap-1.5 font-bold bg-emerald-950/60 text-emerald-400 px-3 py-1 rounded-full border border-emerald-500/30">
                     <ShieldCheck className="h-3.5 w-3.5" />
-                    Medically Verified
+                    {ap.medicallyVerified}
                   </span>
                 </div>
 
@@ -181,7 +219,7 @@ export default function BlogDetailContent({ blog }) {
                   <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-[#C59B27] shrink-0 shadow-md">
                     <Image
                       src="/assets/dr-sandhya-gaur-portrait.jpg"
-                      alt={blog.author || 'Dr. Sandhya Gaur'}
+                      alt={t.clinic.medicalDirector}
                       width={48}
                       height={48}
                       className="w-full h-full object-cover object-top"
@@ -190,14 +228,14 @@ export default function BlogDetailContent({ blog }) {
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-bold text-white">
-                        {blog.author || 'Dr. Sandhya Gaur'}
+                        {isHindi ? t.clinic.medicalDirector : (blog.author || t.clinic.medicalDirector)}
                       </span>
                       <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#C59B27]/20 text-[#DFBF64] font-semibold border border-[#C59B27]/30">
                         MD AIIMS
                       </span>
                     </div>
                     <p className="mt-0.5 text-xs text-slate-400">
-                      Senior Vitreoretinal Consultant & Eye Surgeon • Nirvaya Eyecare Bhopal
+                      {ap.heroRole}
                     </p>
                   </div>
                 </div>
@@ -219,7 +257,7 @@ export default function BlogDetailContent({ blog }) {
                       {blog.category}
                     </span>
                     <span className="text-xs text-white/90 font-medium bg-black/40 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
-                      Nirvaya Eyecare Centre
+                      {t.clinic.name}
                     </span>
                   </div>
                 </div>
@@ -247,13 +285,13 @@ export default function BlogDetailContent({ blog }) {
                 <div className="mt-12 bg-[#0A1E3F] text-white rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
                   <div className="space-y-1 text-center sm:text-left">
                     <div className="text-xs font-bold uppercase tracking-widest text-[#DFBF64]">
-                      Clinical Consultation
+                      {ap.clinicalConsultation}
                     </div>
                     <h3 className="text-xl font-heading font-bold text-white">
-                      Have Questions Regarding Your Eyes?
+                      {ap.haveQuestionsTitle}
                     </h3>
                     <p className="text-xs text-slate-300 max-w-md leading-relaxed">
-                      Consult directly with Dr. Sandhya Gaur at Nirvaya Eyecare Centre, Bhopal.
+                      {ap.haveQuestionsDesc}
                     </p>
                   </div>
 
@@ -266,7 +304,7 @@ export default function BlogDetailContent({ blog }) {
                       iconPosition="right"
                       className="font-bold whitespace-nowrap"
                     >
-                      Pre-book Slot
+                      {t.common.preBookSlot}
                     </Button>
                     <Button
                       variant="secondary"
@@ -276,7 +314,7 @@ export default function BlogDetailContent({ blog }) {
                       iconPosition="left"
                       className="bg-white/10 text-white border-white/30 hover:bg-white/20 whitespace-nowrap inline-flex items-center"
                     >
-                      Call Hospital
+                      {ap.callHospital}
                     </Button>
                   </div>
                 </div>
@@ -286,7 +324,7 @@ export default function BlogDetailContent({ blog }) {
                 <div className="p-4 bg-white rounded-2xl border border-slate-200/90 flex flex-wrap items-center gap-2 shadow-2xs">
                   <span className="text-xs font-bold text-slate-600 mr-1 flex items-center gap-1">
                     <Tag className="w-3.5 h-3.5 text-[#C59B27]" />
-                    <span>Tags:</span>
+                    <span>{ap.tagsLabel}</span>
                   </span>
                   {blog.tags.map((t, idx) => (
                     <span
@@ -301,7 +339,7 @@ export default function BlogDetailContent({ blog }) {
 
               {/* Social Share Bar */}
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs">
-                <span className="text-xs font-bold text-slate-700">Share this clinical guide:</span>
+                <span className="text-xs font-bold text-slate-700">{ap.shareLabel}</span>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
@@ -338,7 +376,7 @@ export default function BlogDetailContent({ blog }) {
                     ) : (
                       <Share2 className="h-3.5 w-3.5 text-[#C59B27]" />
                     )}
-                    <span>{copied ? 'Copied!' : 'Copy Link'}</span>
+                    <span>{copied ? ap.copied : ap.copyLink}</span>
                   </button>
                 </div>
               </div>
@@ -349,7 +387,7 @@ export default function BlogDetailContent({ blog }) {
                   <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-[#C59B27] shrink-0 shadow-md">
                     <Image
                       src="/assets/dr-sandhya-gaur-portrait.jpg"
-                      alt="Dr. Sandhya Gaur"
+                      alt={t.clinic.medicalDirector}
                       width={80}
                       height={80}
                       className="w-full h-full object-cover object-top"
@@ -357,19 +395,16 @@ export default function BlogDetailContent({ blog }) {
                   </div>
                   <div className="flex-1">
                     <span className="text-xs font-bold uppercase tracking-wider text-[#C59B27]">
-                      About the Consulting Surgeon
+                      {ap.aboutSurgeon}
                     </span>
                     <h3 className="mt-1 text-xl font-heading font-extrabold text-[#0A1E3F]">
-                      Dr. Sandhya Gaur{' '}
+                      {t.clinic.medicalDirector}{' '}
                       <span className="text-sm font-normal text-slate-500">
-                        (MD (AIIMS New Delhi), DNB, FVRS, (FAICO Retina Gold Medalist))
+                        ({t.clinic.qualifications})
                       </span>
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-slate-600 max-w-3xl">
-                      Senior Vitreoretinal Consultant & Eye Surgeon with 10+ years of clinical
-                      excellence from AIIMS New Delhi. Dedicating practice to advanced retinal
-                      surgeries, precision laser vision correction, and patient-first eye health
-                      education.
+                      {ap.surgeonBio}
                     </p>
                     <div className="mt-4 flex flex-wrap items-center gap-3">
                       <Button
@@ -380,13 +415,13 @@ export default function BlogDetailContent({ blog }) {
                         iconPosition="right"
                         className="font-bold text-xs"
                       >
-                        Pre-book Consultation
+                        {t.common.preBookConsultation}
                       </Button>
                       <SafeLink
                         href="/about"
                         className="text-xs font-semibold text-[#0A1E3F] hover:text-[#C59B27] transition-colors inline-flex items-center gap-1"
                       >
-                        <span>Read Full Credentials</span>
+                        <span>{ap.readCredentials}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </SafeLink>
                     </div>
@@ -403,7 +438,7 @@ export default function BlogDetailContent({ blog }) {
                   <div className="flex items-center gap-2 mb-2">
                     <BookOpen className="w-4 h-4 text-[#C59B27]" />
                     <h2 className="text-xs font-bold text-[#0A1E3F] uppercase tracking-wider">
-                      On this page
+                      {ap.onThisPage}
                     </h2>
                   </div>
                   <div className="h-0.5 w-8 bg-[#C59B27] rounded-full mb-4" />
@@ -431,7 +466,7 @@ export default function BlogDetailContent({ blog }) {
                   <div className="w-14 h-14 rounded-full overflow-hidden border-2 border-[#C59B27] shrink-0 shadow-sm mx-auto sm:mx-0">
                     <Image
                       src="/assets/dr-sandhya-gaur-portrait.jpg"
-                      alt="Dr. Sandhya Gaur"
+                      alt={t.clinic.medicalDirector}
                       width={56}
                       height={56}
                       className="w-full h-full object-cover object-top"
@@ -439,20 +474,19 @@ export default function BlogDetailContent({ blog }) {
                   </div>
                   <div>
                     <div className="text-xs font-bold text-[#C59B27] uppercase tracking-wider">
-                      Consulting Surgeon
+                      {ap.consultingSurgeon}
                     </div>
                     <h3 className="text-base font-heading font-extrabold text-[#0A1E3F]">
-                      Dr. Sandhya Gaur
+                      {t.clinic.medicalDirector}
                     </h3>
                     <div className="text-xs text-slate-500 font-medium">
-                      MD (AIIMS New Delhi), DNB, FVRS, (FAICO Retina Gold Medalist)
+                      {t.clinic.qualifications}
                     </div>
                   </div>
                 </div>
 
                 <p className="text-xs text-slate-600 leading-relaxed mb-4">
-                  Senior Vitreoretinal Consultant & Eye Surgeon with sub-specialty clinical excellence
-                  from AIIMS New Delhi, dedicated to precision diagnostics and ethical care.
+                  {ap.sidebarSurgeonBio}
                 </p>
 
                 <div className="space-y-2 pt-3 border-t border-slate-100">
@@ -464,19 +498,19 @@ export default function BlogDetailContent({ blog }) {
                     icon={ArrowRight}
                     iconPosition="right"
                   >
-                    Pre-book Consultation
+                    {t.common.preBookConsultation}
                   </Button>
 
                   <a
                     href={`https://wa.me/${CLINIC_INFO.whatsappRaw}?text=${encodeURIComponent(
-                      `Hello Nirvaya Eyecare, I am inquiring about ${blog.title}.`
+                      `${ap.whatsappInquiryPrefix} ${blog.title}.`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full py-2.5 px-3 rounded-md text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 flex items-center justify-center gap-1.5 transition-colors"
                   >
                     <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Inquire on WhatsApp</span>
+                    <span>{ap.inquireWhatsapp}</span>
                   </a>
                 </div>
               </div>
@@ -485,29 +519,29 @@ export default function BlogDetailContent({ blog }) {
               <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs">
                 <div className="text-xs font-bold text-[#0A1E3F] uppercase tracking-wider mb-3 flex items-center gap-1.5">
                   <Activity className="w-4 h-4 text-[#C59B27]" />
-                  <span>Clinical Fact Sheet</span>
+                  <span>{ap.factSheetTitle}</span>
                 </div>
 
                 <div className="space-y-2.5 text-xs text-slate-700 divide-y divide-slate-100">
                   <div className="flex justify-between items-center pt-2 first:pt-0">
-                    <span className="text-slate-500">Consultant</span>
-                    <span className="font-bold text-[#0A1E3F]">Dr. Sandhya Gaur (AIIMS)</span>
+                    <span className="text-slate-500">{ap.consultantRow}</span>
+                    <span className="font-bold text-[#0A1E3F]">{ap.consultantShort}</span>
                   </div>
                   <div className="flex justify-between items-center pt-2">
-                    <span className="text-slate-500">Facility</span>
-                    <span className="font-bold text-[#0A1E3F]">Day Care OT & Advanced Diagnostics</span>
+                    <span className="text-slate-500">{ap.facilityRow}</span>
+                    <span className="font-bold text-[#0A1E3F]">{ap.facilityVal}</span>
                   </div>
                   <div className="flex justify-between items-center pt-2">
-                    <span className="text-slate-500">OPD Timings</span>
-                    <span className="font-bold text-[#0A1E3F]">Mon–Sat, 9:30 AM – 7:30 PM</span>
+                    <span className="text-slate-500">{ap.opdRow}</span>
+                    <span className="font-bold text-[#0A1E3F]">{ap.opdVal}</span>
                   </div>
                   <div className="flex justify-between items-center pt-2">
-                    <span className="text-slate-500">Emergency Triage</span>
-                    <span className="font-bold text-emerald-700">Priority Assessment</span>
+                    <span className="text-slate-500">{ap.emergencyRow}</span>
+                    <span className="font-bold text-emerald-700">{ap.emergencyVal}</span>
                   </div>
                   <div className="flex justify-between items-center pt-2">
-                    <span className="text-slate-500">Location</span>
-                    <span className="font-bold text-[#0A1E3F]">Ayodhya Bypass Rd, Bhopal</span>
+                    <span className="text-slate-500">{ap.locationRow}</span>
+                    <span className="font-bold text-[#0A1E3F]">{ap.locationVal}</span>
                   </div>
                 </div>
               </div>
@@ -515,11 +549,11 @@ export default function BlogDetailContent({ blog }) {
               {/* 4. Direct OPD Helpline (Call Hospital) */}
               <div className="bg-[#061226] text-white rounded-2xl p-5 shadow-2xs border border-slate-800">
                 <div className="text-xs font-bold text-[#DFBF64] uppercase tracking-wider mb-2">
-                  Direct OPD Helpline
+                  {ap.directHelpline}
                 </div>
-                <div className="text-base font-bold text-white mb-1">Have Immediate Questions?</div>
+                <div className="text-base font-bold text-white mb-1">{ap.immediateQuestionsTitle}</div>
                 <p className="text-xs text-slate-300 leading-relaxed mb-4">
-                  Our clinical team is available to assist you with symptom guidance, doctor availability, and priority booking.
+                  {ap.immediateQuestionsDesc}
                 </p>
                 <div className="space-y-2">
                   <a
@@ -527,7 +561,7 @@ export default function BlogDetailContent({ blog }) {
                     className="w-full py-2.5 px-3 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white flex items-center justify-center gap-2 transition-colors border border-white/20"
                   >
                     <Phone className="w-3.5 h-3.5 text-[#DFBF64]" />
-                    <span>Call {CLINIC_INFO.phone}</span>
+                    <span>{t.common.call} {CLINIC_INFO.phone}</span>
                   </a>
                 </div>
               </div>
@@ -536,7 +570,7 @@ export default function BlogDetailContent({ blog }) {
               {relatedArticles.length > 0 && (
                 <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs">
                   <div className="text-xs font-bold text-[#0A1E3F] uppercase tracking-wider mb-3">
-                    Related Clinical Guides
+                    {ap.relatedGuides}
                   </div>
                   <div className="space-y-3">
                     {relatedArticles.map((rel, idx) => (
@@ -553,7 +587,7 @@ export default function BlogDetailContent({ blog }) {
                         </h4>
                         <div className="text-[10px] text-slate-400 mt-1 flex items-center gap-1">
                           <Clock className="w-3 h-3 text-slate-400" />
-                          <span>{rel.readingMinutes || 5} min read</span>
+                          <span>{rel.readingMinutes || 5} {ap.minRead}</span>
                         </div>
                       </SafeLink>
                     ))}
@@ -573,17 +607,17 @@ export default function BlogDetailContent({ blog }) {
               <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
                 <div>
                   <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#C59B27]">
-                    Continue exploring
+                    {ap.continueExploring}
                   </span>
                   <h2 className="mt-2 font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#0A1E3F] tracking-tight">
-                    Related Clinical Guides
+                    {ap.relatedGuides}
                   </h2>
                 </div>
                 <SafeLink
                   href="/article"
                   className="inline-flex items-center gap-2 text-sm font-bold text-[#0A1E3F] hover:text-[#C59B27] transition-colors group"
                 >
-                  <span>View all articles</span>
+                  <span>{ap.viewAllArticles}</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </SafeLink>
               </div>
@@ -621,10 +655,10 @@ export default function BlogDetailContent({ blog }) {
                       <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3 text-[11px] text-slate-400">
                         <span className="inline-flex items-center gap-1">
                           <Clock className="h-3 w-3 text-[#C59B27]" />
-                          {rel.readingMinutes || 5} min read
+                          {rel.readingMinutes || 5} {ap.minRead}
                         </span>
                         <span className="font-semibold text-[#0A1E3F] group-hover:text-[#C59B27] inline-flex items-center gap-1">
-                          Read Guide <ArrowRight className="h-3 w-3" />
+                          {ap.readGuide} <ArrowRight className="h-3 w-3" />
                         </span>
                       </div>
                     </div>

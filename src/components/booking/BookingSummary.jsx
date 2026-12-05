@@ -10,6 +10,7 @@ import {
   ShieldCheck
 } from 'lucide-react';
 import { formatReadableDate, TIME_ZONE_LABEL } from '@/utils/bookingDateHelpers';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function BookingSummary({
   doctor,
@@ -17,6 +18,8 @@ export default function BookingSummary({
   selectedSlot,
   onProceedToPatientDetails
 }) {
+  const { t } = useLanguage();
+  const pb = t.preBookPage;
   const isComplete = Boolean(doctor && selectedDate && selectedSlot);
 
   return (
@@ -24,7 +27,7 @@ export default function BookingSummary({
       <div>
         <div className="flex items-center justify-between pb-3 border-b border-white/10">
           <h3 className="text-xs font-bold uppercase tracking-wider text-[#DFBF64]">
-            Booking Summary
+            {pb.summaryTitle}
           </h3>
           <span className="text-[11px] font-medium text-slate-300">
             {TIME_ZONE_LABEL}
@@ -39,9 +42,9 @@ export default function BookingSummary({
               <User className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] text-slate-400 font-semibold uppercase">Consulting Surgeon</p>
+              <p className="text-[11px] text-slate-400 font-semibold uppercase">{pb.summarySurgeonLabel}</p>
               <p className="text-sm font-bold text-white truncate">
-                {doctor ? doctor.name : 'Select a doctor'}
+                {doctor ? doctor.name : pb.summaryPickDoctor}
               </p>
               {doctor && (
                 <p className="text-xs text-[#DFBF64] truncate">
@@ -57,9 +60,9 @@ export default function BookingSummary({
               <Calendar className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] text-slate-400 font-semibold uppercase">Consultation Date</p>
+              <p className="text-[11px] text-slate-400 font-semibold uppercase">{pb.summaryDateLabel}</p>
               <p className="text-sm font-bold text-white truncate">
-                {selectedDate ? formatReadableDate(selectedDate) : 'Pick a date on the calendar'}
+                {selectedDate ? formatReadableDate(selectedDate) : pb.summaryPickDate}
               </p>
             </div>
           </div>
@@ -70,11 +73,11 @@ export default function BookingSummary({
               <Clock className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] text-slate-400 font-semibold uppercase">Appointment Time</p>
+              <p className="text-[11px] text-slate-400 font-semibold uppercase">{pb.summaryTimeLabel}</p>
               <p className="text-sm font-bold text-white truncate">
                 {selectedSlot
                   ? `${selectedSlot.displayTime} - ${selectedSlot.displayEndTime} (IST)`
-                  : 'Select an available slot'}
+                  : pb.summaryPickSlot}
               </p>
             </div>
           </div>
@@ -85,9 +88,9 @@ export default function BookingSummary({
               <MapPin className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] text-slate-400 font-semibold uppercase">Hospital Location</p>
+              <p className="text-[11px] text-slate-400 font-semibold uppercase">{pb.summaryLocationLabel}</p>
               <p className="text-xs font-semibold text-white">
-                Nirvaya Eyecare Centre, Ayodhya Bypass Road, Bhopal
+                {pb.summaryLocationVal}
               </p>
             </div>
           </div>
@@ -106,13 +109,13 @@ export default function BookingSummary({
               : 'bg-white/10 text-white/40 cursor-not-allowed'
           }`}
         >
-          <span>Continue to Patient Details</span>
+          <span>{pb.continueBtn}</span>
           <ArrowRight className="w-4 h-4" />
         </button>
 
         <p className="text-[10px] text-slate-400 text-center flex items-center justify-center space-x-1">
           <ShieldCheck className="w-3 h-3 text-[#DFBF64]" />
-          <span>Slot reservation confirmed upon details submission.</span>
+          <span>{pb.summaryFootnote}</span>
         </p>
       </div>
     </div>

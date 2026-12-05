@@ -12,9 +12,10 @@ import {
   ArrowRight,
   CheckCircle2
 } from 'lucide-react';
-import en from '@/locales/en.json';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function TechnologySection() {
+  const { t } = useLanguage();
   const [isInView, setIsInView] = useState(false);
   const sectionRef = useRef(null);
 
@@ -41,7 +42,7 @@ export default function TechnologySection() {
     <Wind key="2" className="w-5 h-5 text-cyan-400" />
   ];
 
-  const coreTech = en.technology.items.map((item, idx) => ({
+  const coreTech = t.technology.items.map((item, idx) => ({
     ...item,
     icon: techIcons[idx] || techIcons[0]
   }));
@@ -78,13 +79,13 @@ export default function TechnologySection() {
           <div className="max-w-2xl space-y-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase bg-[#C59B27]/20 text-[#DFBF64] border border-[#C59B27]/40 shadow-xs">
               <Cpu className="w-3.5 h-3.5" />
-              <span>{en.technology.badge}</span>
+              <span>{t.technology.badge}</span>
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight drop-shadow-sm">
-              {en.technology.title}
+              {t.technology.title}
             </h2>
             <p className="text-slate-200 text-sm sm:text-base leading-relaxed drop-shadow-xs">
-              {en.technology.description}
+              {t.technology.description}
             </p>
           </div>
 
@@ -98,7 +99,7 @@ export default function TechnologySection() {
               iconPosition="right"
               className="text-white border-white/30 hover:bg-white hover:text-[#0A1E3F] text-xs font-bold shadow-md"
             >
-              {en.technology.exploreCTA}
+              {t.technology.exploreCTA}
             </Button>
           </div>
         </div>
@@ -143,13 +144,13 @@ export default function TechnologySection() {
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                   </span>
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>{en.technology.statusActive}</span>
+                  <span>{t.technology.statusActive}</span>
                 </span>
                 <SafeLink
                   href="/technology"
                   className="text-[11px] font-semibold text-[#DFBF64] hover:underline flex items-center gap-1 group-hover:translate-x-0.5 transition-transform"
                 >
-                  <span>{en.technology.learnMore}</span>
+                  <span>{t.technology.learnMore}</span>
                   <span>→</span>
                 </SafeLink>
               </div>

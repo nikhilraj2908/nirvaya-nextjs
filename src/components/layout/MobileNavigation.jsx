@@ -8,11 +8,23 @@ import { X, ChevronDown, ChevronRight, Phone, MessageSquare } from 'lucide-react
 import { NAVIGATION_ITEMS, CLINIC_INFO } from '@/data/siteData';
 import Logo from '@/components/common/Logo';
 import EyeTrackingButton from '@/components/common/EyeTrackingButton';
+import { useLanguage } from '@/context/LanguageContext';
+
+const NAV_KEY_BY_HREF = {
+  '/': 'home',
+  '/about': 'about',
+  '/doctors': 'doctors',
+  '/services': 'services',
+  '/article': 'knowledgeHub',
+  '/technology': 'technology',
+  '/contact': 'contact'
+};
 
 export default function MobileNavigation({
   isOpen,
   onClose
 }) {
+  const { t } = useLanguage();
   const pathname = usePathname();
   const [openAccordions, setOpenAccordions] = useState({});
   const [mounted, setMounted] = useState(false);
@@ -102,6 +114,12 @@ export default function MobileNavigation({
             const hasChildren = item.isDropdown && item.children;
             const isAccordionOpen = openAccordions[item.label];
             const isActive = isItemActive(item);
+            const navKey = NAV_KEY_BY_HREF[item.href];
+            const itemLabel = navKey ? t.nav[navKey] : item.label;
+            const isServicesMenu = item.href === '/services';
+            const dropdownTranslations = isServicesMenu
+              ? t.navDropdown?.services
+              : t.navDropdown?.knowledgeHub;
 
             if (hasChildren) {
               return (
@@ -115,13 +133,13 @@ export default function MobileNavigation({
                         isActive ? 'text-[#C59B27]' : 'text-[#0A1E3F]'
                       }`}
                     >
-                      {item.label}
+                      {itemLabel}
                     </SafeLink>
                     <button
                       type="button"
                       onClick={() => toggleAccordion(item.label)}
                       aria-expanded={isAccordionOpen}
-                      aria-label={`Toggle ${item.label} submenu`}
+                      aria-label={`Toggle ${itemLabel} submenu`}
                       className={`p-3 hover:text-[#C59B27] transition-colors cursor-pointer min-w-[44px] min-h-[44px] flex items-center justify-center ${
                         isActive ? 'text-[#C59B27]' : 'text-slate-400'
                       }`}
@@ -142,11 +160,14 @@ export default function MobileNavigation({
                         onClick={onClose}
                         className="flex items-center justify-between py-2 px-2.5 rounded bg-white text-xs font-bold text-[#C59B27] border border-slate-200/60 shadow-2xs hover:text-[#0A1E3F] transition-colors"
                       >
-                        <span>Explore All {item.label}</span>
+                        <span>{isServicesMenu ? t.nav.exploreAllServices : itemLabel}</span>
                         <span>→</span>
                       </SafeLink>
-                      {item.children.map((child) => {
+                      {item.children.map((child, idx) => {
                         const isChildActive = !child.href.includes('#') && isPathMatch(child.href);
+                        const localizedChild = dropdownTranslations?.[idx];
+                        const childLabel = localizedChild?.label || child.label;
+                        const childDesc = localizedChild?.desc || child.desc;
                         return (
                           <SafeLink
                             key={child.label}
@@ -157,11 +178,11 @@ export default function MobileNavigation({
                             }`}
                           >
                             <span className={`font-semibold text-xs ${isChildActive ? 'text-[#C59B27]' : 'text-[#0A1E3F]'}`}>
-                              {child.label}
+                              {childLabel}
                             </span>
-                            {child.desc && (
+                            {childDesc && (
                               <span className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
-                                {child.desc}
+                                {childDesc}
                               </span>
                             )}
                           </SafeLink>
@@ -183,7 +204,7 @@ export default function MobileNavigation({
                   isActive ? 'text-[#C59B27]' : 'text-[#0A1E3F]'
                 }`}
               >
-                <span>{item.label}</span>
+                <span>{itemLabel}</span>
                 <ChevronRight className={`w-4 h-4 ${isActive ? 'text-[#C59B27]' : 'text-slate-300'}`} />
               </SafeLink>
             );
@@ -195,7 +216,7 @@ export default function MobileNavigation({
           <EyeTrackingButton
             href="/pre-book"
             to="/pre-book"
-            label="Pre-book a Slot"
+            label={t.common.preBookSlot}
             variant="navy"
             size="md"
             className="w-full justify-center shadow-md font-bold text-sm min-h-[46px]"
@@ -213,7 +234,7 @@ export default function MobileNavigation({
               className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs min-h-[44px] transition-colors"
             >
               <MessageSquare className="w-4 h-4" />
-              <span>WhatsApp</span>
+              <span>{t.nav.whatsappDrawer}</span>
             </SafeLink>
 
             <SafeLink
@@ -221,12 +242,12 @@ export default function MobileNavigation({
               className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg bg-[#0A1E3F] hover:bg-[#16325C] text-white text-xs font-semibold shadow-xs min-h-[44px] transition-colors"
             >
               <Phone className="w-4 h-4" />
-              <span>Call Clinic</span>
+              <span>{t.nav.callClinicDrawer}</span>
             </SafeLink>
           </div>
 
           <div className="text-[10.5px] text-slate-500 text-center pt-0.5">
-            Ayodhya Bypass Road, Bhopal • Mon-Sat 9:30 AM - 7:30 PM
+            {t.nav.drawerFooter}
           </div>
         </div>
       </div>

@@ -14,9 +14,14 @@ import {
 } from 'lucide-react';
 import Button from '@/components/common/Button';
 import { HERO_STAGES } from '@/data/siteData';
-import en from '@/locales/en.json';
+import { useLanguage } from '@/context/LanguageContext';
 
-export default function MobileHero({ onOpenPreBook, onOpenEyeTest, currentLang = 'en' }) {
+export default function MobileHero({ onOpenPreBook, onOpenEyeTest }) {
+  const { isHindi, t } = useLanguage();
+  const heroStages = useMemo(
+    () => HERO_STAGES.map((s, idx) => ({ ...s, ...(t.heroStages[idx] || {}) })),
+    [t]
+  );
   const scrollContainerRef = useRef(null);
   const cardMeasureRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -26,37 +31,45 @@ export default function MobileHero({ onOpenPreBook, onOpenEyeTest, currentLang =
   const slides = useMemo(() => [
     {
       stage: 0,
-      eyebrow: en.mobileHero.eyebrow,
-      headline: (
+      eyebrow: t.mobileHero.eyebrow,
+      headline: isHindi ? (
+        <>
+          विशेषज्ञ-नेतृत्व{' '}
+          <span className="text-[#C59B27]">रेटिना व मोतियाबिंद</span>{' '}
+          नेत्र देखभाल केंद्र
+        </>
+      ) : (
         <>
           Specialist-led{' '}
           <span className="text-[#C59B27]">Retina & Cataract</span>{' '}
           Eye Care Center
         </>
       ),
-      description: en.mobileHero.description,
+      description: t.mobileHero.description,
       isHero: true,
-      features: en.mobileHero.features,
+      features: t.mobileHero.features,
       primaryCta: {
-        text: en.common.preBookSlot,
+        text: t.common.preBookSlot,
         href: '/pre-book'
       },
       secondaryCta: {
-        text: en.common.exploreServices,
+        text: t.common.exploreServices,
         href: '/services'
       }
     },
-    ...HERO_STAGES.slice(1).map((s) => ({
+    ...heroStages.slice(1).map((s) => ({
       stage: s.stage,
       eyebrow: s.eyebrow,
-      headline: (
+      headline: s.headline.includes('&') ? (
         <>
-          {s.headline.split('&').map((part, i, arr) => (
+          {s.headline.split('&').map((part, i) => (
             <React.Fragment key={i}>
               {i === 0 ? part : <span className="text-[#C59B27]">& {part.trim()}</span>}
             </React.Fragment>
           ))}
         </>
+      ) : (
+        s.headline
       ),
       description: s.description,
       subDetail: s.subDetail,
@@ -64,15 +77,15 @@ export default function MobileHero({ onOpenPreBook, onOpenEyeTest, currentLang =
       stat: s.stat,
       isHero: false,
       primaryCta: {
-        text: en.common.consultDoctor,
+        text: t.common.consultDoctor,
         href: '/pre-book'
       },
       secondaryCta: {
-        text: en.common.viewAllProcedures,
+        text: t.common.viewAllProcedures,
         href: '/services'
       }
     }))
-  ], []);
+  ], [isHindi, t, heroStages]);
 
   // Measure card height to reserve exact matching space in normal document flow
   useEffect(() => {
@@ -176,11 +189,11 @@ export default function MobileHero({ onOpenPreBook, onOpenEyeTest, currentLang =
         {/* Layer 3: Left-Aligned Editorial Typography */}
         <div className="relative z-10 pt-2 sm:pt-4 max-w-[58%] sm:max-w-[52%]">
           <h1 className="font-[family-name:var(--font-serif-luxury),Georgia,serif] text-[31px] sm:text-[38px] font-bold text-[#0A1E3F] leading-[1.08] tracking-tight">
-            {en.mobileHero.editorial.titlePart1}
+            {t.mobileHero.editorial.titlePart1}
             <br />
-            {en.mobileHero.editorial.titlePart2}
+            {t.mobileHero.editorial.titlePart2}
             <br />
-            <span className="text-[#C59B27]">{en.mobileHero.editorial.titleHighlight}</span>
+            <span className="text-[#C59B27]">{t.mobileHero.editorial.titleHighlight}</span>
           </h1>
 
           {/* Golden Horizontal Accent Line */}
@@ -188,12 +201,12 @@ export default function MobileHero({ onOpenPreBook, onOpenEyeTest, currentLang =
 
           {/* Subtitle */}
           <h2 className="font-[family-name:var(--font-serif-luxury),Georgia,serif] text-[15.5px] sm:text-[18px] font-semibold text-[#0A1E3F] leading-snug">
-            {en.mobileHero.editorial.subtitle}
+            {t.mobileHero.editorial.subtitle}
           </h2>
 
           {/* Tagline */}
           <p className="text-[12px] sm:text-[13px] text-slate-600 mt-2 leading-relaxed font-normal">
-            {en.mobileHero.editorial.tagline}
+            {t.mobileHero.editorial.tagline}
           </p>
         </div>
       </div>
@@ -288,12 +301,10 @@ export default function MobileHero({ onOpenPreBook, onOpenEyeTest, currentLang =
                         </Button>
                       </div>
 
-                      {/* Temporarily hidden for client demo - do not remove */}
                       <button
                         type="button"
                         id="mobile-hero-online-eye-test-btn"
                         data-open-eye-test="true"
-                        style={{ display: 'none' }}
                         onClick={(e) => {
                           e.preventDefault();
                           e.stopPropagation();
@@ -304,12 +315,12 @@ export default function MobileHero({ onOpenPreBook, onOpenEyeTest, currentLang =
                             window.dispatchEvent(new CustomEvent('open-eye-test'));
                           }
                         }}
-                        className="hidden w-full items-center justify-center gap-2 px-4 py-2.5 rounded-md text-xs font-bold bg-amber-50 hover:bg-[#0A1E3F] text-[#0A1E3F] hover:text-white border-2 border-[#C59B27] shadow-xs active:scale-95 transition-all duration-150 cursor-pointer pointer-events-auto relative z-30 select-none group"
+                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-xs font-bold bg-amber-50 hover:bg-[#0A1E3F] text-[#0A1E3F] hover:text-white border-2 border-[#C59B27] shadow-xs active:scale-95 transition-all duration-150 cursor-pointer pointer-events-auto relative z-30 select-none group"
                         aria-haspopup="dialog"
-                        aria-label="Test Your Eyes Online vision screening"
+                        aria-label={isHindi ? 'ऑनलाइन नेत्र जांच दृष्टि परीक्षण' : 'Test Your Eyes Online vision screening'}
                       >
                         <Eye className="w-4 h-4 text-[#C59B27] group-hover:text-white transition-colors shrink-0" aria-hidden="true" />
-                        <span>Test Your Eyes Online</span>
+                        <span>{isHindi ? 'ऑनलाइन नेत्र जांच करें' : 'Test Your Eyes Online'}</span>
                       </button>
                     </div>
                   ) : (
@@ -388,7 +399,7 @@ export default function MobileHero({ onOpenPreBook, onOpenEyeTest, currentLang =
         {/* Swipe Hint Cue */}
         <div className="mt-2 flex items-center justify-center text-[10px] sm:text-[11px] text-slate-400">
           <span className="bg-white/80 backdrop-blur-xs px-3 py-0.5 rounded-full border border-slate-200/60 shadow-2xs">
-            {en.mobileHero.swipeHint}
+            {t.mobileHero.swipeHint}
           </span>
         </div>
       </div>

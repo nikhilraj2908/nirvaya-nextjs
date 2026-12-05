@@ -1,11 +1,14 @@
+'use client';
+
 import React from 'react';
 import { CLINIC_INFO } from '@/data/siteData';
 import Container from '@/components/common/Container';
 import Button from '@/components/common/Button';
 import { Calendar, MessageSquare, Phone, ShieldCheck, Clock, MapPin } from 'lucide-react';
-import en from '@/locales/en.json';
+import { useLanguage } from '@/context/LanguageContext';
 
-export default function FinalCTA({ onOpenPreBook, currentLang = 'en' }) {
+export default function FinalCTA({ onOpenPreBook }) {
+  const { t } = useLanguage();
   return (
     <section className="relative py-20 lg:py-24 bg-gradient-to-b from-[#FAFBFD] via-[#F4F8FC] to-[#FAFBFD] border-t border-slate-200/80 overflow-hidden">
       {/* Decorative Optical Vector Background (Tone A: Dot Matrix & Ambient Glow) */}
@@ -73,32 +76,32 @@ export default function FinalCTA({ onOpenPreBook, currentLang = 'en' }) {
             {/* Badge */}
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase bg-[#C59B27]/20 text-[#DFBF64] border border-[#C59B27]/40 mb-4">
               <ShieldCheck className="w-3.5 h-3.5" />
-              {en.finalCTA.badge}
+              {t.finalCTA.badge}
             </div>
 
             {/* Headline */}
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-4 leading-tight">
-              {en.finalCTA.headline}
+              {t.finalCTA.headline}
             </h2>
 
             {/* Subtext */}
             <p className="text-slate-200 text-sm sm:text-base lg:text-lg leading-relaxed mb-6 max-w-2xl">
-              {en.finalCTA.subtext}
+              {t.finalCTA.subtext}
             </p>
 
             {/* Quick trust strip */}
             <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs text-slate-300 font-medium mb-8 pb-5 border-b border-slate-700/60">
               <div className="flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>{en.finalCTA.trust1}</span>
+                <span>{t.finalCTA.trust1}</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <Clock className="w-4 h-4 text-[#DFBF64] shrink-0" />
-                <span>{en.finalCTA.trust2}</span>
+                <span>{t.finalCTA.trust2}</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <MapPin className="w-4 h-4 text-sky-400 shrink-0" />
-                <span>{en.finalCTA.trust3}</span>
+                <span>{t.finalCTA.trust3}</span>
               </div>
             </div>
 
@@ -112,7 +115,7 @@ export default function FinalCTA({ onOpenPreBook, currentLang = 'en' }) {
                 icon={Calendar}
                 className="font-bold shadow-xl text-sm"
               >
-                {en.finalCTA.ctaPrimary}
+                {t.finalCTA.ctaPrimary}
               </Button>
 
               <Button
@@ -125,7 +128,7 @@ export default function FinalCTA({ onOpenPreBook, currentLang = 'en' }) {
                 icon={MessageSquare}
                 className="bg-white/10 hover:bg-white text-white hover:text-[#0A1E3F] border-white/25 backdrop-blur-xs font-semibold text-sm"
               >
-                {en.finalCTA.ctaWhatsApp}
+                {t.finalCTA.ctaWhatsApp}
               </Button>
 
               <Button
@@ -135,7 +138,7 @@ export default function FinalCTA({ onOpenPreBook, currentLang = 'en' }) {
                 icon={Phone}
                 className="border-slate-600 text-slate-200 hover:text-white hover:border-slate-400 text-sm"
               >
-                {en.common.phoneLabel} {CLINIC_INFO.phone}
+                {t.common.phoneLabel} {CLINIC_INFO.phone}
               </Button>
             </div>
           </div>

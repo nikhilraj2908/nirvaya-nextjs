@@ -3,6 +3,7 @@
 import React, { useRef, useEffect, useState } from 'react';
 import SafeLink from '@/components/common/SafeLink';
 import { IS_PREVIEW } from '@/lib/preview';
+import { useLanguage } from '@/context/LanguageContext';
 
 /**
  * Interactive Eye-Tracking Button Component
@@ -15,7 +16,8 @@ import { IS_PREVIEW } from '@/lib/preview';
  * - Responsive & Accessible: Disables tracking on touch-only devices and honors `prefers-reduced-motion`
  */
 export default function EyeTrackingButton({
-  label = 'Pre-book a Slot',
+  label,
+  shortLabel,
   to,
   href,
   onClick,
@@ -25,6 +27,9 @@ export default function EyeTrackingButton({
   ariaLabel,
   showMobileShortText = false
 }) {
+  const { t } = useLanguage();
+  const displayLabel = label || t.common.preBookSlot;
+  const displayShortLabel = shortLabel || t.common.preBook;
   const buttonRef = useRef(null);
   const eyesContainerRef = useRef(null);
   const leftEyeRef = useRef(null);
@@ -229,11 +234,11 @@ export default function EyeTrackingButton({
       <span className="font-bold tracking-tight whitespace-nowrap select-none drop-shadow-2xs">
         {showMobileShortText ? (
           <>
-            <span className="hidden sm:inline">{label}</span>
-            <span className="sm:hidden">Pre-book</span>
+            <span className="hidden sm:inline">{displayLabel}</span>
+            <span className="sm:hidden">{displayShortLabel}</span>
           </>
         ) : (
-          label
+          displayLabel
         )}
       </span>
 
@@ -303,7 +308,7 @@ export default function EyeTrackingButton({
         href={destination}
         onClick={onClick}
         className={sharedClasses}
-        aria-label={ariaLabel || label}
+        aria-label={ariaLabel || displayLabel}
       >
         {content}
       </SafeLink>
@@ -323,7 +328,7 @@ export default function EyeTrackingButton({
         if (onClick) onClick(e);
       }}
       className={sharedClasses}
-      aria-label={ariaLabel || label}
+      aria-label={ariaLabel || displayLabel}
     >
       {content}
     </button>

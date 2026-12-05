@@ -19,14 +19,19 @@ import { CLINIC_INFO, HERO_STAGES } from '@/data/siteData';
 import Button from '@/components/common/Button';
 import MobileHero from './MobileHero';
 import EyeTestModal from '@/components/eye-test/EyeTestModal';
-import en from '@/locales/en.json';
+import { useLanguage } from '@/context/LanguageContext';
 
 // Register GSAP ScrollTrigger plugin safely
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-export default function EyeScrollVideo({ onOpenPreBook, currentLang = 'en' }) {
+export default function EyeScrollVideo({ onOpenPreBook }) {
+  const { lang, isHindi, t } = useLanguage();
+  const heroStages = useMemo(
+    () => HERO_STAGES.map((s, idx) => ({ ...s, ...(t.heroStages[idx] || {}) })),
+    [t]
+  );
   const containerRef = useRef(null);
   const stickyRef = useRef(null);
   const videoRef = useRef(null);
@@ -308,28 +313,21 @@ export default function EyeScrollVideo({ onOpenPreBook, currentLang = 'en' }) {
   const mobileSlides = useMemo(() => [
     {
       stage: 0,
-      eyebrow: currentLang === 'hi' ? 'विशेषज्ञ नेत्र देखभाल' : 'SPECIALIST EYE CARE IN BHOPAL',
-      headline: currentLang === 'hi' ? 'विशेषज्ञ-नेतृत्व रेटिना और मोतियाबिंद आईकेयर सेंटर' : 'Specialist-led Retina & Cataract Eye Care Center',
-      description: currentLang === 'hi'
-        ? 'रेटिना, मोतियाबिंद, डायबिटिक नेत्र रोग, ROP और समग्र नेत्र स्वास्थ्य के लिए उच्च गुणवत्ता और विशेषज्ञ परामर्श।'
-        : 'Expert evaluation and personalised eye care for retina, cataract, diabetic eye disease, ROP and comprehensive ophthalmology in Bhopal.',
+      eyebrow: t.mobileHero.eyebrow,
+      headline: t.mobileHero.headline,
+      description: t.mobileHero.description,
       isHero: true,
-      features: [
-        'Retina & Vitreoretinal Care',
-        'Micro-Incision Cataract',
-        'Diabetic Eye Care',
-        'Bedside ROP Screening'
-      ],
+      features: t.mobileHero.features,
       primaryCta: {
-        text: currentLang === 'hi' ? 'स्लॉट प्री-बुक करें' : 'Pre-book a Slot',
+        text: t.common.preBookSlot,
         href: '/pre-book'
       },
       secondaryCta: {
-        text: currentLang === 'hi' ? 'सेवाएं देखें' : 'Explore Services',
+        text: t.common.exploreServices,
         href: '/services'
       }
     },
-    ...HERO_STAGES.slice(1).map((stageItem) => ({
+    ...heroStages.slice(1).map((stageItem) => ({
       stage: stageItem.stage,
       eyebrow: stageItem.eyebrow,
       headline: stageItem.headline,
@@ -337,15 +335,15 @@ export default function EyeScrollVideo({ onOpenPreBook, currentLang = 'en' }) {
       subDetail: stageItem.subDetail,
       isHero: false,
       primaryCta: {
-        text: 'Consult Doctor for this',
+        text: t.common.consultDoctor,
         href: '/pre-book'
       },
       secondaryCta: {
-        text: 'View All Procedures',
+        text: t.common.viewAllProcedures,
         href: '/services'
       }
     }))
-  ], [currentLang]);
+  ], [t, heroStages]);
 
   // Auto-advance mobile carousel (pauses during touch interaction or pause state)
   useEffect(() => {
@@ -387,7 +385,7 @@ export default function EyeScrollVideo({ onOpenPreBook, currentLang = 'en' }) {
     setTimeout(() => setIsPaused(false), 4000);
   };
 
-  const currentDesktopContent = HERO_STAGES[activeStage] || HERO_STAGES[0];
+  const currentDesktopContent = heroStages[activeStage] || heroStages[0];
   const currentMobileSlide = mobileSlides[mobileSlide] || mobileSlides[0];
 
   return (
@@ -397,7 +395,7 @@ export default function EyeScrollVideo({ onOpenPreBook, currentLang = 'en' }) {
         <MobileHero
           onOpenPreBook={onOpenPreBook}
           onOpenEyeTest={() => setIsEyeTestOpen(true)}
-          currentLang={currentLang}
+          currentLang={lang}
         />
       </div>
 
@@ -594,7 +592,7 @@ export default function EyeScrollVideo({ onOpenPreBook, currentLang = 'en' }) {
               {/* Mobile Smooth Scroll Cue */}
               <div className="mt-3 flex items-center justify-center text-[11px] text-slate-300">
                 <div className="inline-flex items-center gap-1.5 bg-black/30 backdrop-blur-md px-3.5 py-1 rounded-full border border-white/15 shadow-xs">
-                  <span>Swipe card or scroll down</span>
+                  <span>{isHindi ? 'कार्ड स्वाइप करें या नीचे स्क्रॉल करें' : 'Swipe card or scroll down'}</span>
                   <ChevronDown className="w-3.5 h-3.5 text-[#DFBF64] animate-bounce" />
                 </div>
               </div>
@@ -616,7 +614,7 @@ export default function EyeScrollVideo({ onOpenPreBook, currentLang = 'en' }) {
                   {/* Left Column: Heading, description & Primary booking CTAs */}
                   <div className="max-w-xl xl:max-w-2xl space-y-6">
                     <h1 className="font-heading text-4xl lg:text-5xl xl:text-6xl font-extrabold text-white tracking-tight leading-[1.12]">
-                      {currentLang === 'hi' ? (
+                      {isHindi ? (
                         <span className="font-hindi">
                           विशेषज्ञ-नेतृत्व <span className="text-[#DFBF64]">रेटिना और मोतियाबिंद</span> नेत्र देखभाल केंद्र
                         </span>
@@ -632,9 +630,7 @@ export default function EyeScrollVideo({ onOpenPreBook, currentLang = 'en' }) {
                     </h1>
 
                     <p className="text-base lg:text-lg text-slate-200 leading-relaxed max-w-xl font-normal">
-                      {currentLang === 'hi'
-                        ? 'रेटिना, मोतियाबिंद, डायबिटिक नेत्र रोग, ROP और समग्र नेत्र स्वास्थ्य के लिए उच्च गुणवत्ता और विशेषज्ञ परामर्श।'
-                        : en.mobileHero.description}
+                      {t.mobileHero.description}
                     </p>
 
                     <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -646,7 +642,7 @@ export default function EyeScrollVideo({ onOpenPreBook, currentLang = 'en' }) {
                         icon={Calendar}
                         className="shadow-lg hover:shadow-xl font-bold cursor-pointer"
                       >
-                        {currentLang === 'hi' ? 'परामर्श स्लॉट प्री-बुक करें' : en.common.preBookSlot}
+                        {t.common.preBookSlot}
                       </Button>
 
                       <Button
@@ -658,30 +654,25 @@ export default function EyeScrollVideo({ onOpenPreBook, currentLang = 'en' }) {
                         iconPosition="right"
                         className="bg-white/80 hover:bg-white text-[#0A1E3F] hover:text-[#0A1E3F] border border-slate-300/80 hover:border-[#DFBF64] backdrop-blur-xs font-semibold shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer"
                       >
-                        {currentLang === 'hi' ? 'हमारी सेवाएं देखें' : en.common.exploreServices}
+                        {t.common.exploreServices}
                       </Button>
                     </div>
                   </div>
 
                   {/* Right Column / Placed to the side of main headings, near the phoropter glass! */}
-                  {/* Temporarily hidden for client demo - do not remove */}
-                  <div
-                    className="hidden shrink-0 pointer-events-auto z-30 lg:mr-4 xl:mr-10 flex-col items-start"
-                    style={{ display: 'none' }}
-                  >
+                  <div className="shrink-0 pointer-events-auto z-30 lg:mr-4 xl:mr-10 flex flex-col items-start">
                     <button
                       type="button"
                       id="hero-online-eye-test-btn"
                       data-open-eye-test="true"
-                      style={{ display: 'none' }}
                       onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
                         setIsEyeTestOpen(true);
                       }}
-                      className="hidden group relative items-center gap-3.5 px-5 py-4 sm:px-6 sm:py-4.5 rounded-2xl bg-[#061226]/90 hover:bg-[#0A1E3F] border-2 border-[#DFBF64] hover:border-amber-300 text-white shadow-[0_16px_45px_rgba(0,0,0,0.65),0_0_28px_rgba(223,191,100,0.4)] hover:shadow-[0_20px_55px_rgba(0,0,0,0.75),0_0_40px_rgba(223,191,100,0.6)] active:scale-95 transition-all duration-300 cursor-pointer pointer-events-auto backdrop-blur-xl text-left select-none"
+                      className="group relative flex items-center gap-3.5 px-5 py-4 sm:px-6 sm:py-4.5 rounded-2xl bg-[#061226]/90 hover:bg-[#0A1E3F] border-2 border-[#DFBF64] hover:border-amber-300 text-white shadow-[0_16px_45px_rgba(0,0,0,0.65),0_0_28px_rgba(223,191,100,0.4)] hover:shadow-[0_20px_55px_rgba(0,0,0,0.75),0_0_40px_rgba(223,191,100,0.6)] active:scale-95 transition-all duration-300 cursor-pointer pointer-events-auto backdrop-blur-xl text-left select-none"
                       aria-haspopup="dialog"
-                      aria-label="Test Your Eyes Online vision screening"
+                      aria-label={isHindi ? 'ऑनलाइन नेत्र जांच दृष्टि परीक्षण' : 'Test Your Eyes Online vision screening'}
                     >
                       {/* Tumbling E / Glowing Icon Badge */}
                       <div className="relative shrink-0">
@@ -698,17 +689,19 @@ export default function EyeScrollVideo({ onOpenPreBook, currentLang = 'en' }) {
                       <div className="space-y-0.5 pr-2">
                         <div className="flex items-center gap-2">
                           <span className="text-[10px] font-mono uppercase tracking-widest font-extrabold text-[#DFBF64]">
-                            Online Screening
+                            {isHindi ? 'ऑनलाइन जांच' : 'Online Screening'}
                           </span>
                           <span className="text-white/40 text-[10px]">•</span>
-                          <span className="text-slate-300 text-[10px]">Free 2-Min</span>
+                          <span className="text-slate-300 text-[10px]">
+                            {isHindi ? 'निःशुल्क 2-मिनट' : 'Free 2-Min'}
+                          </span>
                         </div>
                         <div className="text-base lg:text-lg font-extrabold text-white group-hover:text-[#DFBF64] transition-colors tracking-tight flex items-center gap-2">
-                          <span>Test Your Eyes Online</span>
+                          <span>{isHindi ? 'ऑनलाइन नेत्र जांच करें' : 'Test Your Eyes Online'}</span>
                           <ArrowRight className="w-4 h-4 text-[#DFBF64] group-hover:translate-x-1 transition-transform" />
                         </div>
                         <p className="text-[11px] text-slate-300 font-normal">
-                          Check clarity at one hand distance
+                          {isHindi ? 'एक हाथ की दूरी से दृष्टि स्पष्टता जांचें' : 'Check clarity at one hand distance'}
                         </p>
                       </div>
                     </button>
@@ -724,7 +717,7 @@ export default function EyeScrollVideo({ onOpenPreBook, currentLang = 'en' }) {
                     : 'opacity-0 pointer-events-none invisible absolute inset-0 z-0'
                 }`}
               >
-                {HERO_STAGES.slice(1).map((stageItem) => {
+                {heroStages.slice(1).map((stageItem) => {
                   const isActive = activeStage === stageItem.stage;
                   return (
                     <article
@@ -779,24 +772,24 @@ export default function EyeScrollVideo({ onOpenPreBook, currentLang = 'en' }) {
                             icon={Calendar}
                             className="font-semibold shadow-md"
                           >
-                            {en.common.consultDoctor}
+                            {t.common.consultDoctor}
                           </Button>
                           <SafeLink
                             href="/services"
                             className="text-xs text-slate-300 hover:text-white underline decoration-slate-500 underline-offset-4"
                           >
-                            {en.common.viewAllProcedures}
+                            {t.common.viewAllProcedures}
                           </SafeLink>
                         </div>
 
                         <div className="hidden sm:inline-flex items-center gap-2">
                           <img
                             src="/assets/dr-sandhya-gaur-portrait.jpg"
-                            alt="Dr. Sandhya Gaur"
+                            alt={t.clinic.medicalDirector}
                             className="w-7 h-7 rounded-full object-cover object-top border-2 border-[#DFBF64] shadow-xs"
                           />
                           <span className="text-sm sm:text-base font-bold text-[#DFBF64] tracking-wide">
-                            Dr. Sandhya Gaur
+                            {t.clinic.medicalDirector}
                           </span>
                         </div>
                       </div>
@@ -810,7 +803,7 @@ export default function EyeScrollVideo({ onOpenPreBook, currentLang = 'en' }) {
             <div className="relative hidden lg:flex items-center justify-center text-xs text-slate-400 pointer-events-auto pt-2">
               {/* Desktop Stage Progress Indicator Pills (Centered) */}
               <div className="flex items-center gap-1.5 bg-slate-950/60 backdrop-blur-xs px-3 py-1.5 rounded-full border border-slate-800/80">
-                {HERO_STAGES.slice(1).map((s) => (
+                {heroStages.slice(1).map((s) => (
                   <button
                     key={s.stage}
                     type="button"
@@ -830,7 +823,7 @@ export default function EyeScrollVideo({ onOpenPreBook, currentLang = 'en' }) {
 
               {/* Right Address Marker */}
               <div className="absolute right-0 text-slate-400 text-[11px]">
-                Ayodhya Bypass Road, Bhopal • M/s Nirvaya Health
+                {t.nav.topBarAddress} • {t.clinic.legalEntity}
               </div>
             </div>
           </div>

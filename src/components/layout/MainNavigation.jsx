@@ -8,11 +8,23 @@ import { NAVIGATION_ITEMS } from '@/data/siteData';
 import Logo from '@/components/common/Logo';
 import EyeTrackingButton from '@/components/common/EyeTrackingButton';
 import EyeLogo from '../EyeLogo';
+import { useLanguage } from '@/context/LanguageContext';
+
+const NAV_KEY_BY_HREF = {
+  '/': 'home',
+  '/about': 'about',
+  '/doctors': 'doctors',
+  '/services': 'services',
+  '/article': 'knowledgeHub',
+  '/technology': 'technology',
+  '/contact': 'contact'
+};
 
 export default function MainNavigation({
   isScrolled = false,
   onOpenMobileMenu
 }) {
+  const { t } = useLanguage();
   const pathname = usePathname();
   const [activeDropdown, setActiveDropdown] = useState(null);
   const dropdownTimeoutRef = useRef(null);
@@ -80,6 +92,12 @@ export default function MainNavigation({
             const hasChildren = item.isDropdown && item.children;
             const isOpen = activeDropdown === item.label;
             const isActive = isItemActive(item);
+            const navKey = NAV_KEY_BY_HREF[item.href];
+            const itemLabel = navKey ? t.nav[navKey] : item.label;
+            const isServicesMenu = item.href === '/services';
+            const dropdownTranslations = isServicesMenu
+              ? t.navDropdown?.services
+              : t.navDropdown?.knowledgeHub;
 
             if (hasChildren) {
               return (
@@ -99,7 +117,7 @@ export default function MainNavigation({
                       isOpen ? 'text-[#C59B27] bg-slate-50' : isActive ? 'text-[#C59B27]' : 'text-[#0A1E3F]'
                     }`}
                   >
-                    <span className="whitespace-nowrap">{item.label}</span>
+                    <span className="whitespace-nowrap">{itemLabel}</span>
                     <ChevronDown
                       className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
                         isOpen ? 'rotate-180 text-[#C59B27]' : isActive ? 'text-[#C59B27]' : 'text-slate-400'
@@ -113,11 +131,14 @@ export default function MainNavigation({
                     <div
                       role="menu"
                       className={`absolute top-full left-0 mt-2 z-50 bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-slate-200/80 p-3 animate-in fade-in slide-in-from-top-2 duration-150 ${
-                        item.label === 'Services' ? 'w-[520px] grid grid-cols-2 gap-1.5' : 'w-72 flex flex-col space-y-1'
+                        isServicesMenu ? 'w-[520px] grid grid-cols-2 gap-1.5' : 'w-72 flex flex-col space-y-1'
                       }`}
                     >
-                      {item.children.map((child) => {
+                      {item.children.map((child, idx) => {
                         const isChildActive = !child.href.includes('#') && isPathMatch(child.href);
+                        const localizedChild = dropdownTranslations?.[idx];
+                        const childLabel = localizedChild?.label || child.label;
+                        const childDesc = localizedChild?.desc || child.desc;
                         return (
                           <SafeLink
                             key={child.label}
@@ -133,32 +154,32 @@ export default function MainNavigation({
                                 isChildActive ? 'text-[#C59B27]' : 'text-[#0A1E3F]'
                               }`}
                             >
-                              {child.label}
+                              {childLabel}
                               <span
                                 className={`w-1.5 h-1.5 rounded-full group-hover/item:bg-[#C59B27] transition-colors ${
                                   isChildActive ? 'bg-[#C59B27]' : 'bg-transparent'
                                 }`}
                               />
                             </span>
-                            {child.desc && (
+                            {childDesc && (
                               <span className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
-                                {child.desc}
+                                {childDesc}
                               </span>
                             )}
                           </SafeLink>
                         );
                       })}
 
-                      {item.label === 'Services' && (
+                      {isServicesMenu && (
                         <SafeLink
                           href={item.href}
                           role="menuitem"
                           onClick={() => setActiveDropdown(null)}
                           className="col-span-2 mt-1.5 p-2.5 rounded-xl bg-slate-50 hover:bg-[#0A1E3F] text-[#0A1E3F] hover:text-white flex items-center justify-between text-xs font-bold transition-all border border-slate-200/80 group/all"
                         >
-                          <span>Explore All Clinical Services Directory</span>
+                          <span>{t.nav.exploreAllServices}</span>
                           <span className="text-[#C59B27] group-hover/all:translate-x-1 transition-transform font-bold">
-                            View All Services →
+                            {t.nav.viewAllServicesArrow}
                           </span>
                         </SafeLink>
                       )}
@@ -177,7 +198,7 @@ export default function MainNavigation({
                   isActive ? 'text-[#C59B27]' : 'text-[#0A1E3F]'
                 }`}
               >
-                <span className="whitespace-nowrap">{item.label}</span>
+                <span className="whitespace-nowrap">{itemLabel}</span>
               </SafeLink>
             );
           })}
@@ -188,11 +209,12 @@ export default function MainNavigation({
           <EyeTrackingButton
             href="/pre-book"
             to="/pre-book"
-            label="Pre-book a Slot"
+            label={t.common.preBookSlot}
+            shortLabel={t.common.preBook}
             variant="navy"
             size="md"
             showMobileShortText={true}
-            ariaLabel="Pre-book an appointment slot"
+            ariaLabel={t.nav.preBookAppointment}
           />
 
           {/* Minimalist Mobile Hamburger Menu Button - Always visible and prominently touchable */}

@@ -14,8 +14,11 @@ import {
   SlidersHorizontal,
   MessageCircle
 } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
+import servicesHi from '@/locales/services_hi.json';
 
 export default function ServicesContent() {
+  const { isHindi, t } = useLanguage();
   const [selectedFilter, setSelectedFilter] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -33,12 +36,16 @@ export default function ServicesContent() {
       selectedFilter === 'All' ||
       spec.category.toLowerCase() === selectedFilter.toLowerCase();
 
+    const hiOverride = isHindi ? servicesHi.specialties[spec.id] : null;
+    const displaySpec = hiOverride ? { ...spec, ...hiOverride } : spec;
+
     const query = searchQuery.trim().toLowerCase();
     const matchesSearch =
       !query ||
+      displaySpec.title.toLowerCase().includes(query) ||
       spec.title.toLowerCase().includes(query) ||
-      (spec.shortDescription && spec.shortDescription.toLowerCase().includes(query)) ||
-      (spec.symptoms && spec.symptoms.some((s) => s.toLowerCase().includes(query)));
+      (displaySpec.shortDescription && displaySpec.shortDescription.toLowerCase().includes(query)) ||
+      (displaySpec.symptoms && displaySpec.symptoms.some((s) => s.toLowerCase().includes(query)));
 
     return matchesCategory && matchesSearch;
   });
@@ -51,26 +58,29 @@ export default function ServicesContent() {
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 text-xs text-slate-400 mb-5 font-medium">
             <SafeLink href="/" className="hover:text-[#DFBF64] transition-colors">
-              Home
+              {t.common.home}
             </SafeLink>
             <span>/</span>
-            <span className="text-[#DFBF64]">Clinical Services & Specialties</span>
+            <span className="text-[#DFBF64]">{t.servicesPage.breadcrumb}</span>
           </nav>
 
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl space-y-3">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase bg-[#C59B27]/20 text-[#DFBF64] border border-[#C59B27]/40">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                <span>Full Clinical Portfolio ({SPECIALTIES.length} Sub-Specialties)</span>
+                <span>{t.servicesPage.badgePrefix} ({SPECIALTIES.length} {t.servicesPage.badgeSuffix})</span>
               </div>
 
               <h1 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight">
-                Specialized Vitreo-Retinal & Advanced Eye Care
+                {t.servicesPage.heroTitle}
               </h1>
 
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
-                Evidence-based surgical, laser, and diagnostic protocols performed directly by{' '}
-                <span className="text-[#DFBF64] font-medium">Dr. Sandhya Gaur (MD AIIMS New Delhi)</span> in Bhopal.
+                {t.servicesPage.heroLeadPrefix}{' '}
+                <span className="text-[#DFBF64] font-medium">
+                  {t.clinic.medicalDirector} (MD AIIMS New Delhi)
+                </span>{' '}
+                {t.servicesPage.heroLeadSuffix}
               </p>
             </div>
 
@@ -81,7 +91,7 @@ export default function ServicesContent() {
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C59B27] hover:bg-[#B38A1F] text-white font-bold text-xs sm:text-sm shadow-md transition-all cursor-pointer"
               >
                 <Calendar className="w-4 h-4" />
-                <span>Pre-book an Appointment</span>
+                <span>{t.servicesPage.ctaBook}</span>
               </SafeLink>
               <SafeLink
                 href={`tel:${CLINIC_INFO.phoneRaw}`}
@@ -107,6 +117,7 @@ export default function ServicesContent() {
                   cat === 'All'
                     ? SPECIALTIES.length
                     : SPECIALTIES.filter((s) => s.category.toLowerCase() === cat.toLowerCase()).length;
+                const displayCat = isHindi ? (servicesHi.categories[cat] || cat) : cat;
 
                 return (
                   <button
@@ -119,7 +130,7 @@ export default function ServicesContent() {
                         : 'bg-slate-50 text-slate-700 border border-slate-200 hover:border-slate-300 hover:bg-slate-100'
                     }`}
                   >
-                    <span>{cat}</span>
+                    <span>{displayCat}</span>
                     <span
                       className={`text-[10px] px-1.5 py-0.2 rounded-full ${
                         selectedFilter === cat ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600'
@@ -137,7 +148,7 @@ export default function ServicesContent() {
               <Search className="w-4 h-4 absolute left-3 top-2.5 text-slate-400" />
               <input
                 type="text"
-                placeholder="Search procedure, symptom..."
+                placeholder={t.servicesPage.searchPlaceholder}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-9 pr-4 py-2 bg-slate-50 text-xs border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[#C59B27] focus:bg-white text-slate-800 placeholder-slate-400 transition-all"
@@ -149,14 +160,14 @@ export default function ServicesContent() {
           {searchQuery && (
             <div className="mb-4 text-xs text-slate-500 font-medium flex items-center justify-between">
               <span>
-                Found {filtered.length} {filtered.length === 1 ? 'specialty' : 'specialties'} matching &quot;{searchQuery}&quot;
+                {t.servicesPage.foundPrefix} {filtered.length} {filtered.length === 1 ? t.servicesPage.specialtySingular : t.servicesPage.specialtyPlural} {t.servicesPage.matchingLabel} &quot;{searchQuery}&quot;
               </span>
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
                 className="text-[#C59B27] hover:underline font-bold"
               >
-                Clear search
+                {t.servicesPage.clearSearch}
               </button>
             </div>
           )}
@@ -165,8 +176,8 @@ export default function ServicesContent() {
           {filtered.length === 0 ? (
             <div className="py-20 text-center bg-white rounded-2xl border border-slate-200 p-8 max-w-md mx-auto">
               <SlidersHorizontal className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-              <h3 className="text-base font-bold text-[#0A1E3F]">No specialties match your filter</h3>
-              <p className="text-xs text-slate-500 mt-1">Try selecting another category or clearing your search term.</p>
+              <h3 className="text-base font-bold text-[#0A1E3F]">{t.servicesPage.emptyTitle}</h3>
+              <p className="text-xs text-slate-500 mt-1">{t.servicesPage.emptyDesc}</p>
               <button
                 type="button"
                 onClick={() => {
@@ -175,20 +186,22 @@ export default function ServicesContent() {
                 }}
                 className="mt-4 px-4 py-2 bg-[#0A1E3F] text-white text-xs font-bold rounded-lg hover:bg-[#16325C]"
               >
-                Reset All Filters
+                {t.servicesPage.resetFilters}
               </button>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-              {filtered.map((spec) => {
-                const serviceSlug = spec.slug || spec.id.replace('services-', '');
-                const preBookUrl = `/pre-book?specialty=${encodeURIComponent(spec.title)}`;
+              {filtered.map((rawSpec) => {
+                const hiOverride = isHindi ? servicesHi.specialties[rawSpec.id] : null;
+                const spec = hiOverride ? { ...rawSpec, ...hiOverride } : rawSpec;
+                const serviceSlug = rawSpec.slug || rawSpec.id.replace('services-', '');
+                const preBookUrl = `/pre-book?specialty=${encodeURIComponent(rawSpec.title)}`;
                 const detailsUrl = `/services/${serviceSlug}`;
 
                 return (
                   <div
-                    key={spec.id}
-                    id={spec.id}
+                    key={rawSpec.id}
+                    id={rawSpec.id}
                     className="bg-white rounded-2xl border border-slate-200 hover:border-[#DFBF64]/80 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group scroll-mt-28"
                   >
                     <div>
@@ -230,7 +243,7 @@ export default function ServicesContent() {
                         {spec.symptoms && spec.symptoms.length > 0 && (
                           <div className="pt-3 border-t border-slate-100 space-y-2">
                             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-                              Key Indications & Symptoms
+                              {t.servicesPage.indicationsLabel}
                             </span>
                             <div className="space-y-1.5">
                               {spec.symptoms.slice(0, 3).map((symp, i) => (
@@ -253,13 +266,13 @@ export default function ServicesContent() {
                           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0A1E3F] hover:bg-[#16325C] text-white text-xs font-bold transition-all shadow-xs"
                         >
                           <Calendar className="w-3.5 h-3.5 text-[#DFBF64]" />
-                          <span>Pre-book Slot</span>
+                          <span>{t.servicesPage.preBookBtn}</span>
                         </SafeLink>
 
                         <div className="flex items-center gap-3">
                           <SafeLink
                             href={`https://wa.me/${CLINIC_INFO.whatsappRaw}?text=${encodeURIComponent(
-                              `Hello Nirvaya Eyecare, I would like to enquire about ${spec.title}.`
+                              `Hello Nirvaya Eyecare, I would like to enquire about ${rawSpec.title}.`
                             )}`}
                             target="_blank"
                             rel="noopener noreferrer"
@@ -273,7 +286,7 @@ export default function ServicesContent() {
                             href={detailsUrl}
                             className="inline-flex items-center gap-1 text-xs font-bold text-[#0A1E3F] hover:text-[#C59B27] transition-colors group/link"
                           >
-                            <span>Details</span>
+                            <span>{t.servicesPage.detailsBtn}</span>
                             <ArrowRight className="w-3.5 h-3.5 text-[#C59B27] group-hover/link:translate-x-0.5 transition-transform" />
                           </SafeLink>
                         </div>
