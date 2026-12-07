@@ -35,14 +35,14 @@ export default function MobileHero({ onOpenPreBook, onOpenEyeTest }) {
       headline: isHindi ? (
         <>
           विशेषज्ञ-नेतृत्व{' '}
-          <span className="text-[#C59B27]">रेटिना व मोतियाबिंद</span>{' '}
+          <span className="text-[#C59B27]">रेटिना, मोतियाबिंद एवं समग्र</span>{' '}
           नेत्र देखभाल केंद्र
         </>
       ) : (
         <>
           Specialist-led{' '}
-          <span className="text-[#C59B27]">Retina & Cataract</span>{' '}
-          Eye Care Center
+          <span className="text-[#C59B27]">Retina, Cataract &amp; Comprehensive</span>{' '}
+          Eye Care Centre
         </>
       ),
       description: t.mobileHero.description,

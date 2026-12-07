@@ -616,15 +616,15 @@ export default function EyeScrollVideo({ onOpenPreBook }) {
                     <h1 className="font-heading text-4xl lg:text-5xl xl:text-6xl font-extrabold text-white tracking-tight leading-[1.12]">
                       {isHindi ? (
                         <span className="font-hindi">
-                          विशेषज्ञ-नेतृत्व <span className="text-[#DFBF64]">रेटिना और मोतियाबिंद</span> नेत्र देखभाल केंद्र
+                          विशेषज्ञ-नेतृत्व <span className="text-[#DFBF64]">रेटिना, मोतियाबिंद एवं समग्र</span> नेत्र देखभाल केंद्र
                         </span>
                       ) : (
                         <>
                           Specialist-led{' '}
                           <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-[#DFBF64]">
-                            Retina & Cataract
+                            Retina, Cataract &amp; Comprehensive
                           </span>{' '}
-                          Eye Care Center
+                          Eye Care Centre
                         </>
                       )}
                     </h1>

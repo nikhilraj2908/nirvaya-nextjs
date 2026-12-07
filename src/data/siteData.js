@@ -130,7 +130,7 @@ export const SPECIALTIES = [
     badge: "Neonatal Care",
     image: "/images/specialties/rop-neonatal.jpg",
     shortDescription: "Retinopathy of Prematurity screening for premature babies with timely laser and injection treatment — a critical, time-sensitive service for newborns.",
-    symptoms: ["Infants born <34 weeks or <1750g", "Requirement of prolonged oxygen support", "Pediatrician / Neonatologist referral"],
+    symptoms: ["Infants born <34 weeks or <2000g (plus sick newborns above this)", "Requirement of prolonged oxygen support", "Pediatrician / Neonatologist referral"],
     badgeColor: "gold"
   },
   {

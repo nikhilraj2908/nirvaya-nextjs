@@ -153,8 +153,8 @@ export const ALL_FAQS = [
       hi: 'समय से पहले जन्मे (प्रीमैच्योर) शिशु की ROP जांच कब करानी चाहिए?'
     },
     answer: {
-      en: 'Strict national clinical guidelines mandate that premature babies born at less than 34 weeks of gestation, or weighing under 1,750 grams at birth, or those who received prolonged oxygen support in NICU must be screened within 20 to 30 days of birth (ideally by the 4th week of life). In very premature infants (<28 weeks), screening is done by 2 to 3 weeks of age. Timely laser or anti-VEGF intervention prevents irreversible childhood blindness.',
-      hi: '34 सप्ताह से पहले जन्मे या 1,750 ग्राम से कम वजन वाले शिशुओं की पहली आर.ओ.पी जांच जन्म के 20 से 30 दिनों के भीतर अवश्य हो जानी चाहिए। समय पर जांच और उपचार से बच्चे की दृष्टि को जीवन भर के लिए सुरक्षित किया जा सकता है।'
+      en: 'National MoHFW/RBSK ROP guidelines mandate that premature babies born at less than 34 weeks of gestation, or weighing under 2,000 grams at birth, as well as sick babies above those cutoffs who received prolonged oxygen support or had a stormy NICU course must be screened within 20 to 30 days of birth (ideally by the 4th week of life). In very premature infants (<28 weeks), screening is done by 2 to 3 weeks of age. Timely laser or anti-VEGF intervention prevents irreversible childhood blindness.',
+      hi: 'राष्ट्रीय MoHFW/RBSK ROP दिशानिर्देशों के अनुसार 34 सप्ताह से पहले जन्मे, 2,000 ग्राम से कम वजन वाले, या इससे अधिक वजन/अवधि के बीमार (NICU में रहे) शिशुओं की पहली आर.ओ.पी जांच जन्म के 20 से 30 दिनों के भीतर अवश्य हो जानी चाहिए। समय पर जांच और उपचार से बच्चे की दृष्टि को जीवन भर के लिए सुरक्षित किया जा सकता है।'
     },
     keyTakeaway: {
       en: 'Mandatory within 20–30 days of birth for premature or low-birth-weight babies (Tees Din Roshni Ke).',

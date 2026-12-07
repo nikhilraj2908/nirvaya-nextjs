@@ -844,7 +844,7 @@ export const SERVICES_DATA = {
     heroLead: 'Time-critical retinal screening and laser photocoagulation for premature and low-birth-weight infants to prevent irreversible childhood blindness.',
     quickStats: [
       { label: 'Screening Window', value: 'Day 20 – 30 After Birth' },
-      { label: 'Target Babies', value: '< 34 Weeks or < 1750g' },
+      { label: 'Target Babies', value: '< 34 Weeks or < 2000g' },
       { label: 'Treatments', value: 'Laser Photocoagulation & Anti-VEGF' },
       { label: 'Specialist', value: 'Dr. Sandhya Gaur (FVRS AIIMS)' }
     ],
@@ -864,11 +864,11 @@ export const SERVICES_DATA = {
       }
     ],
     emergencySigns: {
-      title: 'Mandatory ROP Screening Criteria (Government of India / AIOS)',
+      title: 'Mandatory ROP Screening Criteria (National MoHFW/RBSK ROP Guidelines)',
       signs: [
         'Born before 34 weeks of gestation',
-        'Birth weight less than 1750 grams',
-        'Babies > 34 weeks / > 1750g with stormy neonatal course (respiratory distress, prolonged oxygen, sepsis)',
+        'Birth weight less than 2000 grams',
+        'Sick babies > 34 weeks / > 2000g with stormy neonatal course (respiratory distress, prolonged oxygen, sepsis)',
         'Must be screened by an ophthalmologist within 30 days of birth (within 20 days if < 28 weeks)'
       ],
       note: 'Babies with ROP have normal-looking eyes externally. Blindness occurs silently if screening is delayed!'
@@ -897,8 +897,8 @@ export const SERVICES_DATA = {
     ],
     whoShouldGetChecked: [
       'Preterm infants born < 34 weeks gestation',
-      'Low birth weight newborns (< 1750 grams)',
-      'Infants who received prolonged incubator oxygen support in the NICU',
+      'Low birth weight newborns (< 2000 grams)',
+      'Sick newborns > 34 weeks / > 2000g or infants who received prolonged incubator oxygen support in the NICU',
       'Pediatrician or neonatologist referrals for neonatal retinal check'
     ],
     faqs: [

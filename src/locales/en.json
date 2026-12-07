@@ -113,7 +113,7 @@
   },
   "mobileHero": {
     "eyebrow": "SPECIALIST EYE CARE IN BHOPAL",
-    "headline": "Specialist-led Retina & Cataract Eye Care Center",
+    "headline": "Specialist-led Retina, Cataract & Comprehensive Eye Care Centre",
     "description": "Expert evaluation and personalised eye care for retina, cataract, diabetic eye disease, ROP and comprehensive ophthalmology in Bhopal.",
     "editorial": {
       "titlePart1": "Vision",
@@ -134,7 +134,7 @@
     {
       "stage": 0,
       "eyebrow": "SPECIALIST EYE CARE IN BHOPAL",
-      "headline": "Specialist-led Retina & Cataract Eye Care Center",
+      "headline": "Specialist-led Retina, Cataract & Comprehensive Eye Care Centre",
       "description": "Expert evaluation and personalised eye care for retina, cataract, diabetic eye disease, ROP and comprehensive ophthalmology in Bhopal.",
       "subDetail": "Equipped for delicate microsurgery and comprehensive medical retina management under Dr Sandhya Gaur.",
       "tags": [
@@ -233,7 +233,7 @@
       "eyebrow": "THE GROWING EYE",
       "headline": "ROP — Retinopathy of Prematurity",
       "description": "Dedicated screening and timely laser / injection treatment of Retinopathy of Prematurity for premature and low-birth-weight babies — protecting the tiniest eyes in Bhopal.",
-      "subDetail": "Time-sensitive bedside neonatal retina screening adhering to national AIIMS protocols.",
+      "subDetail": "Time-sensitive bedside neonatal retina screening as per national MoHFW/RBSK ROP guidelines.",
       "tags": [
         "Preterm Neonates (<34 wks)",
         "Bedside Screening",
@@ -302,7 +302,7 @@
   "specialties": {
     "eyebrow": "Clinical Excellence & Core Focus",
     "title": "Comprehensive Vitreo-Retinal & Advanced Cataract Care",
-    "description": "Specialist-led diagnostic and surgical procedures guided by apex AIIMS protocols and performed with sutureless micro-incision precision.",
+    "description": "Specialist-led diagnostic and surgical procedures guided by evidence-based clinical protocols and performed with sutureless micro-incision precision.",
     "viewAll": "View All Specialties",
     "details": "Details",
     "exploreProcedure": "Explore Procedure",
@@ -778,7 +778,7 @@
     "ctaConsult": "Pre-book a Consultation",
     "storyEyebrow": "Our Story & Vision",
     "storyTitle": "Bridging the Gap in Vitreo-Retinal Healthcare",
-    "storyDesc": "Why Nirvaya Eyecare Centre was built as a dedicated day-care surgical center.",
+    "storyDesc": "Why Nirvaya Eyecare Centre was built as a dedicated day-care surgical centre.",
     "storyP1": "In high-volume hospital environments, patients facing sight-threatening conditions like retinal detachment, diabetic vitreous hemorrhage, and advanced cataract often experience rushed consultations and impersonal surgical handoffs.",
     "storyP2Prefix": "was conceived by",
     "storyP2Suffix": "as an antidote to assembly-line medicine. We established an environment where every scan, detailed dilated fundus examination, and surgical plan is conducted directly by the operating specialist.",
@@ -844,7 +844,7 @@
         "desc": "Awarded Gold Medal in Retina and contributed international peer-reviewed ophthalmology research."
       },
       {
-        "year": "Center Launch",
+        "year": "Centre Launch",
         "title": "Nirvaya Eyecare Centre, Bhopal",
         "desc": "Establishing a dedicated day-care centre on Danish kunj road equipped with modular Laminar-Airflow HEPA OT facilities."
       }

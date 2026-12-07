@@ -75,7 +75,7 @@ export default function ArticlesSection() {
           </p>
           <h4 className="font-bold text-[#0A1E3F] text-base pt-2">The &apos;Golden 30 Days&apos; Screening Window</h4>
           <p>
-            Indian national guidelines dictate that every baby born with a birth weight under 1,750 grams or gestational age less than 34 weeks must undergo an indirect ophthalmoscopic ROP screening by an experienced vitreo-retinal specialist within 20 to 30 days of birth (&quot;Tees Din, Roshni Ke Naam&quot;).
+            National MoHFW/RBSK ROP guidelines dictate that every baby born with a birth weight under 2,000 grams or gestational age less than 34 weeks (as well as sick babies above those cutoffs) must undergo an indirect ophthalmoscopic ROP screening by an experienced vitreo-retinal specialist within 20 to 30 days of birth (&quot;Tees Din, Roshni Ke Naam&quot;).
           </p>
           <div className="bg-amber-50 border-l-4 border-amber-600 p-4 rounded-r-lg my-3">
             <p className="font-medium text-amber-950 text-xs">
