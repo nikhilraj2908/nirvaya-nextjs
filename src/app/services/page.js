@@ -27,7 +27,7 @@ export default function ServicesPage() {
     '@type': 'MedicalWebPage',
     name: 'Clinical Services & Specialties | Nirvaya Eyecare Centre',
     description:
-      'Comprehensive ophthalmic surgical directory for Nirvaya Eyecare Centre, Danish Kunj Road, Bhopal.',
+      'Comprehensive ophthalmic surgical directory for Nirvaya Eyecare Centre, Danish kunj road.',
     about: SPECIALTIES.map((spec) => ({
       '@type': 'MedicalProcedure',
       name: spec.title,

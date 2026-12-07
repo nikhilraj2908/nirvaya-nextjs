@@ -221,7 +221,13 @@ export default function ServicesContent() {
                           <span className="text-[10px] font-bold uppercase tracking-wider text-white bg-[#061226]/85 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/15">
                             {spec.category}
                           </span>
-                          <span className="text-[10px] font-semibold text-white bg-[#C59B27] px-2.5 py-1 rounded-full shadow-xs">
+                          <span
+                            className={`text-[10px] font-semibold px-2.5 py-1 rounded-full shadow-xs ${
+                              rawSpec.comingSoon
+                                ? 'bg-slate-800 text-[#DFBF64] border border-[#DFBF64]/50'
+                                : 'text-white bg-[#C59B27]'
+                            }`}
+                          >
                             {spec.secondaryLabel || spec.badge}
                           </span>
                         </div>
@@ -258,29 +264,40 @@ export default function ServicesContent() {
                       </div>
                     </div>
 
-                    {/* Action Footer: Balanced Pre-book + Details */}
+                    {/* Action Footer: Coming Soon Disabled State vs Pre-book */}
                     <div className="p-5 sm:p-6 pt-0 mt-auto">
                       <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                        <SafeLink
-                          href={preBookUrl}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0A1E3F] hover:bg-[#16325C] text-white text-xs font-bold transition-all shadow-xs"
-                        >
-                          <Calendar className="w-3.5 h-3.5 text-[#DFBF64]" />
-                          <span>{t.servicesPage.preBookBtn}</span>
-                        </SafeLink>
+                        {rawSpec.comingSoon ? (
+                          <span
+                            aria-disabled="true"
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 text-slate-500 border border-slate-200 text-xs font-bold cursor-not-allowed select-none"
+                          >
+                            <span>{isHindi ? 'जल्द आ रहा है' : 'Coming Soon'}</span>
+                          </span>
+                        ) : (
+                          <SafeLink
+                            href={preBookUrl}
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0A1E3F] hover:bg-[#16325C] text-white text-xs font-bold transition-all shadow-xs"
+                          >
+                            <Calendar className="w-3.5 h-3.5 text-[#DFBF64]" />
+                            <span>{t.servicesPage.preBookBtn}</span>
+                          </SafeLink>
+                        )}
 
                         <div className="flex items-center gap-3">
-                          <SafeLink
-                            href={`https://wa.me/${CLINIC_INFO.whatsappRaw}?text=${encodeURIComponent(
-                              `Hello Nirvaya Eyecare, I would like to enquire about ${rawSpec.title}.`
-                            )}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`Enquire about ${spec.title} on WhatsApp`}
-                            className="text-slate-400 hover:text-emerald-600 transition-colors p-1"
-                          >
-                            <MessageCircle className="w-4 h-4" />
-                          </SafeLink>
+                          {!rawSpec.comingSoon && (
+                            <SafeLink
+                              href={`https://wa.me/${CLINIC_INFO.whatsappRaw}?text=${encodeURIComponent(
+                                `Hello Nirvaya Eyecare, I would like to enquire about ${rawSpec.title}.`
+                              )}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`Enquire about ${spec.title} on WhatsApp`}
+                              className="text-slate-400 hover:text-emerald-600 transition-colors p-1"
+                            >
+                              <MessageCircle className="w-4 h-4" />
+                            </SafeLink>
+                          )}
 
                           <SafeLink
                             href={detailsUrl}

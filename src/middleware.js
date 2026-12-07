@@ -30,6 +30,8 @@ export function middleware(request) {
     '/research',
     '/publications',
     '/research-papers',
+    '/privacy-policy',
+    '/terms',
   ];
 
   const isAllowedPage =

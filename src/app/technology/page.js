@@ -11,7 +11,7 @@ export const metadata = {
   openGraph: {
     title: 'Advanced Eye Care Infrastructure & OT | Nirvaya Eyecare Bhopal',
     description:
-      'Zero-tolerance sterility, Laminar-Airflow HEPA modular OT, and micron-level optical precision for sutureless vitrectomy and cataract surgery.',
+      'Strict infection-control protocols, Laminar-Airflow HEPA modular OT, and high-resolution imaging for sutureless vitrectomy and cataract surgery.',
     url: 'https://nirvayaeyecare.com/technology',
     siteName: 'Nirvaya Eyecare Centre',
     locale: 'en_IN',

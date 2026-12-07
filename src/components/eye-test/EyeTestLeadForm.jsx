@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { Phone, User, Clock, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import Button from '@/components/common/Button';
 import { trackEvent } from '@/lib/gtag';
@@ -184,7 +185,15 @@ export default function EyeTestLeadForm({ screeningSummary }) {
           className="mt-0.5 accent-[#0A1E3F] shrink-0 cursor-pointer"
         />
         <span>
-          <strong className="text-[#0A1E3F]">DPDP Consent:</strong> I consent to Nirvaya Eyecare Centre storing my contact details and routing this screening enquiry to its front desk.
+          <strong className="text-[#0A1E3F]">DPDP Consent:</strong> I consent to Nirvaya Eyecare Centre storing my contact details and routing this screening enquiry to its front desk as detailed in our{' '}
+          <Link href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="underline font-semibold text-[#0A1E3F] hover:text-[#C59B27]">
+            Privacy Policy
+          </Link>{' '}
+          and{' '}
+          <Link href="/terms" target="_blank" rel="noopener noreferrer" className="underline font-semibold text-[#0A1E3F] hover:text-[#C59B27]">
+            Terms of Use
+          </Link>
+          .
         </span>
       </label>
 

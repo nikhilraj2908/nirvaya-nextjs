@@ -49,6 +49,7 @@ export default function ServiceDetailContent({ service: rawService }) {
 
   const hiOverride = isHindi ? servicesHi.services[rawService.slug] : null;
   const service = hiOverride ? { ...rawService, ...hiOverride } : rawService;
+  const isComingSoon = Boolean(rawService.comingSoon || service.comingSoon);
 
   const preBookUrl = `/pre-book?specialty=${encodeURIComponent(rawService.preBookValue || rawService.title)}`;
   const whatsappUrl = `https://wa.me/${CLINIC_INFO.whatsappRaw}?text=${encodeURIComponent(
@@ -116,14 +117,37 @@ export default function ServiceDetailContent({ service: rawService }) {
               </p>
 
               {/* Primary Call to Actions */}
-              <div className="pt-4 flex flex-wrap items-center gap-3.5 relative z-20">
-                <Link
-                  href={preBookUrl}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#C59B27] hover:bg-[#B38A1F] text-white font-bold text-sm shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all cursor-pointer"
-                >
-                  <Calendar className="w-4 h-4" />
-                  <span>{service.preBookButtonText || `${t.common.preBookSlot} — ${service.shortTitle || service.title}`}</span>
-                </Link>
+              {isComingSoon && (
+                <div className="p-3.5 rounded-xl bg-amber-500/15 border border-[#DFBF64]/50 text-xs sm:text-sm text-amber-100 leading-relaxed max-w-2xl">
+                  <strong className="text-[#DFBF64]">
+                    {isHindi ? 'जल्द आ रहा है (आगामी चरण): ' : 'Coming Soon (Later Phase Service): '}
+                  </strong>
+                  {service.comingSoonMessage ||
+                    (isHindi
+                      ? 'यह सेवा हमारे अगले चरण में शुरू होगी और फिलहाल लॉन्च पर बुकिंग के लिए उपलब्ध नहीं है।'
+                      : 'This service is planned for a later phase and is not open for booking yet.')}
+                </div>
+              )}
+
+              <div className="pt-2 flex flex-wrap items-center gap-3.5 relative z-20">
+                {isComingSoon ? (
+                  <button
+                    type="button"
+                    disabled
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-700/80 text-slate-300 border border-slate-500/60 font-bold text-sm cursor-not-allowed"
+                  >
+                    <Clock className="w-4 h-4 text-[#DFBF64]" />
+                    <span>{service.preBookButtonText || (isHindi ? 'जल्द आ रहा है — बुकिंग बंद' : 'Coming Soon — Booking Not Open')}</span>
+                  </button>
+                ) : (
+                  <Link
+                    href={preBookUrl}
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#C59B27] hover:bg-[#B38A1F] text-white font-bold text-sm shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all cursor-pointer"
+                  >
+                    <Calendar className="w-4 h-4" />
+                    <span>{service.preBookButtonText || `${t.common.preBookSlot} — ${service.shortTitle || service.title}`}</span>
+                  </Link>
+                )}
 
                 <a
                   href={`tel:${CLINIC_INFO.phoneRaw}`}
@@ -133,15 +157,17 @@ export default function ServiceDetailContent({ service: rawService }) {
                   <span>{t.serviceDetailPage.callOpd} {CLINIC_INFO.phone}</span>
                 </a>
 
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-all cursor-pointer"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>{t.serviceDetailPage.whatsappEnquire}</span>
-                </a>
+                {!isComingSoon && (
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-all cursor-pointer"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>{t.serviceDetailPage.whatsappEnquire}</span>
+                  </a>
+                )}
               </div>
             </div>
 
@@ -168,12 +194,22 @@ export default function ServiceDetailContent({ service: rawService }) {
               </div>
 
               <div className="pt-2 relative z-20">
-                <Link
-                  href={preBookUrl}
-                  className="w-full py-2.5 px-4 rounded-lg bg-white text-[#0A1E3F] font-bold text-xs text-center block hover:bg-slate-100 transition-colors shadow-xs cursor-pointer"
-                >
-                  {t.serviceDetailPage.scheduleInitialBtn}
-                </Link>
+                {isComingSoon ? (
+                  <button
+                    type="button"
+                    disabled
+                    className="w-full py-2.5 px-4 rounded-lg bg-slate-700 text-slate-300 font-bold text-xs text-center block cursor-not-allowed border border-slate-600"
+                  >
+                    {isHindi ? 'जल्द आ रहा है (बुकिंग बंद)' : 'Coming Soon (Booking Not Open)'}
+                  </button>
+                ) : (
+                  <Link
+                    href={preBookUrl}
+                    className="w-full py-2.5 px-4 rounded-lg bg-white text-[#0A1E3F] font-bold text-xs text-center block hover:bg-slate-100 transition-colors shadow-xs cursor-pointer"
+                  >
+                    {t.serviceDetailPage.scheduleInitialBtn}
+                  </Link>
+                )}
               </div>
             </div>
           </div>
@@ -377,12 +413,22 @@ export default function ServiceDetailContent({ service: rawService }) {
                 </div>
 
                 <div className="shrink-0 flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
-                  <Link
-                    href={preBookUrl}
-                    className="w-full sm:w-auto text-center px-6 py-3 rounded-xl bg-[#C59B27] hover:bg-[#B38A1F] text-white font-bold text-xs sm:text-sm shadow-md transition-all cursor-pointer whitespace-nowrap"
-                  >
-                    <span>{service.preBookButtonText || `${t.common.preBookSlot} — ${service.shortTitle || service.title}`}</span>
-                  </Link>
+                  {isComingSoon ? (
+                    <button
+                      type="button"
+                      disabled
+                      className="w-full sm:w-auto text-center px-6 py-3 rounded-xl bg-slate-700 text-slate-300 border border-slate-500 font-bold text-xs sm:text-sm cursor-not-allowed whitespace-nowrap"
+                    >
+                      <span>{service.preBookButtonText || (isHindi ? 'जल्द आ रहा है — बुकिंग बंद' : 'Coming Soon — Booking Not Open')}</span>
+                    </button>
+                  ) : (
+                    <Link
+                      href={preBookUrl}
+                      className="w-full sm:w-auto text-center px-6 py-3 rounded-xl bg-[#C59B27] hover:bg-[#B38A1F] text-white font-bold text-xs sm:text-sm shadow-md transition-all cursor-pointer whitespace-nowrap"
+                    >
+                      <span>{service.preBookButtonText || `${t.common.preBookSlot} — ${service.shortTitle || service.title}`}</span>
+                    </Link>
+                  )}
                 </div>
               </div>
             </div>
@@ -418,12 +464,22 @@ export default function ServiceDetailContent({ service: rawService }) {
                 </p>
 
                 <div className="pt-2 border-t border-slate-100 space-y-2">
-                  <Link
-                    href={preBookUrl}
-                    className="w-full py-3 px-4 rounded-xl bg-[#0A1E3F] hover:bg-[#16325C] text-white font-bold text-xs text-center block transition-all shadow-sm cursor-pointer"
-                  >
-                    {service.preBookButtonText || `${t.common.preBookSlot} — ${service.shortTitle || service.title}`}
-                  </Link>
+                  {isComingSoon ? (
+                    <button
+                      type="button"
+                      disabled
+                      className="w-full py-3 px-4 rounded-xl bg-slate-100 text-slate-500 border border-slate-200 font-bold text-xs text-center block cursor-not-allowed"
+                    >
+                      {service.preBookButtonText || (isHindi ? 'जल्द आ रहा है — बुकिंग बंद' : 'Coming Soon — Booking Not Open')}
+                    </button>
+                  ) : (
+                    <Link
+                      href={preBookUrl}
+                      className="w-full py-3 px-4 rounded-xl bg-[#0A1E3F] hover:bg-[#16325C] text-white font-bold text-xs text-center block transition-all shadow-sm cursor-pointer"
+                    >
+                      {service.preBookButtonText || `${t.common.preBookSlot} — ${service.shortTitle || service.title}`}
+                    </Link>
+                  )}
 
                   <a
                     href={`tel:${CLINIC_INFO.phoneRaw}`}

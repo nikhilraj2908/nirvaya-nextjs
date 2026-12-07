@@ -2,9 +2,9 @@ import ContactContent from '@/components/contact/ContactContent';
 import { CLINIC_INFO } from '@/data/siteData';
 
 export const metadata = {
-  title: 'Contact Nirvaya Eyecare Centre | Ayodhya Bypass Road Bhopal',
+  title: 'Contact Nirvaya Eyecare Centre | Danish kunj road Bhopal',
   description:
-    'Contact Nirvaya Eyecare Centre in Bhopal. Call +91 91710 03795 or visit us at Ayodhya Bypass Road. Ground-level parking, ramp access, and emergency retina support.',
+    'Contact Nirvaya Eyecare Centre in Bhopal. Call +91 91710 03795 or visit us at Danish kunj road. Ground-level parking, ramp access, and emergency retina support.',
   alternates: {
     canonical: 'https://nirvayaeyecare.com/contact'
   },

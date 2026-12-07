@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import {
   User,
   Mail,
@@ -29,7 +30,7 @@ export default function PatientDetailsForm({
   submitError = null,
   isSlotConflict = false
 }) {
-  const { t } = useLanguage();
+  const { isHindi, t } = useLanguage();
   const pb = t.preBookPage;
   const [errors, setErrors] = useState({});
 
@@ -256,17 +257,58 @@ export default function PatientDetailsForm({
           </div>
         </div>
 
-        {/* Consent Checkbox */}
+        {/* Consent Checkbox (Required, Unticked by default) */}
         <div className="pt-2">
-          <label className="flex items-start space-x-3 cursor-pointer">
+          <label className="flex items-start space-x-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
             <input
               type="checkbox"
+              required
               checked={formData.consent}
               onChange={(e) => onChangeFormData({ consent: e.target.checked })}
-              className="mt-0.5 rounded text-[#0A1E3F] focus:ring-[#DFBF64] w-4 h-4"
+              className="mt-0.5 rounded accent-[#0A1E3F] text-[#0A1E3F] focus:ring-[#DFBF64] w-4 h-4 shrink-0 cursor-pointer"
             />
-            <span className="text-xs text-slate-600 leading-snug">
-              {pb.consentText}
+            <span className="text-xs text-slate-600 leading-relaxed">
+              {isHindi ? (
+                <>
+                  मैं निर्वाया आईकेयर को अपॉइंटमेंट शेड्यूल करने और मेरी पूछताछ का उत्तर देने के लिए मेरा नाम, संपर्क विवरण व जांच जानकारी एकत्र करने की सहमति देता/देती हूं, जिसे हमारी{' '}
+                  <Link
+                    href="/privacy-policy"
+                    onClick={(e) => e.stopPropagation()}
+                    className="font-bold text-[#0A1E3F] underline hover:text-[#C59B27]"
+                  >
+                    गोपनीयता नीति (Privacy Policy)
+                  </Link>{' '}
+                  और{' '}
+                  <Link
+                    href="/terms"
+                    onClick={(e) => e.stopPropagation()}
+                    className="font-bold text-[#0A1E3F] underline hover:text-[#C59B27]"
+                  >
+                    उपयोग की शर्तों (Terms of Use)
+                  </Link>{' '}
+                  के अनुसार अधिकतम 1 वर्ष तक सुरक्षित रूप से संग्रहीत किया जाएगा।
+                </>
+              ) : (
+                <>
+                  I consent to Nirvaya Eyecare collecting my name, contact details, and inquiry information to schedule appointments and respond to my query, stored securely for up to 1 year as detailed in our{' '}
+                  <Link
+                    href="/privacy-policy"
+                    onClick={(e) => e.stopPropagation()}
+                    className="font-bold text-[#0A1E3F] underline hover:text-[#C59B27]"
+                  >
+                    Privacy Policy
+                  </Link>{' '}
+                  and{' '}
+                  <Link
+                    href="/terms"
+                    onClick={(e) => e.stopPropagation()}
+                    className="font-bold text-[#0A1E3F] underline hover:text-[#C59B27]"
+                  >
+                    Terms of Use
+                  </Link>
+                  .
+                </>
+              )}
             </span>
           </label>
           {errors.consent && (

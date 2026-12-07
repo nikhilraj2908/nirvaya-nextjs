@@ -122,7 +122,7 @@ export default function Footer() {
                 </SafeLink>
               </li>
               <li>
-                <SafeLink href="/services#services-lasik" className="hover:text-[#DFBF64] transition-colors flex items-center gap-1.5">
+                <SafeLink href="/services#services-refractive" className="hover:text-[#DFBF64] transition-colors flex items-center gap-1.5">
                   <ChevronRight className="w-3 h-3 text-[#DFBF64]" />
                   {t.footer.specialtiesLinks[5]}
                 </SafeLink>
@@ -244,21 +244,19 @@ export default function Footer() {
             © 2026 {t.clinic.legalEntity}. {t.footer.allRightsReserved}
           </p>
           <div className="flex items-center gap-4">
-            <button
-              type="button"
-              onClick={() => setLegalModal('privacy')}
-              className="hover:text-slate-200 transition-colors underline cursor-pointer"
+            <SafeLink
+              href="/privacy-policy"
+              className="hover:text-slate-200 transition-colors underline"
             >
               {t.footer.privacyPolicy}
-            </button>
+            </SafeLink>
             <span>•</span>
-            <button
-              type="button"
-              onClick={() => setLegalModal('terms')}
-              className="hover:text-slate-200 transition-colors underline cursor-pointer"
+            <SafeLink
+              href="/terms"
+              className="hover:text-slate-200 transition-colors underline"
             >
               {t.footer.termsOfUse}
-            </button>
+            </SafeLink>
             <span>•</span>
             <button
               type="button"

@@ -138,11 +138,12 @@ export const SPECIALTIES = [
     slug: "refractive-surgery",
     title: "Refractive Surgery & LASIK",
     category: "Cornea & Refractive Surgery",
-    badge: "Freedom from Glasses",
+    badge: "Coming Soon",
+    comingSoon: true,
     image: "/images/specialties/refractive-lasik.jpg",
-    shortDescription: "Blade-free Femto LASIK, Contoura Vision, PRK, SMILE and ICL for permanent spectacle correction under AIIMS-trained guidance.",
-    symptoms: ["High myopia or astigmatism", "Spectacle dependence for sports / career", "Contact lens intolerance or dryness"],
-    badgeColor: "gold"
+    shortDescription: "Planned for our next clinical phase (once laser equipment tie-up is finalized). Not available for booking at launch.",
+    symptoms: ["High myopia or astigmatism", "Spectacle independence (upcoming phase)", "Not open for booking yet"],
+    badgeColor: "navy"
   },
   {
     id: "services-glaucoma",
@@ -296,8 +297,8 @@ export const TECHNOLOGY_FACILITIES = [
   {
     title: "High-Definition Spectral OCT & Angiography",
     category: "Retina Diagnostics",
-    description: "Non-invasive, micrometer-resolution cross-sectional imaging of retinal layers and choriocapillaris for earliest detection of macular degenerations and diabetic changes.",
-    features: ["Sub-micron axial resolution", "Autofluorescence & EDI-OCT", "Vessel-density microvascular mapping"]
+    description: "Non-invasive, high-resolution cross-sectional imaging of retinal layers and choriocapillaris for earliest detection of macular degenerations and diabetic changes.",
+    features: ["High-resolution axial imaging", "Autofluorescence & EDI-OCT", "Vessel-density microvascular mapping"]
   },
   {
     title: "Advanced 25G / 27G Micro-Incision Vitrectomy System",
@@ -320,7 +321,7 @@ export const TECHNOLOGY_FACILITIES = [
   {
     title: "Modular Positive-Pressure Laminar-Airflow HEPA OT",
     category: "Infection Control",
-    description: "Dedicated ophthalmic surgical theatre engineered with laminar-airflow HEPA filtration and continuous air exchanges to maintain zero-compromise surgical asepsis.",
+    description: "Dedicated ophthalmic surgical theatre engineered with laminar-airflow HEPA filtration and strict infection-control protocols to minimise endophthalmitis risk.",
     features: ["HEPA-filtered laminar airflow", "Seamless anti-microbial surfaces", "Strict protocol sterilization monitoring"]
   },
   {

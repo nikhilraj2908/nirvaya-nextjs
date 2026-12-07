@@ -21,15 +21,17 @@ import {
 import { useLanguage } from '@/context/LanguageContext';
 
 export default function ContactContent() {
-  const { t } = useLanguage();
+  const { isHindi, t } = useLanguage();
   const cp = t.contactPage;
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
     email: '',
     concern: '',
-    message: ''
+    message: '',
+    consent: false
   });
+  const [consentError, setConsentError] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e) => {
@@ -38,6 +40,15 @@ export default function ContactContent() {
       showPreviewToast('Preview mode – submissions disabled');
       return;
     }
+    if (!formData.consent) {
+      setConsentError(
+        isHindi
+          ? 'आगे बढ़ने से पहले कृपया डेटा सहमति बॉक्स पर टिक करें।'
+          : 'Please tick the consent checkbox to submit your inquiry.'
+      );
+      return;
+    }
+    setConsentError('');
     setSubmitted(true);
   };
 
@@ -249,7 +260,11 @@ export default function ContactContent() {
                         <span>{cp.chatWhatsAppNow}</span>
                       </button>
                       <button
-                        onClick={() => setSubmitted(false)}
+                        onClick={() => {
+                          setSubmitted(false);
+                          setConsentError('');
+                          setFormData((prev) => ({ ...prev, consent: false }));
+                        }}
                         className="px-5 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer transition-all"
                       >
                         {cp.sendAnother}
@@ -333,6 +348,68 @@ export default function ContactContent() {
                       />
                     </div>
 
+                    {/* Required Consent Checkbox (Unticked by default) */}
+                    <div className="pt-1">
+                      <label className="flex items-start gap-2.5 p-3.5 rounded-xl bg-white border border-slate-200 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          required
+                          checked={formData.consent}
+                          onChange={(e) => {
+                            setFormData({ ...formData, consent: e.target.checked });
+                            if (e.target.checked) setConsentError('');
+                          }}
+                          className="mt-0.5 w-4 h-4 accent-[#0A1E3F] shrink-0 cursor-pointer"
+                        />
+                        <span className="text-xs text-slate-600 leading-relaxed">
+                          {isHindi ? (
+                            <>
+                              मैं निर्वाया आईकेयर को अपॉइंटमेंट शेड्यूल करने और मेरी पूछताछ का उत्तर देने के लिए मेरा नाम, संपर्क विवरण व जांच जानकारी एकत्र करने की सहमति देता/देती हूं, जिसे हमारी{' '}
+                              <SafeLink
+                                href="/privacy-policy"
+                                onClick={(e) => e.stopPropagation()}
+                                className="font-bold text-[#0A1E3F] underline hover:text-[#C59B27]"
+                              >
+                                गोपनीयता नीति (Privacy Policy)
+                              </SafeLink>{' '}
+                              और{' '}
+                              <SafeLink
+                                href="/terms"
+                                onClick={(e) => e.stopPropagation()}
+                                className="font-bold text-[#0A1E3F] underline hover:text-[#C59B27]"
+                              >
+                                उपयोग की शर्तों (Terms of Use)
+                              </SafeLink>{' '}
+                              के अनुसार अधिकतम 1 वर्ष तक सुरक्षित रूप से संग्रहीत किया जाएगा।
+                            </>
+                          ) : (
+                            <>
+                              I consent to Nirvaya Eyecare collecting my name, contact details, and inquiry information to schedule appointments and respond to my query, stored securely for up to 1 year as detailed in our{' '}
+                              <SafeLink
+                                href="/privacy-policy"
+                                onClick={(e) => e.stopPropagation()}
+                                className="font-bold text-[#0A1E3F] underline hover:text-[#C59B27]"
+                              >
+                                Privacy Policy
+                              </SafeLink>{' '}
+                              and{' '}
+                              <SafeLink
+                                href="/terms"
+                                onClick={(e) => e.stopPropagation()}
+                                className="font-bold text-[#0A1E3F] underline hover:text-[#C59B27]"
+                              >
+                                Terms of Use
+                              </SafeLink>
+                              .
+                            </>
+                          )}
+                        </span>
+                      </label>
+                      {consentError && (
+                        <p className="text-xs text-red-600 font-semibold mt-1.5">{consentError}</p>
+                      )}
+                    </div>
+
                     <div className="pt-2 flex flex-col sm:flex-row gap-3">
                       <button
                         type="submit"
@@ -353,7 +430,14 @@ export default function ContactContent() {
                     </div>
 
                     <p className="text-[11.5px] text-slate-500 text-center pt-2">
-                      {cp.privacyNote}
+                      {cp.privacyNote}{' '}
+                      <SafeLink href="/privacy-policy" className="underline font-semibold text-[#0A1E3F] hover:text-[#C59B27]">
+                        Privacy Policy
+                      </SafeLink>{' '}
+                      •{' '}
+                      <SafeLink href="/terms" className="underline font-semibold text-[#0A1E3F] hover:text-[#C59B27]">
+                        Terms of Use
+                      </SafeLink>
                     </p>
                   </form>
                 )}

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { User, Phone, CheckCircle2, ArrowRight, ShieldCheck, Loader2 } from 'lucide-react';
 import Button from '@/components/common/Button';
 import { trackEvent } from '@/lib/gtag';
@@ -187,9 +188,19 @@ export default function OptionalLeadGate({
         </div>
       </form>
 
-      <div className="flex items-center gap-1.5 text-[11px] text-slate-500 pt-1">
+      <div className="flex items-center gap-1.5 text-[11px] text-slate-500 pt-1 flex-wrap justify-center">
         <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-        <span>Handled under Digital Personal Data Protection (DPDP) notice for clinical coordination only.</span>
+        <span>
+          Handled under our{' '}
+          <Link href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="underline font-semibold text-[#0A1E3F] hover:text-[#C59B27]">
+            Privacy Policy
+          </Link>{' '}
+          &amp;{' '}
+          <Link href="/terms" target="_blank" rel="noopener noreferrer" className="underline font-semibold text-[#0A1E3F] hover:text-[#C59B27]">
+            Terms of Use
+          </Link>
+          .
+        </span>
       </div>
     </div>
   );

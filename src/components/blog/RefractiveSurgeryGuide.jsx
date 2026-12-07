@@ -722,34 +722,29 @@ export default function RefractiveSurgeryGuide() {
         </div>
       </section>
 
-      {/* Doctor Consultation & Suitability Pre-booking Card */}
+      {/* Planned Later-Phase Service Notice */}
       <section className="bg-gradient-to-r from-[#061226] via-[#0A1E3F] to-[#16325C] text-white rounded-3xl p-6 sm:p-9 shadow-xl border border-slate-800">
         <div className="flex flex-col md:flex-row items-center gap-6 justify-between">
           <div className="space-y-2 text-center md:text-left max-w-xl">
-            <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#C59B27] text-white">
-              Consultation & Suitability Evaluation
+            <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#C59B27]/20 text-[#DFBF64] border border-[#DFBF64]/40">
+              Coming Soon — Later Clinical Phase
             </span>
             <h3 className="text-xl sm:text-2xl lg:text-3xl font-heading font-extrabold text-white leading-tight">
-              Experience the World with Natural 20/20 Clarity
+              Laser Vision Correction (Next Phase Service)
             </h3>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Book your comprehensive Pentacam tomography and suitability evaluation with Dr.
-              Sandhya Gaur (Ophthalmologist &amp; Vitreoretinal Surgeon — Bhopal) at Nirvaya Eyecare Centre. Discover which procedure is
-              safest for your eyes.
+              LASIK &amp; laser refractive procedures (Femto, Excimer, SMILE, Contoura, PRK) are planned for a later phase once laser equipment tie-up is finalized, and are not open for booking at launch. For general eye exams or glasses checks, contact our clinic OPD.
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full md:w-auto">
-            <Button
-              variant="gold"
-              size="lg"
-              href="/pre-book?specialty=refractive-surgery"
-              icon={ArrowRight}
-              iconPosition="right"
-              className="w-full sm:w-auto font-bold shadow-md"
+            <button
+              type="button"
+              disabled
+              className="w-full sm:w-auto px-5 py-3 rounded-xl bg-slate-700/80 text-slate-300 border border-slate-500 font-bold text-xs sm:text-sm cursor-not-allowed whitespace-nowrap"
             >
-              Pre-book Evaluation
-            </Button>
+              Coming Soon — Booking Not Open
+            </button>
             <Button
               variant="secondary"
               size="lg"

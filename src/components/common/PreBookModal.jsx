@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { X, Calendar, Clock, CheckCircle2, ShieldCheck, Phone, ArrowRight, User, AlertCircle, Copy, Check } from 'lucide-react';
 import { CLINIC_INFO, SPECIALTIES } from '@/data/siteData';
 import Button from './Button';
@@ -12,16 +13,21 @@ export default function PreBookModal({ isOpen, onClose, defaultSpecialty = '' })
   tomorrow.setDate(tomorrow.getDate() + 1);
   const minDateStr = tomorrow.toISOString().split('T')[0];
 
+  const safeDefaultSpecialty =
+    defaultSpecialty && !/lasik|refractive/i.test(defaultSpecialty)
+      ? defaultSpecialty
+      : 'Retina & Vitreoretinal Surgery';
+
   const [formData, setFormData] = useState({
     patientName: '',
     phone: '',
     age: '',
     city: 'Bhopal',
-    specialty: defaultSpecialty || 'Retina & Vitreoretinal Surgery',
+    specialty: safeDefaultSpecialty,
     preferredDate: minDateStr,
     preferredSlot: 'Morning (10:00 AM – 1:00 PM)',
     reason: '',
-    consent: true
+    consent: false
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -32,7 +38,7 @@ export default function PreBookModal({ isOpen, onClose, defaultSpecialty = '' })
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    if (defaultSpecialty) {
+    if (defaultSpecialty && !/lasik|refractive/i.test(defaultSpecialty)) {
       setFormData((prev) => ({ ...prev, specialty: defaultSpecialty }));
     }
   }, [defaultSpecialty]);
@@ -259,8 +265,8 @@ export default function PreBookModal({ isOpen, onClose, defaultSpecialty = '' })
                     className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#C59B27] focus:border-transparent outline-hidden bg-white text-slate-800"
                   >
                     {SPECIALTIES.map((spec) => (
-                      <option key={spec.id} value={spec.title}>
-                        {spec.title}
+                      <option key={spec.id} value={spec.title} disabled={Boolean(spec.comingSoon)}>
+                        {spec.comingSoon ? `${spec.title} (Coming Soon)` : spec.title}
                       </option>
                     ))}
                   </select>
@@ -364,16 +370,25 @@ export default function PreBookModal({ isOpen, onClose, defaultSpecialty = '' })
                 />
               </div>
 
-              <div className="flex items-start gap-2 pt-1">
+              <div className="flex items-start gap-2.5 pt-1">
                 <input
                   type="checkbox"
                   id="consent"
+                  required
                   checked={formData.consent}
                   onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
-                  className="mt-0.5 rounded-sm border-slate-300 text-[#0A1E3F] focus:ring-[#C59B27]"
+                  className="mt-0.5 w-4 h-4 rounded-sm border-slate-300 accent-[#0A1E3F] text-[#0A1E3F] focus:ring-[#C59B27] shrink-0 cursor-pointer"
                 />
-                <label htmlFor="consent" className="text-xs text-slate-600 leading-normal">
-                  I consent to Nirvaya Eyecare Centre contacting me via mobile call and WhatsApp to confirm my appointment slot.
+                <label htmlFor="consent" className="text-xs text-slate-600 leading-relaxed cursor-pointer">
+                  I consent to Nirvaya Eyecare collecting my name, contact details, and inquiry information to schedule appointments and respond to my query, stored securely for up to 1 year as detailed in our{' '}
+                  <Link href="/privacy-policy" onClick={onClose} className="font-bold text-[#0A1E3F] underline hover:text-[#C59B27]">
+                    Privacy Policy
+                  </Link>{' '}
+                  and{' '}
+                  <Link href="/terms" onClick={onClose} className="font-bold text-[#0A1E3F] underline hover:text-[#C59B27]">
+                    Terms of Use
+                  </Link>
+                  .
                 </label>
               </div>
               {errors.consent && (

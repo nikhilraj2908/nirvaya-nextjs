@@ -51,6 +51,7 @@ export default function PreBookContent() {
   const searchParams = useSearchParams();
   const queryDoctorId = searchParams.get('doctorId');
   const querySpecialty = searchParams.get('specialty');
+  const isComingSoonQuery = Boolean(querySpecialty && /lasik|refractive/i.test(querySpecialty));
 
   // Multi-step Flow: 'SELECT' | 'DETAILS' | 'CONFIRMED'
   const [currentStep, setCurrentStep] = useState('SELECT');
@@ -81,8 +82,8 @@ export default function PreBookContent() {
     patientName: '',
     phone: '',
     email: '',
-    reason: querySpecialty ? `Consultation for ${querySpecialty}` : '',
-    consent: true
+    reason: querySpecialty && !isComingSoonQuery ? `Consultation for ${querySpecialty}` : '',
+    consent: false
   });
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(null);
@@ -358,7 +359,7 @@ export default function PreBookContent() {
       phone: '',
       email: '',
       reason: '',
-      consent: true
+      consent: false
     });
     setIdempotencyKey(generateIdempotencyKey());
     fetchMonthAvailability(selectedDoctorId, currentMonth);
@@ -389,6 +390,12 @@ export default function PreBookContent() {
           <p className="text-sm sm:text-base text-slate-600 mt-2 font-medium animate-fade-in-up stagger-3">
             {pb.subtitle}
           </p>
+
+          {isComingSoonQuery && (
+            <div className="mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-950 font-medium">
+              <strong>Coming Soon (Later Phase):</strong> LASIK &amp; laser refractive surgery are not launch services and are not open for booking yet. You can still book an available general, retina, or cataract consultation below.
+            </div>
+          )}
 
           {/* Stepper Indicator */}
           <div className="mt-5 flex items-center gap-2 sm:gap-3 text-[11px] sm:text-xs font-bold animate-fade-in-up stagger-4 overflow-x-auto no-scrollbar pb-1">

@@ -38,17 +38,17 @@ export const metadata = {
   metadataBase: new URL('https://nirvayaeyecare.com'),
   ...(process.env.PREVIEW_MODE === 'true' || process.env.NEXT_PUBLIC_PREVIEW_MODE === 'true'
     ? {
-        robots: {
+      robots: {
+        index: false,
+        follow: false,
+        nocache: true,
+        googleBot: {
           index: false,
           follow: false,
-          nocache: true,
-          googleBot: {
-            index: false,
-            follow: false,
-            noimageindex: true,
-          },
+          noimageindex: true,
         },
-      }
+      },
+    }
     : {}),
   title: {
     default: 'Nirvaya Eyecare Centre | Specialist-led Retina, Cataract & Comprehensive Eye Care in Bhopal',
@@ -64,7 +64,7 @@ export const metadata = {
     'ROP screening Bhopal',
     'vitreo-retina AIIMS',
     'eye hospital Bhopal',
-    'Ayodhya Bypass Road eye clinic',
+    'Danish kunj road eye clinic',
     'macular degeneration injection'
   ],
   authors: [{ name: 'Dr. Sandhya Gaur' }, { name: 'M/s Nirvaya Health' }],
@@ -127,7 +127,7 @@ const clinicJsonLd = {
       'priceRange': '$$',
       'address': {
         '@type': 'PostalAddress',
-        'streetAddress': 'Ayodhya Bypass Road',
+        'streetAddress': 'Danish kunj road',
         'addressLocality': 'Bhopal',
         'addressRegion': 'Madhya Pradesh',
         'postalCode': '462041',
@@ -196,16 +196,16 @@ export default function RootLayout({ children }) {
         {process.env.PREVIEW_MODE !== 'true' &&
           process.env.NEXT_PUBLIC_PREVIEW_MODE !== 'true' &&
           GA_MEASUREMENT_ID && (
-          <>
-            <Script
-              strategy="afterInteractive"
-              src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-            />
-            <Script
-              id="google-analytics"
-              strategy="afterInteractive"
-              dangerouslySetInnerHTML={{
-                __html: `
+            <>
+              <Script
+                strategy="afterInteractive"
+                src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+              />
+              <Script
+                id="google-analytics"
+                strategy="afterInteractive"
+                dangerouslySetInnerHTML={{
+                  __html: `
                   window.dataLayer = window.dataLayer || [];
                   function gtag(){dataLayer.push(arguments);}
                   gtag('js', new Date());
@@ -213,10 +213,10 @@ export default function RootLayout({ children }) {
                     page_path: window.location.pathname,
                   });
                 `,
-              }}
-            />
-          </>
-        )}
+                }}
+              />
+            </>
+          )}
         <AppLayoutClient>{children}</AppLayoutClient>
       </body>
     </html>

@@ -39,7 +39,7 @@ export const ALL_FAQS = [
       hi: 'विस्तृत डायलेटेड रेटिना जांच में कुल कितना समय लगता है?'
     },
     answer: {
-      en: 'A comprehensive retinal evaluation requires pupil dilation using specialized eye drops, taking approximately 30 to 45 minutes to achieve maximum dilation. Subsequent High-Definition Spectral OCT micrometer scanning, indirect ophthalmoscopy, and doctor counselling take an additional 20 to 30 minutes. Vision remains temporarily blurred for 2 to 4 hours post-dilation, so we strongly advise bringing a companion to drive you home.',
+      en: 'A comprehensive retinal evaluation requires pupil dilation using specialized eye drops, taking approximately 30 to 45 minutes to achieve maximum dilation. Subsequent High-Definition Spectral OCT imaging, indirect ophthalmoscopy, and doctor counselling take an additional 20 to 30 minutes. Vision remains temporarily blurred for 2 to 4 hours post-dilation, so we strongly advise bringing a companion to drive you home.',
       hi: 'रेटिना की सूक्ष्म जांच के लिए पुतली फैलाना जरूरी होता है, जिसमें दवा डालने के बाद 30 से 45 मिनट का समय लगता है। इसके उपरांत ओसीटी व विशेषज्ञ परामर्श में 20 से 30 मिनट लगते हैं। जांच के बाद कुछ समय दृष्टि धुंधली रह सकती है, अतः किसी सहयोगी के साथ आना उचित है।'
     },
     keyTakeaway: {
@@ -286,12 +286,12 @@ export const ALL_FAQS = [
       hi: 'लेसिक (LASIK), कॉन्टूरा विजन या आईसीएल (ICL) सर्जरी के लिए कौन उपयुक्त उम्मीदवार हैं?'
     },
     answer: {
-      en: 'Suitable candidates must be 18 years or older, with a stable spectacle prescription for at least 1 year, and free of active eye infections or corneal disease (like keratoconus). A comprehensive pre-op evaluation—including corneal topography (Pentacam), pachymetry, dry eye assessment, and dilated retina check—determines whether Blade-Free LASIK, Contoura Vision, SMILE, PRK, or ICL is the safest personalized option for your corneal thickness and lifestyle.',
-      hi: '18 वर्ष से अधिक आयु, कम से कम 1 वर्ष से स्थिर चश्मे का नंबर, और स्वस्थ कॉर्निया वाले व्यक्ति लेसिक के लिए उपयुक्त होते हैं। कॉर्निया की मोटाई और मैपिंग जांच के आधार पर सबसे सुरक्षित तकनीक का चयन किया जाता है।'
+      en: 'LASIK and laser refractive surgery are planned for a future phase at Nirvaya Eyecare Centre (Coming Soon — not currently open for booking). For future eligibility information: candidates must be 18 years or older, with a stable spectacle prescription for at least 1 year, and free of active eye infections or corneal disease (like keratoconus).',
+      hi: 'निर्वाया आईकेयर सेंटर में लेसिक (LASIK) व लेजर रिफ्रेक्टिव सर्जरी आगामी चरण में प्रस्तावित है (जल्द आ रहा है — फिलहाल बुकिंग उपलब्ध नहीं है)। सामान्य पात्रता हेतु 18 वर्ष से अधिक आयु, कम से कम 1 वर्ष से स्थिर चश्मे का नंबर, और स्वस्थ कॉर्निया आवश्यक होता है।'
     },
     keyTakeaway: {
-      en: 'Requires 18+ age, 1 year stable power, and detailed corneal topography/retina evaluation.',
-      hi: '18+ वर्ष आयु, 1 वर्ष स्थिर चश्मा नंबर तथा विस्तृत कॉर्नियल टोपोग्राफी/रेटिना जांच आवश्यक।'
+      en: 'Upcoming phase service (Coming Soon — not yet open for booking). Educational guide only.',
+      hi: 'आगामी चरण सेवा (जल्द आ रहा है — फिलहाल बुकिंग उपलब्ध नहीं)। केवल शैक्षणिक जानकारी।'
     },
     ctaText: { en: 'Explore Refractive Surgery', hi: 'रिफ्रेक्टिव सर्जरी गाइड पढ़ें' },
     ctaLink: '/article/refractive-surgery-freedom-from-glasses-lasik-smile-icl'

@@ -164,7 +164,7 @@ export const SERVICES_DATA = {
       {
         step: '02',
         title: 'Laminar-Airflow HEPA Micro-Incision Surgery',
-        desc: 'Micro-cannulas placed trans-conjunctivally. Vitreous gel removed and membrane peeling executed with sub-micron precision.'
+        desc: 'Micro-cannulas placed trans-conjunctivally. Vitreous gel removed and membrane peeling executed with high-magnification microsurgical precision.'
       },
       {
         step: '03',
@@ -202,22 +202,25 @@ export const SERVICES_DATA = {
   'refractive-surgery': {
     slug: 'refractive-surgery',
     id: 'services-refractive',
-    title: 'Refractive Surgery (Blade-Free LASIK, Contoura, PRK & ICL)',
+    comingSoon: true,
+    comingSoonMessage: 'LASIK & laser refractive procedures (Femto, Excimer, SMILE, Contoura, PRK) are planned for a later phase once equipment tie-up is finalized, and are not open for booking at launch.',
+    title: 'Refractive Surgery & LASIK (Coming Soon)',
     shortTitle: 'Refractive Surgery & LASIK',
     category: 'Cornea & Refractive Surgery',
-    badge: 'Freedom from Glasses',
-    badgeColor: 'gold',
+    badge: 'Coming Soon',
+    secondaryLabel: 'Later Phase Service',
+    badgeColor: 'navy',
     image: '/images/specialties/refractive-lasik.jpg',
-    metaTitle: 'Refractive Surgery & LASIK in Bhopal | Nirvaya Eyecare',
-    metaDescription: 'Get freedom from glasses with Blade-free Femto LASIK, Contoura Vision, PRK, SMILE and ICL with Dr. Sandhya Gaur (MD AIIMS) at Nirvaya Eyecare Bhopal.',
-    preBookValue: 'Refractive Surgery (LASIK / ICL)',
-    preBookButtonText: 'Pre-book a Slot for Refractive Surgery',
-    heroLead: 'Permanently reduce or eliminate your dependence on spectacles and contact lenses. Advanced topography-guided laser vision correction and implantable contact lenses (ICL) in Bhopal.',
+    metaTitle: 'Refractive Surgery & LASIK (Coming Soon) | Nirvaya Eyecare',
+    metaDescription: 'LASIK & laser refractive vision correction are planned for an upcoming phase at Nirvaya Eyecare Centre, Bhopal (not a launch service).',
+    preBookValue: '',
+    preBookButtonText: 'Coming Soon — Booking Not Open',
+    heroLead: 'Laser refractive procedures (LASIK, Femto, Excimer, Contoura, SMILE, PRK) are planned for a later phase once equipment tie-up is finalized. Not currently open for booking.',
     quickStats: [
-      { label: 'Procedure Time', value: '10 – 15 Minutes (Both Eyes)' },
-      { label: 'Visual Recovery', value: 'Clear Vision in 24 Hours' },
-      { label: 'Pain Level', value: 'Painless (Numbing Eye Drops)' },
-      { label: 'Stitches / Blades', value: 'Zero Blades, Zero Stitches' }
+      { label: 'Availability', value: 'Coming Soon (Later Phase)' },
+      { label: 'Booking Status', value: 'Not Available at Launch' },
+      { label: 'Pain Level', value: 'Numbing Eye Drops (Planned Phase)' },
+      { label: 'Current Launch Care', value: 'Glasses & Anterior Eye Checkups' }
     ],
     overview: 'Refractive surgery encompasses cutting-edge laser and lens-based procedures designed to correct refractive errors — Myopia (minus power), Hyperopia (plus power), Astigmatism (cylindrical curvature), and Presbyopia (ageing reading vision). Procedures take only minutes, involve zero injections or stitches, and allow patients to return to professional work within days.',
     indications: [

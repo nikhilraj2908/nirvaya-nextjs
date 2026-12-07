@@ -2379,8 +2379,8 @@ export default function AdminPage() {
                           <option value="Glaucoma Diagnostics & Laser">
                             Glaucoma Diagnostics & Laser
                           </option>
-                          <option value="Refractive & LASIK Evaluation">
-                            Refractive & LASIK Evaluation
+                          <option value="Refractive & LASIK Evaluation" disabled>
+                            Refractive & LASIK Evaluation (Coming Soon)
                           </option>
                           <option value="Cornea & Ocular Surface Disease">
                             Cornea & Ocular Surface
