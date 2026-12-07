@@ -2,7 +2,11 @@
 
 import React, { useState, useMemo } from 'react';
 import { Palette, Eye, Hand } from 'lucide-react';
-import { getRandomColorPlates } from '@/lib/eye-test/constants';
+import {
+  getRandomColorPlates,
+  NEAR_VIEWING_DISTANCE_MM,
+  formatDistanceLabel
+} from '@/lib/eye-test/constants';
 
 // Precise digit stroke dot coordinates (5 columns x 7 rows)
 const DIGIT_PATTERNS = {
@@ -19,7 +23,8 @@ const DIGIT_PATTERNS = {
 };
 
 /**
- * Procedurally generates authentic, non-overlapping Ishihara stipple dots for any number
+ * Generates pseudoisochromatic stipple dots with matched radii and zero stroke outlines
+ * so digits cannot be read by dot size or edge luminance.
  */
 function generatePlateDots(numStr) {
   const cx = 100;
@@ -42,10 +47,9 @@ function generatePlateDots(numStr) {
     const coords = DIGIT_PATTERNS[digit] || [];
     const digitStartX = startX + (dIdx * (digitWidth + spacingBetweenDigits));
     coords.forEach(([col, row]) => {
-      // Subtle organic jitter
-      const x = digitStartX + (col * colSpacing) + (Math.random() - 0.5) * 1.5;
-      const y = startY + (row * rowSpacing) + (Math.random() - 0.5) * 1.5;
-      const r = isSingle ? (7 + Math.random() * 2) : (6 + Math.random() * 2);
+      const x = digitStartX + (col * colSpacing) + (Math.random() - 0.5) * 1.6;
+      const y = startY + (row * rowSpacing) + (Math.random() - 0.5) * 1.6;
+      const r = 5.5 + Math.random() * 2.5;
       numDots.push({
         x: Math.round(x * 10) / 10,
         y: Math.round(y * 10) / 10,
@@ -54,9 +58,8 @@ function generatePlateDots(numStr) {
     });
   });
 
-  // Background dots filling the circle with collision avoidance
   const bgDots = [];
-  const minDistance = isSingle ? 13 : 11.5;
+  const minDistance = isSingle ? 12.5 : 11.2;
 
   for (let y = cy - R + 4; y <= cy + R - 4; y += 13) {
     const rowOffset = (Math.floor(y / 13) % 2 === 0) ? 0 : 6.5;
@@ -68,7 +71,7 @@ function generatePlateDots(numStr) {
       if (distFromCenter <= R - 2) {
         const tooClose = numDots.some((nd) => Math.hypot(nd.x - jx, nd.y - jy) < minDistance);
         if (!tooClose) {
-          const r = 5.5 + (Math.random() * 2.5);
+          const r = 5.5 + Math.random() * 2.5;
           bgDots.push({
             x: Math.round(jx * 10) / 10,
             y: Math.round(jy * 10) / 10,
@@ -82,68 +85,67 @@ function generatePlateDots(numStr) {
   return { numDots, bgDots };
 }
 
-// Renders an Ishihara pseudoisochromatic plate with procedural randomized dots
-function IshiharaPlateSVG({ plate }) {
+function ColourVisionPlateSVG({ plate }) {
   const numberStr = plate.number || '12';
-  const targetColors = plate.targetColors || ['#E76F51', '#F4A261'];
-  const bgColors = plate.bgColors || ['#588157', '#83A598', '#6A994E'];
+  const targetColors = plate.targetColors || ['#E06A4B', '#EA7D5F'];
+  const bgColors = plate.bgColors || ['#5E8B63', '#6D9A72', '#4F7A54'];
 
-  // Memoize dots so they remain stable across re-renders of the same plate
   const { numDots, bgDots } = useMemo(() => {
     return generatePlateDots(numberStr);
-  }, [plate.id, numberStr]);
+  }, [numberStr]);
 
   return (
     <svg
       viewBox="0 0 200 200"
-      className="w-full max-w-[220px] aspect-square mx-auto rounded-full shadow-inner bg-slate-50 select-none"
+      className="w-full max-w-[210px] aspect-square mx-auto rounded-full bg-white select-none"
       shapeRendering="geometricPrecision"
-      aria-label={`Ishihara Plate ${plate.id}`}
+      aria-label="Colour vision screening plate"
     >
-      {/* Base circular disc */}
-      <circle cx="100" cy="100" r="92" fill="#FAFAFA" stroke="#E2E8F0" strokeWidth="2" />
+      <circle cx="100" cy="100" r="92" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.5" />
 
-      {/* Background stipple dots */}
       {bgDots.map((d, i) => (
         <circle
           key={`bg-${i}`}
           cx={d.x}
           cy={d.y}
-          r={d.r || 6.5}
+          r={d.r}
           fill={bgColors[i % bgColors.length]}
-          opacity="0.88"
         />
       ))}
 
-      {/* Target Number Dots */}
       {numDots.map((d, i) => (
         <circle
           key={`num-${i}`}
           cx={d.x}
           cy={d.y}
-          r={d.r || 7}
+          r={d.r}
           fill={targetColors[i % targetColors.length]}
-          stroke="#FFFFFF"
-          strokeWidth="0.75"
         />
       ))}
     </svg>
   );
 }
 
-export default function ColorBlindnessTest({ onComplete }) {
-  // Randomly select 3 distinct plates per test session
+export default function ColorBlindnessTest({
+  viewingDistanceMm = NEAR_VIEWING_DISTANCE_MM,
+  onComplete
+}) {
+  // Always 3 plates: Plate 1 is the "12" demo plate + 2 isoluminant screening plates (rough check)
   const [plates] = useState(() => getRandomColorPlates(3));
   const [currentPlateIndex, setCurrentPlateIndex] = useState(0);
   const [answers, setAnswers] = useState([]);
   const [selectedOption, setSelectedOption] = useState(null);
 
   const activePlate = plates[currentPlateIndex] || plates[0];
+  const distanceLabel = formatDistanceLabel(viewingDistanceMm);
 
   const handleSelect = (option) => {
     setSelectedOption(option);
     const isCorrect = option === activePlate.correctAnswer;
-    const updatedAnswers = [...answers, { plateId: activePlate.id, selected: option, isCorrect }];
+    const updatedAnswers = [
+      ...answers,
+      { plateId: activePlate.id, isDemo: Boolean(activePlate.isDemo), isCorrect }
+    ];
     setAnswers(updatedAnswers);
 
     setTimeout(() => {
@@ -151,49 +153,49 @@ export default function ColorBlindnessTest({ onComplete }) {
       if (currentPlateIndex + 1 < plates.length) {
         setCurrentPlateIndex((prev) => prev + 1);
       } else {
-        // Completed all color plates
-        const correctCount = updatedAnswers.filter((a) => a.isCorrect).length;
+        const testAnswers = updatedAnswers.filter((a) => !a.isDemo);
+        const testPlatesCorrect = testAnswers.filter((a) => a.isCorrect).length;
+        const totalCorrect = updatedAnswers.filter((a) => a.isCorrect).length;
         if (onComplete) {
           onComplete({
-            colorScore: correctCount,
-            totalPlates: plates.length,
-            isNormal: correctCount >= plates.length
+            testPlatesCorrect,
+            testPlatesTotal: testAnswers.length,
+            colorScore: totalCorrect,
+            totalPlates: plates.length
           });
         }
       }
-    }, 350);
+    }, 250);
   };
 
   return (
-    <div className="p-3.5 sm:p-5 max-w-2xl mx-auto flex flex-col items-center space-y-2.5 sm:space-y-3 animate-in fade-in zoom-in-95 duration-200">
+    <div className="p-3.5 sm:p-5 max-w-2xl mx-auto flex flex-col items-center space-y-2.5 bg-white text-slate-900">
       {/* Top Header Row */}
-      <div className="w-full flex items-center justify-between gap-2 border-b border-slate-200/80 pb-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-[#0A1E3F] text-white">
-          <Palette className="w-3.5 h-3.5 text-[#DFBF64]" />
-          <span>Color Vision Test</span>
+      <div className="w-full flex items-center justify-between gap-2 border-b border-slate-200 pb-2">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-[#FDF9EE] text-[#9A7415] border border-[#DFBF64]/60">
+          <Palette className="w-3.5 h-3.5 text-[#C59B27]" />
+          <span>Colour vision (rough check)</span>
         </div>
 
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-bold text-[#8C6D1F] bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200/80">
-            Ishihara Plate {currentPlateIndex + 1}/{plates.length}
-          </span>
-        </div>
+        <span className="text-xs font-semibold text-[#0A1E3F] bg-[#F8FAFC] px-2.5 py-0.5 rounded-full border border-slate-200">
+          {activePlate.isDemo ? 'Example plate' : 'Colour vision plate'}
+        </span>
       </div>
 
-      {/* Compact Eye Instruction Banner: Keep Both Eyes Open */}
-      <div className="w-full bg-blue-50/70 border border-blue-200/80 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-left">
+      {/* Eye Instruction Banner */}
+      <div className="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-left">
         <div className="flex items-center gap-2 min-w-0">
-          <div className="w-7 h-7 rounded-lg bg-[#0A1E3F] text-emerald-400 flex items-center justify-center shrink-0">
+          <div className="w-7 h-7 rounded-lg bg-[#0A1E3F] text-[#DFBF64] flex items-center justify-center shrink-0">
             <Eye className="w-3.5 h-3.5" />
           </div>
           <div className="text-[11px] text-slate-700 leading-tight truncate sm:whitespace-normal">
-            <strong className="text-[#0A1E3F]">Keep Both Eyes Open</strong> — Wear everyday glasses/lenses if you use them.
+            <strong className="text-[#0A1E3F]">Keep both eyes open.</strong> Note: These 3 colour vision plates are a rough check only.
           </div>
         </div>
 
-        <div className="hidden sm:flex items-center gap-1 text-[10.5px] font-semibold text-slate-500 bg-white px-2 py-0.5 rounded-full border border-slate-200 shrink-0">
+        <div className="hidden sm:flex items-center gap-1 text-[10.5px] font-semibold text-[#0A1E3F] bg-[#FDF9EE] px-2 py-0.5 rounded-full border border-[#DFBF64]/50 shrink-0">
           <Hand className="w-3 h-3 text-[#C59B27]" />
-          <span>~40–50 cm</span>
+          <span>{distanceLabel}</span>
         </div>
       </div>
 
@@ -202,14 +204,12 @@ export default function ColorBlindnessTest({ onComplete }) {
         What number do you see in the circle?
       </p>
 
-      {/* Side-by-Side Plate & Options */}
+      {/* Side-by-Side Plate (pure white background untouched) & Options */}
       <div className="w-full flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 py-1">
-        {/* Ishihara Plate Display */}
-        <div className="p-2.5 sm:p-3 rounded-3xl bg-white border border-slate-200 shadow-md w-[170px] sm:w-[215px] shrink-0">
-          <IshiharaPlateSVG plate={activePlate} />
+        <div className="p-2.5 sm:p-3 rounded-3xl bg-white border-2 border-slate-200 shadow-sm w-[170px] sm:w-[215px] shrink-0">
+          <ColourVisionPlateSVG plate={activePlate} />
         </div>
 
-        {/* Multiple Choice Options */}
         <div className="w-full max-w-xs sm:w-64 grid grid-cols-2 gap-2.5">
           {activePlate.options.map((option) => (
             <button
@@ -217,10 +217,10 @@ export default function ColorBlindnessTest({ onComplete }) {
               type="button"
               onClick={() => handleSelect(option)}
               disabled={Boolean(selectedOption)}
-              className={`py-3 px-4 rounded-2xl font-bold text-sm sm:text-base border-2 transition-all cursor-pointer shadow-xs active:scale-95 ${
+              className={`py-3 px-4 rounded-2xl font-bold text-sm sm:text-base border-2 transition-all cursor-pointer active:scale-95 ${
                 selectedOption === option
-                  ? 'bg-[#0A1E3F] border-[#0A1E3F] text-[#DFBF64] ring-4 ring-[#DFBF64]/20'
-                  : 'bg-white border-slate-200 hover:border-[#DFBF64] text-[#0A1E3F] hover:bg-slate-50'
+                  ? 'bg-[#0A1E3F] border-[#0A1E3F] text-white shadow-md'
+                  : 'bg-white border-slate-200 hover:border-[#C59B27] hover:bg-[#FDF9EE]/60 text-[#0A1E3F]'
               }`}
             >
               {option}

@@ -10,32 +10,45 @@ import {
   ChevronDown,
   ChevronUp,
   RotateCcw,
-  Target,
+  Eye,
   SunDim,
-  Compass,
   Palette,
-  ShieldAlert
+  ShieldAlert,
+  Ruler
 } from 'lucide-react';
 import Button from '@/components/common/Button';
 import { CLINIC_INFO } from '@/data/siteData';
-import { CLINICAL_DISCLAIMER } from '@/lib/eye-test/constants';
 import {
-  interpretEyeResult,
-  interpretContrastResult,
-  interpretAstigmatismResult,
-  interpretColorVisionResult,
-  calculatePillarScores
+  CLINICAL_DISCLAIMER,
+  NEAR_VIEWING_DISTANCE_MM,
+  VIEWING_DISTANCE_OPTIONS,
+  formatDistanceLabel
+} from '@/lib/eye-test/constants';
+import {
+  BAND_FINE,
+  evaluateScreeningReport,
+  buildInternalStaffSummary
 } from '@/lib/eye-test/scoring';
 import EyeTestLeadForm from './EyeTestLeadForm';
 import { trackEvent } from '@/lib/gtag';
 
 /**
- * Smiling Eye Icon matching the clinical screening design:
- * Almond eye contour outline. Green smile if 12/12, Amber concerned pupil if <12/12.
+ * Eye Status Icon: smile when eye band is "Seems fine", concerned expression otherwise.
  */
-function SmilingEyeIcon({ score = 12, maxScore = 12, className = 'w-24 h-13' }) {
-  const isHealthy = score >= maxScore;
-  const pupilColor = isHealthy ? '#0EAE8A' : '#D97706';
+function EyeStatusIcon({ status = 'fine', className = 'w-20 h-11 sm:w-24 sm:h-13' }) {
+  const isFine = status === 'fine';
+  const irisFill =
+    status === 'fine'
+      ? '#D1FAE5'
+      : status === 'prompt'
+      ? '#FEE2E2'
+      : '#FEF3C7';
+  const strokeColor =
+    status === 'fine'
+      ? '#059669'
+      : status === 'prompt'
+      ? '#DC2626'
+      : '#D97706';
 
   return (
     <svg
@@ -45,25 +58,21 @@ function SmilingEyeIcon({ score = 12, maxScore = 12, className = 'w-24 h-13' }) 
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
-      {/* Outer Almond Eye Contour */}
       <path
         d="M 6 28 C 22 10, 78 10, 94 28 C 78 46, 22 46, 6 28 Z"
         stroke="#0A1E3F"
-        strokeWidth="3.5"
+        strokeWidth="3.2"
         strokeLinecap="round"
         strokeLinejoin="round"
         fill="#FFFFFF"
       />
-      {/* Pupil Circle */}
-      <circle cx="50" cy="28" r="16.5" fill={pupilColor} />
-      {/* Pupil Eyes */}
+      <circle cx="50" cy="28" r="16" fill={irisFill} stroke={strokeColor} strokeWidth="2.2" />
       <circle cx="44.5" cy="24" r="2.2" fill="#0A1E3F" />
       <circle cx="55.5" cy="24" r="2.2" fill="#0A1E3F" />
-      {/* Mouth Expression: Smile if 12, concerned/neutral if < 12 */}
-      {isHealthy ? (
+      {isFine ? (
         <path
-          d="M 43.5 30.5 C 45.5 36.5, 54.5 36.5, 56.5 30.5"
-          stroke="#0A1E3F"
+          d="M 43.5 30.5 C 45.5 36, 54.5 36, 56.5 30.5"
+          stroke={strokeColor}
           strokeWidth="2.4"
           strokeLinecap="round"
           fill="none"
@@ -71,7 +80,7 @@ function SmilingEyeIcon({ score = 12, maxScore = 12, className = 'w-24 h-13' }) 
       ) : (
         <path
           d="M 43.5 33.5 C 46.5 30.5, 53.5 30.5, 56.5 33.5"
-          stroke="#0A1E3F"
+          stroke={strokeColor}
           strokeWidth="2.4"
           strokeLinecap="round"
           fill="none"
@@ -82,48 +91,67 @@ function SmilingEyeIcon({ score = 12, maxScore = 12, className = 'w-24 h-13' }) 
 }
 
 export default function EyeTestCompletion({
+  isCalibrated = false,
+  pixelsPerMm,
+  viewingDistanceMm = NEAR_VIEWING_DISTANCE_MM,
   rightEyeResult = {},
   leftEyeResult = {},
   contrastResult = {},
-  astigmatismResult = {},
+  astigmatismRightResult = {},
+  astigmatismLeftResult = {},
   colorResult = {},
   leadData = null,
   onBookAppointment,
   onRetake,
+  onRetakeAtDistance,
   onClose
 }) {
   const [expandedPillar, setExpandedPillar] = useState(null);
   const [showCallbackForm, setShowCallbackForm] = useState(false);
 
-  const scores = calculatePillarScores({
+  const report = evaluateScreeningReport({
     rightEyeResult,
     leftEyeResult,
+    astigmatismRightResult,
+    astigmatismLeftResult,
     contrastResult,
-    astigmatismResult,
     colorResult
   });
 
-  const rightInterpretation = interpretEyeResult(rightEyeResult?.achievedAcuity);
-  const leftInterpretation = interpretEyeResult(leftEyeResult?.achievedAcuity);
-  const contrastInterp = interpretContrastResult(contrastResult?.contrastScore, contrastResult?.totalTrials);
-  const astigmatismInterp = interpretAstigmatismResult(astigmatismResult?.isUniform);
-  const colorInterp = interpretColorVisionResult(colorResult?.colorScore, colorResult?.totalPlates);
+  const distanceLabel = formatDistanceLabel(viewingDistanceMm);
+  const internalSummary = buildInternalStaffSummary({
+    isCalibrated,
+    viewingDistanceLabel: distanceLabel,
+    rightEyeResult,
+    leftEyeResult,
+    astigmatismRightResult,
+    astigmatismLeftResult,
+    contrastResult,
+    colorResult,
+    report
+  });
 
   const togglePillar = (id) => {
     setExpandedPillar((prev) => (prev === id ? null : id));
   };
 
+  const untestableCount =
+    rightEyeResult?.untestableLevels?.length ||
+    leftEyeResult?.untestableLevels?.length ||
+    0;
+  const fartherDistanceOptions = VIEWING_DISTANCE_OPTIONS.filter(
+    (opt) => opt.mm > viewingDistanceMm
+  );
+
   const whatsappMessage = encodeURIComponent(
-    scores.isHealthy
-      ? `Hello Nirvaya Eyecare Centre, I just completed your online eye test (Score: 12/12) and would like to schedule a routine consultation with Dr. Sandhya Gaur.`
-      : `Hello Nirvaya Eyecare Centre, my online vision screening indicated that my eyes need a check-up (Left: ${scores.leftScore}/12, Right: ${scores.rightScore}/12${scores.issueSummary ? ` - ${scores.issueSummary}` : ''}). I would like to book an appointment with Dr. Sandhya Gaur.`
+    `Hello Nirvaya Eyecare Centre, I completed your vision screening (${isCalibrated ? `calibrated at ${distanceLabel}` : 'uncalibrated'}). Summary — Right eye: ${report.rightEye.band}, Left eye: ${report.leftEye.band}, Contrast: ${report.contrast.band}, Colour (rough check): ${report.color.band}. I would like to consult Dr. Sandhya Gaur.`
   );
   const whatsappUrl = `https://wa.me/${CLINIC_INFO.whatsappRaw || '919425018200'}?text=${whatsappMessage}`;
 
   const handleBookClick = () => {
     trackEvent('eye_test_book_appointment_clicked', {
       event_category: 'Consultation',
-      event_label: 'Online Eye Test Completion'
+      event_label: 'Vision Screening Completion'
     });
     if (onBookAppointment) {
       onBookAppointment();
@@ -139,102 +167,123 @@ export default function EyeTestCompletion({
     });
   };
 
-  // Generate dynamic clinical banner text based on user's results
   const bannerDescription = (() => {
-    if (scores.isHealthy) {
-      return "You've done well. Schedule an in-person consultation at Nirvaya Eyecare for the most accurate in-clinic results.";
+    if (report.overallBand === BAND_FINE) {
+      if (report.hasDisplayLimit) {
+        return `You passed every check testable on this screen at ${distanceLabel}. Finer detail levels could not be shown cleanly on this display (below this display's crisp opening limit); retake at a farther distance below or visit Nirvaya Eyecare for an in-clinic check.`;
+      }
+      return 'Every check in this screening looks fine. Schedule a routine check-up with Nirvaya Eyecare whenever due.';
     }
-    if (scores.leftScore < 12 && scores.rightScore === 12) {
-      return `A variation was detected in your Left Eye (${scores.leftScore}/12). Please contact us or schedule a consultation with Dr. Sandhya Gaur at Nirvaya Eyecare Centre for a detailed in-person check-up.`;
-    }
-    if (scores.rightScore < 12 && scores.leftScore === 12) {
-      return `A variation was detected in your Right Eye (${scores.rightScore}/12). Please contact us or schedule a consultation with Dr. Sandhya Gaur at Nirvaya Eyecare Centre for a detailed in-person check-up.`;
-    }
-    return `Variations were detected in your vision screening${scores.issueSummary ? ` (${scores.issueSummary})` : ''}. Please contact our clinic or schedule a consultation with Dr. Sandhya Gaur at Nirvaya Eyecare Centre to evaluate your eye health.`;
+    return `Summary: ${report.flaggedSummary || report.overallBand}. Please schedule an in-clinic check-up with Dr. Sandhya Gaur at Nirvaya Eyecare Centre.`;
   })();
 
+  const bandPillClass = (status) => {
+    if (status === 'fine') {
+      return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+    }
+    if (status === 'prompt') {
+      return 'bg-rose-50 text-rose-800 border-rose-300 font-extrabold';
+    }
+    return 'bg-amber-50 text-amber-900 border-amber-300';
+  };
+
+  const overallBannerStyle =
+    report.overallStatus === 'fine'
+      ? {
+          box: 'bg-emerald-50/75 border-emerald-200 text-emerald-950',
+          iconWrap: 'bg-emerald-600 border-emerald-600 text-white',
+          title: 'text-emerald-950',
+          body: 'text-emerald-900'
+        }
+      : report.overallStatus === 'prompt'
+      ? {
+          box: 'bg-rose-50/80 border-rose-200 text-rose-950',
+          iconWrap: 'bg-rose-600 border-rose-600 text-white',
+          title: 'text-rose-950',
+          body: 'text-rose-900'
+        }
+      : {
+          box: 'bg-[#FDF9EE] border-[#DFBF64]/70 text-[#0A1E3F]',
+          iconWrap: 'bg-[#C59B27] border-[#C59B27] text-white',
+          title: 'text-[#0A1E3F]',
+          body: 'text-slate-700'
+        };
+
   return (
-    <div className="p-4 sm:p-7 max-w-xl mx-auto flex flex-col space-y-4 sm:space-y-5 animate-in fade-in zoom-in-95 duration-200">
-      {/* 1. Overall Eye Health Heading */}
+    <div className="p-4 sm:p-6 max-w-xl mx-auto flex flex-col space-y-4 bg-white text-slate-900">
+      {/* 1. Honest Title */}
       <div className="text-center space-y-1">
         <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#0A1E3F] tracking-tight">
-          Overall Eye Health
+          Your vision screening result
         </h3>
-        <p className="text-xs sm:text-sm text-slate-500 font-medium max-w-md mx-auto leading-relaxed">
-          Preliminary 4-Pillar Screening (Visual Acuity • Contrast Vision • Astigmatism • Visual Field)
+        <p className="text-xs sm:text-sm text-slate-600 font-medium max-w-md mx-auto leading-relaxed">
+          {distanceLabel} screen • Clarity, Astigmatism (each eye), Contrast &amp; Colour vision (rough check)
         </p>
       </div>
 
-      {/* 2. Smiling Eye Scores (Left Score & Right Score) */}
+      {/* Calibration Status Notice */}
+      {!isCalibrated && (
+        <div className="bg-amber-50 border border-amber-300 rounded-2xl p-3 text-left flex items-start gap-2.5">
+          <ShieldAlert className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+          <div className="text-xs text-amber-950 leading-snug">
+            <strong className="font-extrabold uppercase tracking-wide block mb-0.5 text-amber-900">
+              Uncalibrated / Not Reliable
+            </strong>
+            Card calibration was skipped, so symbol sizes were estimated and these screening bands are <strong>not reliable</strong>. Please retake with credit-card calibration.
+          </div>
+        </div>
+      )}
+
+      {/* 2. Independent Per-Eye Bands (Zero numbers, each eye evaluated strictly on its own tests) */}
       <div className="grid grid-cols-2 gap-4 sm:gap-10 max-w-sm mx-auto items-center justify-center pt-1 pb-1">
-        {/* Left Score */}
-        <div className="flex flex-col items-center">
-          <SmilingEyeIcon score={scores.leftScore} className="w-20 h-11 sm:w-24 sm:h-13" />
-          <span className="text-[11px] sm:text-xs font-extrabold tracking-wider uppercase text-[#0A1E3F] mt-2">
-            LEFT SCORE
+        <div className="flex flex-col items-center text-center">
+          <EyeStatusIcon status={report.leftEye.status} />
+          <span className="text-xs font-extrabold uppercase tracking-wider text-[#0A1E3F] mt-2">
+            Left eye
           </span>
-          <span className="text-lg sm:text-xl font-extrabold text-[#0A1E3F] tracking-tight">
-            ( {scores.leftScore} / 12 )
+          <span className={`mt-1 px-2.5 py-0.5 rounded-full border text-[11px] font-bold ${bandPillClass(report.leftEye.status)}`}>
+            {report.leftEye.band}
           </span>
-          {scores.leftScore < 12 && (
-            <span className="text-[10px] font-bold text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-300 mt-1">
-              Check-up Advised
-            </span>
-          )}
         </div>
 
-        {/* Right Score */}
-        <div className="flex flex-col items-center">
-          <SmilingEyeIcon score={scores.rightScore} className="w-20 h-11 sm:w-24 sm:h-13" />
-          <span className="text-[11px] sm:text-xs font-extrabold tracking-wider uppercase text-[#0A1E3F] mt-2">
-            RIGHT SCORE
+        <div className="flex flex-col items-center text-center">
+          <EyeStatusIcon status={report.rightEye.status} />
+          <span className="text-xs font-extrabold uppercase tracking-wider text-[#0A1E3F] mt-2">
+            Right eye
           </span>
-          <span className="text-lg sm:text-xl font-extrabold text-[#0A1E3F] tracking-tight">
-            ( {scores.rightScore} / 12 )
+          <span className={`mt-1 px-2.5 py-0.5 rounded-full border text-[11px] font-bold ${bandPillClass(report.rightEye.status)}`}>
+            {report.rightEye.band}
           </span>
-          {scores.rightScore < 12 && (
-            <span className="text-[10px] font-bold text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-300 mt-1">
-              Check-up Advised
-            </span>
-          )}
         </div>
       </div>
 
-      {/* 3. Health Status Banner (Green if 12/12, Amber Alert if variation detected) */}
-      <div
-        className={`text-white rounded-2xl sm:rounded-[22px] p-4 sm:p-5 flex items-start gap-3.5 shadow-sm text-left transition-colors ${
-          scores.isHealthy
-            ? 'bg-[#0EAE8A]'
-            : 'bg-gradient-to-r from-amber-600 to-amber-700 ring-2 ring-amber-400/40 shadow-md'
-        }`}
-      >
-        <div className="w-6 h-6 rounded-full border-2 border-white flex items-center justify-center shrink-0 mt-0.5">
-          {scores.isHealthy ? (
-            <Check className="w-3.5 h-3.5 text-white stroke-[3]" />
+      {/* 3. Overall Result Box */}
+      <div className={`${overallBannerStyle.box} border rounded-2xl p-4 sm:p-5 flex items-start gap-3 text-left shadow-2xs`}>
+        <div className={`w-6 h-6 rounded-full border flex items-center justify-center shrink-0 mt-0.5 ${overallBannerStyle.iconWrap}`}>
+          {report.overallStatus === 'fine' ? (
+            <Check className="w-3.5 h-3.5 stroke-[3]" />
           ) : (
-            <AlertCircle className="w-3.5 h-3.5 text-white stroke-[2.5]" />
+            <AlertCircle className="w-3.5 h-3.5 stroke-[2.5]" />
           )}
         </div>
         <div className="space-y-1">
-          <h4 className="font-bold text-base sm:text-lg text-white tracking-tight leading-snug">
-            {scores.isHealthy ? 'Your Eyesight is in Good Health.' : 'Your Eyes Need a Check-up'}
+          <h4 className={`font-bold text-base sm:text-lg tracking-tight leading-snug ${overallBannerStyle.title}`}>
+            {report.overallBand}
           </h4>
-          <p className="text-xs sm:text-sm text-white/95 leading-relaxed font-normal">
+          <p className={`text-xs sm:text-sm leading-relaxed font-normal ${overallBannerStyle.body}`}>
             {bannerDescription}
           </p>
         </div>
       </div>
 
-      {/* 4. Action Buttons: Book Consultation first, then Retake */}
+      {/* 4. Action Buttons */}
       <div className="space-y-2.5">
         <Button
           variant="gold"
           size="lg"
           onClick={handleBookClick}
           icon={Calendar}
-          className={`w-full font-bold text-sm sm:text-base py-3.5 sm:py-4 justify-center shadow-md hover:shadow-lg cursor-pointer ${
-            !scores.isHealthy ? 'ring-2 ring-[#C59B27] animate-pulse' : ''
-          }`}
+          className="w-full font-bold text-sm sm:text-base py-3.5 justify-center shadow-md cursor-pointer"
         >
           Book an Eye Consultation
         </Button>
@@ -242,256 +291,248 @@ export default function EyeTestCompletion({
         <button
           type="button"
           onClick={onRetake}
-          className="w-full py-3 px-4 rounded-xl sm:rounded-2xl border-2 border-[#0A1E3F] bg-white hover:bg-slate-50 text-[#0A1E3F] font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all active:scale-[0.99] cursor-pointer shadow-2xs"
+          className="w-full py-3 px-4 rounded-xl border-2 border-[#0A1E3F] bg-white hover:bg-[#F8FAFC] text-[#0A1E3F] font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
         >
-          <RotateCcw className="w-4 h-4 text-[#C59B27]" />
+          <RotateCcw className="w-4 h-4 text-[#0A1E3F]" />
           <span>Retake the test</span>
         </button>
+
+        {report.hasDisplayLimit && typeof onRetakeAtDistance === 'function' && fartherDistanceOptions.length > 0 && (
+          <div className="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span className="text-[11px] sm:text-xs font-semibold text-[#0A1E3F] flex items-center gap-1.5">
+              <Ruler className="w-3.5 h-3.5 text-[#C59B27] shrink-0" />
+              <span>Test finer detail beyond this screen&apos;s {distanceLabel} limit:</span>
+            </span>
+            <div className="flex items-center gap-1.5 shrink-0">
+              {fartherDistanceOptions.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => onRetakeAtDistance(opt.mm)}
+                  className="px-2.5 py-1.5 rounded-lg bg-[#0A1E3F] hover:bg-[#16325C] text-white font-bold text-[11px] transition-colors cursor-pointer"
+                >
+                  Retake at {opt.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
-      {/* 5. Detailed 4-Pillar Analysis Accordion */}
-      <div className="space-y-2.5 text-left pt-1">
-        <h4 className="text-[11px] sm:text-xs font-bold tracking-wider uppercase text-slate-500 px-1">
-          DETAILED 4-PILLAR ANALYSIS
+      {/* 5. Detailed Section Breakdown (Bands Only) */}
+      <div className="space-y-2 text-left pt-1">
+        <h4 className="text-[11px] font-bold tracking-wider uppercase text-slate-500 px-1">
+          SCREENING DETAILS (BANDS ONLY)
         </h4>
 
-        {/* Pillar 1: Visual Acuity */}
-        <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xs transition-all">
+        {/* Row 1: Right eye (Clarity + Astigmatism for Right eye only) */}
+        <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xs">
           <button
             type="button"
-            onClick={() => togglePillar('acuity')}
-            className="w-full p-3.5 sm:p-4 flex items-center justify-between hover:bg-slate-50/70 transition-colors text-left cursor-pointer"
+            onClick={() => togglePillar('right')}
+            className="w-full p-3.5 flex items-center justify-between hover:bg-[#F8FAFC] transition-colors text-left cursor-pointer"
           >
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-[#C59B27] shrink-0">
-                <Target className="w-5 h-5" />
+              <div className="w-8 h-8 rounded-lg bg-[#FDF9EE] border border-[#DFBF64]/50 flex items-center justify-center text-[#C59B27] shrink-0">
+                <Eye className="w-4 h-4" />
               </div>
               <div>
-                <span className="font-bold text-sm sm:text-base text-[#0A1E3F] block">
-                  Visual Acuity
-                </span>
+                <span className="font-bold text-sm text-[#0A1E3F] block">Right eye</span>
                 <span className="text-[11px] text-slate-500 hidden sm:inline">
-                  Snellen / Landolt C broken-ring resolution
+                  Clarity check &amp; astigmatism lines (right eye only)
                 </span>
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
-              <span
-                className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${
-                  scores.rightAcuityPts >= 3 && scores.leftAcuityPts >= 3
-                    ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
-                    : 'bg-amber-50 text-amber-800 border-amber-300'
-                }`}
-              >
-                {scores.rightAcuityPts >= 3 && scores.leftAcuityPts >= 3
-                  ? rightEyeResult?.achievedAcuity?.snellenUS || 'Normal'
-                  : 'Check-up Advised'}
+            <div className="flex items-center gap-2 shrink-0">
+              <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${bandPillClass(report.rightEye.status)}`}>
+                {report.rightEye.band}
               </span>
-              {expandedPillar === 'acuity' ? (
-                <ChevronUp className="w-4 h-4 text-slate-400" />
+              {expandedPillar === 'right' ? (
+                <ChevronUp className="w-4 h-4 text-[#0A1E3F]" />
               ) : (
-                <ChevronDown className="w-4 h-4 text-slate-400" />
+                <ChevronDown className="w-4 h-4 text-slate-500" />
               )}
             </div>
           </button>
 
-          {expandedPillar === 'acuity' && (
-            <div className="px-4 pb-4 pt-1 border-t border-slate-100 bg-slate-50/50 space-y-2 text-xs text-slate-700 animate-in fade-in duration-150">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
-                <div className="bg-white p-2.5 rounded-xl border border-slate-200">
-                  <strong className="text-[#0A1E3F]">Right Eye:</strong> {rightEyeResult?.achievedAcuity?.snellenUS || 'Not Completed'}
-                  <p className="text-[11px] text-slate-600 mt-0.5">{rightInterpretation.title}</p>
-                </div>
-                <div className="bg-white p-2.5 rounded-xl border border-slate-200">
-                  <strong className="text-[#0A1E3F]">Left Eye:</strong> {leftEyeResult?.achievedAcuity?.snellenUS || 'Not Completed'}
-                  <p className="text-[11px] text-slate-600 mt-0.5">{leftInterpretation.title}</p>
-                </div>
-              </div>
-              <p className="text-[11px] text-slate-500 leading-relaxed pt-1">
-                Visual acuity measures resolving capacity under calibrated screen viewing distance.
-              </p>
+          {expandedPillar === 'right' && (
+            <div className="px-4 pb-3.5 pt-2 border-t border-slate-100 bg-[#F8FAFC] space-y-1 text-xs text-slate-800">
+              <p><strong className="text-[#0A1E3F]">Clarity:</strong> {report.rightEye.acuityDetail}</p>
+              <p><strong className="text-[#0A1E3F]">Astigmatism:</strong> {report.rightEye.astigmatismDetail}</p>
+              <p className="text-slate-600 text-[11px]">{report.rightEye.summary}</p>
             </div>
           )}
         </div>
 
-        {/* Pillar 2: Contrast Vision */}
-        <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xs transition-all">
+        {/* Row 2: Left eye (Clarity + Astigmatism for Left eye only) */}
+        <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xs">
           <button
             type="button"
-            onClick={() => togglePillar('contrast')}
-            className="w-full p-3.5 sm:p-4 flex items-center justify-between hover:bg-slate-50/70 transition-colors text-left cursor-pointer"
+            onClick={() => togglePillar('left')}
+            className="w-full p-3.5 flex items-center justify-between hover:bg-[#F8FAFC] transition-colors text-left cursor-pointer"
           >
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-[#C59B27] shrink-0">
-                <SunDim className="w-5 h-5" />
+              <div className="w-8 h-8 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-600 shrink-0">
+                <Eye className="w-4 h-4" />
               </div>
               <div>
-                <span className="font-bold text-sm sm:text-base text-[#0A1E3F] block">
-                  Contrast Vision
-                </span>
+                <span className="font-bold text-sm text-[#0A1E3F] block">Left eye</span>
                 <span className="text-[11px] text-slate-500 hidden sm:inline">
-                  Subtle gray gradation sensitivity
+                  Clarity check &amp; astigmatism lines (left eye only)
                 </span>
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
-              <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${contrastInterp.badgeColor}`}>
-                {contrastInterp.isNormal ? 'Normal' : 'Reduced'}
+            <div className="flex items-center gap-2 shrink-0">
+              <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${bandPillClass(report.leftEye.status)}`}>
+                {report.leftEye.band}
+              </span>
+              {expandedPillar === 'left' ? (
+                <ChevronUp className="w-4 h-4 text-[#0A1E3F]" />
+              ) : (
+                <ChevronDown className="w-4 h-4 text-slate-500" />
+              )}
+            </div>
+          </button>
+
+          {expandedPillar === 'left' && (
+            <div className="px-4 pb-3.5 pt-2 border-t border-slate-100 bg-[#F8FAFC] space-y-1 text-xs text-slate-800">
+              <p><strong className="text-[#0A1E3F]">Clarity:</strong> {report.leftEye.acuityDetail}</p>
+              <p><strong className="text-[#0A1E3F]">Astigmatism:</strong> {report.leftEye.astigmatismDetail}</p>
+              <p className="text-slate-600 text-[11px]">{report.leftEye.summary}</p>
+            </div>
+          )}
+        </div>
+
+        {/* Row 3: Contrast Vision (Both eyes) */}
+        <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xs">
+          <button
+            type="button"
+            onClick={() => togglePillar('contrast')}
+            className="w-full p-3.5 flex items-center justify-between hover:bg-[#F8FAFC] transition-colors text-left cursor-pointer"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 shrink-0">
+                <SunDim className="w-4 h-4" />
+              </div>
+              <div>
+                <span className="font-bold text-sm text-[#0A1E3F] block">Contrast vision</span>
+                <span className="text-[11px] text-slate-500 hidden sm:inline">
+                  Repeated gray gradation check (both eyes)
+                </span>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${bandPillClass(report.contrast.status)}`}>
+                {report.contrast.band}
               </span>
               {expandedPillar === 'contrast' ? (
-                <ChevronUp className="w-4 h-4 text-slate-400" />
+                <ChevronUp className="w-4 h-4 text-[#0A1E3F]" />
               ) : (
-                <ChevronDown className="w-4 h-4 text-slate-400" />
+                <ChevronDown className="w-4 h-4 text-slate-500" />
               )}
             </div>
           </button>
 
           {expandedPillar === 'contrast' && (
-            <div className="px-4 pb-4 pt-2 border-t border-slate-100 bg-slate-50/50 space-y-1.5 text-xs text-slate-700 animate-in fade-in duration-150">
-              <p className="text-[11px] text-slate-600 leading-relaxed">
-                {contrastInterp.summary}
-              </p>
+            <div className="px-4 pb-3.5 pt-2 border-t border-slate-100 bg-[#F8FAFC] text-[11px] text-slate-700 leading-relaxed">
+              {report.contrast.summary}
             </div>
           )}
         </div>
 
-        {/* Pillar 3: Astigmatism */}
-        <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xs transition-all">
+        {/* Row 4: Colour Vision (Rough Check) */}
+        <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xs">
           <button
             type="button"
-            onClick={() => togglePillar('astigmatism')}
-            className="w-full p-3.5 sm:p-4 flex items-center justify-between hover:bg-slate-50/70 transition-colors text-left cursor-pointer"
+            onClick={() => togglePillar('colour')}
+            className="w-full p-3.5 flex items-center justify-between hover:bg-[#F8FAFC] transition-colors text-left cursor-pointer"
           >
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-[#C59B27] shrink-0">
-                <Compass className="w-5 h-5" />
+              <div className="w-8 h-8 rounded-lg bg-violet-50 border border-violet-200 flex items-center justify-center text-violet-600 shrink-0">
+                <Palette className="w-4 h-4" />
               </div>
               <div>
-                <span className="font-bold text-sm sm:text-base text-[#0A1E3F] block">
-                  Astigmatism
-                </span>
+                <span className="font-bold text-sm text-[#0A1E3F] block">Colour vision (rough check)</span>
                 <span className="text-[11px] text-slate-500 hidden sm:inline">
-                  Radial fan dial meridian curvature
+                  3 colour vision plates (rough screen only)
                 </span>
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
-              <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${astigmatismInterp.badgeColor}`}>
-                {astigmatismInterp.isNormal ? 'Normal' : 'Possible'}
+            <div className="flex items-center gap-2 shrink-0">
+              <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${bandPillClass(report.color.status)}`}>
+                {report.color.band}
               </span>
-              {expandedPillar === 'astigmatism' ? (
-                <ChevronUp className="w-4 h-4 text-slate-400" />
+              {expandedPillar === 'colour' ? (
+                <ChevronUp className="w-4 h-4 text-[#0A1E3F]" />
               ) : (
-                <ChevronDown className="w-4 h-4 text-slate-400" />
+                <ChevronDown className="w-4 h-4 text-slate-500" />
               )}
             </div>
           </button>
 
-          {expandedPillar === 'astigmatism' && (
-            <div className="px-4 pb-4 pt-2 border-t border-slate-100 bg-slate-50/50 space-y-1.5 text-xs text-slate-700 animate-in fade-in duration-150">
-              <p className="text-[11px] text-slate-600 leading-relaxed">
-                {astigmatismInterp.summary}
-              </p>
+          {expandedPillar === 'colour' && (
+            <div className="px-4 pb-3.5 pt-2 border-t border-slate-100 bg-[#F8FAFC] text-[11px] text-slate-700 leading-relaxed">
+              {report.color.summary}
             </div>
           )}
         </div>
 
-        {/* Pillar 4: Visual Field / Color Vision */}
-        <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xs transition-all">
-          <button
-            type="button"
-            onClick={() => togglePillar('color')}
-            className="w-full p-3.5 sm:p-4 flex items-center justify-between hover:bg-slate-50/70 transition-colors text-left cursor-pointer"
-          >
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-[#C59B27] shrink-0">
-                <Palette className="w-5 h-5" />
-              </div>
-              <div>
-                <span className="font-bold text-sm sm:text-base text-[#0A1E3F] block">
-                  Visual Field & Color Vision
-                </span>
-                <span className="text-[11px] text-slate-500 hidden sm:inline">
-                  Pseudoisochromatic Ishihara discrimination
-                </span>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${colorInterp.badgeColor}`}>
-                {colorInterp.isNormal ? 'Normal' : 'Variance'}
-              </span>
-              {expandedPillar === 'color' ? (
-                <ChevronUp className="w-4 h-4 text-slate-400" />
-              ) : (
-                <ChevronDown className="w-4 h-4 text-slate-400" />
-              )}
-            </div>
-          </button>
-
-          {expandedPillar === 'color' && (
-            <div className="px-4 pb-4 pt-2 border-t border-slate-100 bg-slate-50/50 space-y-1.5 text-xs text-slate-700 animate-in fade-in duration-150">
-              <p className="text-[11px] text-slate-600 leading-relaxed">
-                {colorInterp.summary}
-              </p>
-            </div>
-          )}
-        </div>
+        {untestableCount > 0 && (
+          <p className="text-[11px] text-slate-500 px-1 pt-0.5">
+            Note: Finer print beyond this display&apos;s {distanceLabel} pixel limit was marked not testable on this screen and not counted as passed or failed.
+          </p>
+        )}
       </div>
 
-      {/* 6. Clinical Consultation CTAs */}
-      <div className="space-y-2.5 pt-2">
+      {/* 6. Consultation & Front Desk Contact */}
+      <div className="space-y-2.5 pt-1">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          {/* Primary CTA: Book Consultation */}
           <Button
             variant="gold"
             size="lg"
             onClick={handleBookClick}
             icon={Calendar}
-            className={`w-full font-bold text-xs sm:text-sm py-3 justify-center shadow-md hover:shadow-lg cursor-pointer ${
-              !scores.isHealthy ? 'ring-2 ring-[#C59B27] animate-pulse' : ''
-            }`}
+            className="w-full font-bold text-xs sm:text-sm py-3 justify-center shadow-md cursor-pointer"
           >
             Book an Eye Consultation
           </Button>
 
-          {/* Secondary CTA: WhatsApp */}
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleWhatsAppClick}
-            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-md transition-all active:scale-[0.98] cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 font-bold text-xs sm:text-sm transition-all cursor-pointer"
           >
-            <MessageCircle className="w-4 h-4" />
+            <MessageCircle className="w-4 h-4 text-emerald-600" />
             <span>Chat on WhatsApp</span>
           </a>
         </div>
 
-        {/* Direct phone contact */}
         <div className="text-center pt-0.5">
           <a
             href={`tel:${CLINIC_INFO.phoneRaw || '+917554928200'}`}
-            className="text-xs text-slate-500 hover:text-[#0A1E3F] inline-flex items-center gap-1.5 font-medium transition-colors"
+            className="text-xs text-[#0A1E3F] hover:text-[#C59B27] hover:underline inline-flex items-center gap-1.5 font-medium transition-colors"
           >
             <Phone className="w-3.5 h-3.5 text-[#C59B27]" />
-            <span>Or call us directly at <strong>{CLINIC_INFO.phone}</strong> (Ayodhya Bypass, Bhopal)</span>
+            <span>Call front desk: <strong>{CLINIC_INFO.phone}</strong> (Ayodhya Bypass, Bhopal)</span>
           </a>
         </div>
       </div>
 
-      {/* 7. Optional Callback Request Toggle */}
+      {/* 7. Optional Front-Desk Callback Toggle */}
       {!leadData?.saved && (
-        <div className="pt-2 border-t border-slate-100">
+        <div className="pt-2 border-t border-slate-200">
           <button
             type="button"
             onClick={() => setShowCallbackForm(!showCallbackForm)}
-            className="w-full flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-slate-100 text-xs font-bold text-[#0A1E3F] transition-colors cursor-pointer"
+            className="w-full flex items-center justify-between p-3 rounded-xl bg-[#F8FAFC] border border-slate-200 hover:border-[#DFBF64] text-xs font-bold text-[#0A1E3F] transition-colors cursor-pointer"
           >
-            <span>Need our clinical coordinator to call you back?</span>
+            <span>Need our front desk to call you back?</span>
             <span className="flex items-center gap-1 text-[#C59B27]">
               {showCallbackForm ? 'Hide Form' : 'Request Callback'}
               {showCallbackForm ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -502,11 +543,8 @@ export default function EyeTestCompletion({
             <div className="mt-3 text-left">
               <EyeTestLeadForm
                 screeningSummary={{
-                  rightEye: rightEyeResult?.achievedAcuity?.snellenUS || '20/20',
-                  leftEye: leftEyeResult?.achievedAcuity?.snellenUS || '20/20',
-                  contrast: contrastInterp.status,
-                  astigmatism: astigmatismInterp.status,
-                  colorVision: colorInterp.status
+                  overallBand: report.overallBand,
+                  internalSummary
                 }}
               />
             </div>
@@ -515,21 +553,20 @@ export default function EyeTestCompletion({
       )}
 
       {/* 8. Clinical Disclaimer Box */}
-      <div className="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-3 text-left flex items-start gap-2.5">
-        <ShieldAlert className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
-        <p className="text-[11px] text-amber-950 leading-relaxed">
-          <strong>Important Clinical Reminder:</strong> {CLINICAL_DISCLAIMER}
+      <div className="bg-[#FDF9EE] border border-[#DFBF64]/60 rounded-2xl p-3 text-left flex items-start gap-2.5">
+        <ShieldAlert className="w-4 h-4 text-[#C59B27] shrink-0 mt-0.5" />
+        <p className="text-[11px] text-[#0A1E3F] leading-relaxed">
+          <strong>Important Reminder:</strong> {CLINICAL_DISCLAIMER}
         </p>
       </div>
 
-      {/* 9. Close & Return Link */}
       <div className="text-center pt-0.5 pb-1">
         <button
           type="button"
           onClick={onClose}
-          className="text-xs text-slate-500 hover:text-[#0A1E3F] underline decoration-slate-300 hover:decoration-slate-600 cursor-pointer font-semibold"
+          className="text-xs text-[#0A1E3F] hover:text-[#C59B27] underline cursor-pointer font-semibold transition-colors"
         >
-          Close & Return to Nirvaya Eyecare Homepage
+          Close &amp; Return to Homepage
         </button>
       </div>
     </div>

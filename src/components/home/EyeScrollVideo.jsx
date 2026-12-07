@@ -689,19 +689,19 @@ export default function EyeScrollVideo({ onOpenPreBook }) {
                       <div className="space-y-0.5 pr-2">
                         <div className="flex items-center gap-2">
                           <span className="text-[10px] font-mono uppercase tracking-widest font-extrabold text-[#DFBF64]">
-                            {isHindi ? 'ऑनलाइन जांच' : 'Online Screening'}
+                            {isHindi ? 'निकट दृष्टि जांच' : 'Near Vision Check'}
                           </span>
                           <span className="text-white/40 text-[10px]">•</span>
                           <span className="text-slate-300 text-[10px]">
-                            {isHindi ? 'निःशुल्क 2-मिनट' : 'Free 2-Min'}
+                            {isHindi ? '40 सेमी स्क्रीन' : '40 cm Screen'}
                           </span>
                         </div>
                         <div className="text-base lg:text-lg font-extrabold text-white group-hover:text-[#DFBF64] transition-colors tracking-tight flex items-center gap-2">
-                          <span>{isHindi ? 'ऑनलाइन नेत्र जांच करें' : 'Test Your Eyes Online'}</span>
+                          <span>{isHindi ? 'निकट दृष्टि जांच शुरू करें' : 'Near Vision Check'}</span>
                           <ArrowRight className="w-4 h-4 text-[#DFBF64] group-hover:translate-x-1 transition-transform" />
                         </div>
                         <p className="text-[11px] text-slate-300 font-normal">
-                          {isHindi ? 'एक हाथ की दूरी से दृष्टि स्पष्टता जांचें' : 'Check clarity at one hand distance'}
+                          {isHindi ? 'क्रेडिट कार्ड से स्क्रीन कैलिब्रेशन के साथ 40 सेमी जांच' : 'Card-calibrated screening at 40 cm'}
                         </p>
                       </div>
                     </button>

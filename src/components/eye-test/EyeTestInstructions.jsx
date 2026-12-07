@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Sun, Hand, Navigation, ArrowRight, ArrowLeft, Sparkles } from 'lucide-react';
+import { Sun, Hand, Navigation, ArrowRight, ArrowLeft, Glasses } from 'lucide-react';
 import Button from '@/components/common/Button';
 
 export default function EyeTestInstructions({ onContinue, onBack }) {
@@ -9,51 +9,55 @@ export default function EyeTestInstructions({ onContinue, onBack }) {
     {
       icon: Sun,
       title: 'Comfortable Lighting',
-      desc: 'Sit in a well-lit room. Ensure there are no harsh direct reflections or glare on your display.'
+      desc: 'Sit in a well-lit room without harsh glare or reflections on your display.',
+      iconBg: 'bg-amber-50 border-amber-200 text-amber-600'
     },
     {
       icon: Hand,
-      title: 'Cover Without Pressure',
-      desc: 'Cup one palm gently over one eye without pressing against the eyelid, keeping both eyes relaxed.'
+      title: 'Test Each Eye Separately',
+      desc: 'Gently cover the other eye with your palm without pressing on the eyelid.',
+      iconBg: 'bg-sky-50 border-sky-200 text-sky-600'
     },
     {
       icon: Navigation,
-      title: 'Indicate Direction as "C" Shrinks',
-      desc: 'Notice the letter "C" will become smaller as you progress. Choose the direction the opening faces (Up, Down, Left, Right).'
+      title: 'Choose Direction or Skip',
+      desc: 'Select where the opening faces, or tap "Can\'t see it" rather than guessing.',
+      iconBg: 'bg-emerald-50 border-emerald-200 text-emerald-600'
     }
   ];
 
   return (
-    <div className="p-4 sm:p-5 max-w-2xl mx-auto flex flex-col space-y-3 sm:space-y-4 animate-in fade-in zoom-in-95 duration-200">
+    <div className="p-4 sm:p-5 max-w-2xl mx-auto flex flex-col space-y-3 bg-white text-slate-900">
       <div className="text-center space-y-1">
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#C59B27]/15 text-[#8C6D1F] border border-[#C59B27]/30">
-          <Sparkles className="w-3 h-3" />
-          <span>Screening Setup Guide</span>
-        </div>
         <h3 className="font-heading text-lg sm:text-xl font-bold text-[#0A1E3F]">
-          Instructions for Accurate Screening
+          Instructions Before Calibration
         </h3>
         <p className="text-xs text-slate-600 max-w-md mx-auto">
-          Follow these quick steps before we begin testing your visual acuity.
+          This is a screening tool, not a medical diagnosis.
         </p>
       </div>
 
-      {/* Prominent One Hand Distance Feature Callout */}
-      <div className="p-3 sm:p-4 rounded-2xl bg-gradient-to-r from-[#0A1E3F] via-[#16325C] to-[#0A1E3F] text-white border border-[#DFBF64]/40 shadow-md flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
-        <div className="w-11 h-11 rounded-xl bg-white/10 backdrop-blur-md border border-[#DFBF64]/40 flex items-center justify-center shrink-0 text-[#DFBF64]">
-          <Hand className="w-6 h-6 text-[#DFBF64]" />
+      {/* Navy Theme Distance Setup Card */}
+      <div className="p-3 sm:p-4 rounded-2xl bg-gradient-to-br from-[#0A1E3F] to-[#16325C] text-white border border-[#16325C] shadow-sm flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
+        <div className="w-10 h-10 rounded-xl bg-[#C59B27]/20 border border-[#DFBF64]/40 flex items-center justify-center shrink-0 text-[#DFBF64]">
+          <Hand className="w-5 h-5" />
         </div>
         <div className="space-y-0.5">
-          <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#C59B27]/30 text-[#DFBF64] border border-[#DFBF64]/40">
-            Mandatory Setup
-          </div>
           <h4 className="font-heading text-sm sm:text-base font-bold text-white">
-            Keep One Hand Distance (~40–50 cm) From Screen
+            Hold Your Screen at 40 cm (or Choose 1 m / 2 m Next)
           </h4>
-          <p className="text-[11px] text-slate-200 leading-snug">
-            Sit straight and stretch your hand toward your display. Maintain this arm&apos;s length distance throughout the test for accuracy.
+          <p className="text-xs text-slate-200 leading-snug">
+            Maintain a steady 40 cm (~16 inches) reading distance during the Near Vision Check so symbol sizes stay accurate.
           </p>
         </div>
+      </div>
+
+      {/* Glasses Instruction */}
+      <div className="bg-[#FDF9EE] border border-[#DFBF64]/60 rounded-xl p-3 text-xs text-[#0A1E3F] flex items-start gap-2.5">
+        <Glasses className="w-4 h-4 text-[#C59B27] shrink-0 mt-0.5" />
+        <span>
+          <strong>Reading / Phone Eyewear:</strong> Wear the glasses you normally use for reading or phone use. If you don&apos;t use any, test without glasses.
+        </span>
       </div>
 
       {/* 3 Instruction Cards Grid */}
@@ -63,10 +67,10 @@ export default function EyeTestInstructions({ onContinue, onBack }) {
           return (
             <div
               key={i}
-              className="bg-slate-50/90 border border-slate-200 rounded-xl p-3 flex flex-col items-start gap-1.5 hover:border-[#DFBF64]/60 transition-all"
+              className="bg-[#F8FAFC] border border-slate-200 rounded-xl p-3 flex flex-col items-start gap-1.5"
             >
-              <div className="w-8 h-8 rounded-lg bg-white border border-slate-200 shadow-2xs text-[#C59B27] flex items-center justify-center shrink-0">
-                <Icon className="w-4 h-4 text-[#0A1E3F]" />
+              <div className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 ${item.iconBg}`}>
+                <Icon className="w-4 h-4" />
               </div>
               <div className="space-y-0.5">
                 <h4 className="text-xs font-bold text-[#0A1E3F]">{item.title}</h4>
@@ -77,20 +81,12 @@ export default function EyeTestInstructions({ onContinue, onBack }) {
         })}
       </div>
 
-      {/* Helpful Hint */}
-      <div className="bg-sky-50/80 border border-sky-200/80 rounded-xl p-2.5 text-[11px] text-sky-950 flex items-center gap-2">
-        <span className="text-sm">💡</span>
-        <span>
-          <strong>Glasses / Lenses:</strong> If you wear distance spectacles or contact lenses for everyday vision, keep them on during this screening.
-        </span>
-      </div>
-
       {/* Navigation Buttons */}
-      <div className="pt-2 flex items-center justify-between gap-3 border-t border-slate-100">
+      <div className="pt-2 flex items-center justify-between gap-3 border-t border-slate-200">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0A1E3F] px-4 py-2 rounded-xl hover:bg-slate-100 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0A1E3F] px-4 py-2 rounded-xl hover:bg-slate-100 transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back</span>
@@ -104,7 +100,7 @@ export default function EyeTestInstructions({ onContinue, onBack }) {
           iconPosition="right"
           className="font-bold text-xs sm:text-sm shadow-md cursor-pointer"
         >
-          Start Vision Screening
+          Calibrate Screen Size
         </Button>
       </div>
     </div>

@@ -10,7 +10,7 @@ export default function EyeTestLeadForm({ screeningSummary }) {
     patientName: '',
     phone: '',
     preferredSlot: 'Flexible / As soon as possible',
-    consent: true
+    consent: false
   });
 
   const [loading, setLoading] = useState(false);
@@ -21,13 +21,11 @@ export default function EyeTestLeadForm({ screeningSummary }) {
     e.preventDefault();
     setErrorMsg('');
 
-    // Name validation
     if (!formData.patientName || formData.patientName.trim().length < 2) {
       setErrorMsg('Please enter your full name (minimum 2 characters).');
       return;
     }
 
-    // Phone validation (10 digits Indian format)
     const cleanPhone = formData.phone.replace(/\D/g, '');
     if (!cleanPhone || cleanPhone.length < 10) {
       setErrorMsg('Please enter a valid 10-digit mobile number.');
@@ -35,22 +33,26 @@ export default function EyeTestLeadForm({ screeningSummary }) {
     }
 
     if (!formData.consent) {
-      setErrorMsg('Please check the consent box to allow our medical coordinator to reach you.');
+      setErrorMsg('Please tick the DPDP consent box to send your callback request to the front desk.');
       return;
     }
 
     setLoading(true);
+    const consentTimestamp = new Date().toISOString();
 
     try {
       const payload = {
         patientName: formData.patientName.trim(),
         phone: cleanPhone,
         preferredSlot: formData.preferredSlot,
-        preferredDate: new Date().toISOString().split('T')[0],
-        specialty: 'Online Vision Screening Follow-up',
+        preferredDate: consentTimestamp.split('T')[0],
+        specialty: 'Vision Screening — Front Desk Follow-up',
         source: 'online_eye_test',
         status: 'new',
-        reason: 'Requested callback after completing the online vision screening.'
+        reason:
+          screeningSummary?.internalSummary ||
+          `Requested front-desk callback after vision screening (${screeningSummary?.overallBand || 'Reviewed'})`,
+        internalNotes: `DPDP Consent Granted (${consentTimestamp}) | Routed to Front Desk`
       };
 
       const res = await fetch('/api/appointments', {
@@ -68,7 +70,7 @@ export default function EyeTestLeadForm({ screeningSummary }) {
       setSuccessData(data.appointment);
       trackEvent('eye_test_callback_requested', {
         event_category: 'Lead Generation',
-        event_label: 'Online Eye Test Callback'
+        event_label: 'Front Desk Callback'
       });
     } catch (err) {
       setErrorMsg(err.message || 'Something went wrong. Please try again or call us directly.');
@@ -79,20 +81,20 @@ export default function EyeTestLeadForm({ screeningSummary }) {
 
   if (successData) {
     return (
-      <div className="bg-emerald-50 border border-emerald-200/90 rounded-2xl p-5 text-center space-y-3 animate-in fade-in zoom-in-95 duration-200">
-        <div className="w-12 h-12 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
+      <div className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5 text-center space-y-3 text-slate-900">
+        <div className="w-11 h-11 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
           <CheckCircle2 className="w-6 h-6" />
         </div>
         <div className="space-y-1">
           <h4 className="font-heading text-base font-bold text-emerald-950">
-            Callback Request Received!
+            Sent to Front Desk
           </h4>
-          <p className="text-xs text-emerald-800 leading-relaxed max-w-md mx-auto">
-            Thank you, <strong>{successData.patientName}</strong>. Our clinical coordination desk has received your request. We will reach you shortly at <strong>+91 {successData.phone}</strong>.
+          <p className="text-xs text-slate-700 leading-relaxed max-w-md mx-auto">
+            Thank you, <strong className="text-[#0A1E3F]">{successData.patientName}</strong>. Our front-desk coordination team has received your request and will call you at <strong className="text-[#0A1E3F]">+91 {successData.phone}</strong>.
           </p>
         </div>
-        <div className="inline-flex items-center gap-2 px-3 py-1 bg-white rounded-lg border border-emerald-300 text-xs font-mono font-bold text-emerald-900">
-          <span>Enquiry Ref:</span>
+        <div className="inline-flex items-center gap-2 px-3 py-1 bg-white rounded-lg border border-emerald-200 text-xs font-mono font-bold text-[#0A1E3F]">
+          <span>Ref:</span>
           <span>{successData.bookingRef}</span>
         </div>
       </div>
@@ -100,28 +102,27 @@ export default function EyeTestLeadForm({ screeningSummary }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-slate-50 border border-slate-200/90 rounded-2xl p-5 space-y-3.5 text-left">
+    <form onSubmit={handleSubmit} className="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-5 space-y-3.5 text-left text-slate-900">
       <div className="space-y-0.5">
         <h4 className="text-sm font-bold text-[#0A1E3F] flex items-center gap-1.5">
           <Phone className="w-4 h-4 text-[#C59B27]" />
-          <span>Request a Callback from Nirvaya Eyecare</span>
+          <span>Request a Front-Desk Callback</span>
         </h4>
-        <p className="text-xs text-slate-500">
-          Have questions regarding your vision or doctor availability? Leave your contact details below.
+        <p className="text-xs text-slate-600">
+          Leave your details to send your request to our front desk team.
         </p>
       </div>
 
       {errorMsg && (
-        <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-800 flex items-center gap-2">
+        <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-800 flex items-center gap-2 font-semibold">
           <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
           <span>{errorMsg}</span>
         </div>
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        {/* Full Name */}
         <div className="space-y-1">
-          <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block">
+          <label className="text-[11px] font-bold text-[#0A1E3F] uppercase tracking-wider block">
             Full Name *
           </label>
           <div className="relative">
@@ -132,14 +133,13 @@ export default function EyeTestLeadForm({ screeningSummary }) {
               placeholder="e.g. Rajesh Kumar"
               value={formData.patientName}
               onChange={(e) => setFormData({ ...formData, patientName: e.target.value })}
-              className="w-full bg-white border border-slate-300 rounded-xl pl-9 pr-3 py-2 text-xs text-[#0A1E3F] focus:outline-none focus:ring-2 focus:ring-[#C59B27] placeholder:text-slate-400"
+              className="w-full bg-white border border-slate-300 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#C59B27] focus:ring-1 focus:ring-[#C59B27] placeholder:text-slate-400"
             />
           </div>
         </div>
 
-        {/* Mobile Number */}
         <div className="space-y-1">
-          <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block">
+          <label className="text-[11px] font-bold text-[#0A1E3F] uppercase tracking-wider block">
             Mobile Number *
           </label>
           <div className="relative">
@@ -151,15 +151,14 @@ export default function EyeTestLeadForm({ screeningSummary }) {
               placeholder="10-digit mobile number"
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-              className="w-full bg-white border border-slate-300 rounded-xl pl-9 pr-3 py-2 text-xs text-[#0A1E3F] focus:outline-none focus:ring-2 focus:ring-[#C59B27] placeholder:text-slate-400"
+              className="w-full bg-white border border-slate-300 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#C59B27] focus:ring-1 focus:ring-[#C59B27] placeholder:text-slate-400"
             />
           </div>
         </div>
       </div>
 
-      {/* Preferred Time Slot */}
       <div className="space-y-1">
-        <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block">
+        <label className="text-[11px] font-bold text-[#0A1E3F] uppercase tracking-wider block">
           Preferred Call Time
         </label>
         <div className="relative">
@@ -167,7 +166,7 @@ export default function EyeTestLeadForm({ screeningSummary }) {
           <select
             value={formData.preferredSlot}
             onChange={(e) => setFormData({ ...formData, preferredSlot: e.target.value })}
-            className="w-full bg-white border border-slate-300 rounded-xl pl-9 pr-3 py-2 text-xs text-[#0A1E3F] focus:outline-none focus:ring-2 focus:ring-[#C59B27] cursor-pointer"
+            className="w-full bg-white border border-slate-300 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#C59B27] focus:ring-1 focus:ring-[#C59B27] cursor-pointer"
           >
             <option value="Flexible / As soon as possible">Flexible / As soon as possible</option>
             <option value="Morning (10:00 AM – 1:00 PM)">Morning (10:00 AM – 1:00 PM)</option>
@@ -177,18 +176,18 @@ export default function EyeTestLeadForm({ screeningSummary }) {
         </div>
       </div>
 
-      {/* Consent Checkbox */}
-      <label className="flex items-start gap-2 text-[11px] text-slate-600 cursor-pointer pt-0.5">
+      <label className="flex items-start gap-2 text-[11px] text-slate-700 cursor-pointer pt-0.5">
         <input
           type="checkbox"
           checked={formData.consent}
           onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
-          className="mt-0.5 rounded text-[#C59B27] focus:ring-[#C59B27] accent-[#C59B27]"
+          className="mt-0.5 accent-[#0A1E3F] shrink-0 cursor-pointer"
         />
-        <span>I consent to be contacted by Nirvaya Eyecare Centre regarding this enquiry.</span>
+        <span>
+          <strong className="text-[#0A1E3F]">DPDP Consent:</strong> I consent to Nirvaya Eyecare Centre storing my contact details and routing this screening enquiry to its front desk.
+        </span>
       </label>
 
-      {/* Submit Button */}
       <div className="pt-1">
         <Button
           type="submit"
@@ -200,10 +199,10 @@ export default function EyeTestLeadForm({ screeningSummary }) {
           {loading ? (
             <span className="inline-flex items-center gap-2">
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
-              Submitting...
+              Sending to Front Desk...
             </span>
           ) : (
-            'Request Free Callback'
+            'Send Callback Request to Front Desk'
           )}
         </Button>
       </div>

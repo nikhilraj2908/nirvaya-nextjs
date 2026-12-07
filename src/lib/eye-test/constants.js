@@ -1,41 +1,43 @@
 /**
  * Nirvaya Eyecare Centre — Online Vision Screening Constants & Protocol Definitions
- * Based on clinical Landolt C (ISO 8596 / EN ISO 8596 standard broken ring optotype).
- * 
+ * Based on ISO 8596 Landolt C optotype angular sizing and Indian 6/6 acuity equivalents.
+ *
  * IMPORTANT MEDICAL DISCLAIMER:
- * This is a preliminary computer-based vision screening tool for informational
- * and patient engagement purposes only. It is NOT a substitute for a comprehensive
- * ophthalmic evaluation performed by a qualified eye specialist.
+ * This is a screening tool, not a medical diagnosis.
  */
 
 export const EYE_TEST_STEPS = {
   WELCOME: 0,
   INSTRUCTIONS: 1,
-  PREPARE_RIGHT: 2,
-  TEST_RIGHT: 3,
-  PREPARE_LEFT: 4,
-  TEST_LEFT: 5,
-  CONTRAST_TEST: 6,
-  ASTIGMATISM_INTRO: 7,
-  ASTIGMATISM_TEST: 8,
-  COLOR_BLINDNESS_TEST: 9,
-  OPTIONAL_LEAD: 10,
-  COMPLETION: 11
+  CALIBRATION: 2,
+  PREPARE_RIGHT: 3,
+  TEST_RIGHT: 4,
+  PREPARE_LEFT: 5,
+  TEST_LEFT: 6,
+  CONTRAST_TEST: 7,
+  ASTIGMATISM_INTRO: 8,
+  ASTIGMATISM_RIGHT: 9,
+  ASTIGMATISM_LEFT: 10,
+  COLOR_BLINDNESS_TEST: 11,
+  OPTIONAL_LEAD: 12,
+  COMPLETION: 13
 };
 
 export const STEP_NAMES = [
   'Welcome',
   'Instructions',
-  'Right Eye Setup',
-  'Right Eye Acuity',
-  'Left Eye Setup',
-  'Left Eye Acuity',
-  'Contrast Vision',
-  'Astigmatism Guide',
-  'Astigmatism Test',
-  'Color Blindness',
-  'Patient Details',
-  'Results & Consultation'
+  'Calibration',
+  'Right eye setup',
+  'Right eye clarity',
+  'Left eye setup',
+  'Left eye clarity',
+  'Contrast check',
+  'Astigmatism guide',
+  'Right eye astigmatism',
+  'Left eye astigmatism',
+  'Colour vision',
+  'Save & consent',
+  'Result'
 ];
 
 export const DIRECTIONS = {
@@ -52,230 +54,153 @@ export const DIRECTION_CONFIG = {
   LEFT: { label: 'Left', degree: 180, arrow: '←', key: 'ArrowLeft' }
 };
 
-// Standard Credit Card / Driving License physical dimension (ISO/IEC 7810 ID-1)
+// Standard Credit Card physical dimension (ISO/IEC 7810 ID-1)
 export const PHYSICAL_CARD_MM = {
   width: 85.60,
   height: 53.98,
-  aspectRatio: 85.60 / 53.98 // ~1.5858
+  aspectRatio: 85.60 / 53.98
 };
 
-// Recommended ergonomic viewing distances in millimeters
+// Default 40 cm near viewing distance, with extended distance options for finer levels
+export const NEAR_VIEWING_DISTANCE_MM = 400;
+
+export const VIEWING_DISTANCE_OPTIONS = [
+  { id: '40cm', mm: 400, label: '40 cm', note: 'Near check' },
+  { id: '1m', mm: 1000, label: '1 m', note: 'Finer levels' },
+  { id: '1.5m', mm: 1500, label: '1.5 m', note: 'Detailed range' },
+  { id: '2m', mm: 2000, label: '2 m', note: 'Finest levels' }
+];
+
+export function formatDistanceLabel(distanceMm = NEAR_VIEWING_DISTANCE_MM) {
+  if (distanceMm >= 1000) {
+    const meters = distanceMm / 1000;
+    return `${Number.isInteger(meters) ? meters : meters.toFixed(1)} m`;
+  }
+  return `${Math.round(distanceMm / 10)} cm`;
+}
+
 export const VIEWING_DISTANCES_MM = {
-  mobile: 400,    // 40 cm (comfortable mobile reading distance)
-  tablet: 500,    // 50 cm
-  desktop: 650    // 65 cm (typical desktop monitor distance)
+  mobile: NEAR_VIEWING_DISTANCE_MM,
+  tablet: NEAR_VIEWING_DISTANCE_MM,
+  desktop: NEAR_VIEWING_DISTANCE_MM
 };
 
-// Clinical screening levels (Landolt C / Snellen equivalents)
-// Optotype height formula: H = 2 * Distance * tan(arcminutes / 120)
-// At 20/20, full letter subtends 5 arcminutes; each gap/stroke subtends 1 arcminute.
+// Clinical Landolt C levels in Indian 6/6 notation (angular equivalent 20/N mapped via denominator N)
+// Includes fine LogMAR steps (6/90..6/38..6/4) so letter C decreases gradually across screens at 40 cm+.
+// Total C height (mm) = d * tan((N / 20) * 5 arcminutes), opening = 1/5 height.
 export const ACUITY_LEVELS = [
-  {
-    level: 1,
-    id: '20/100',
-    snellenUS: '20/100',
-    snellenMetric: '6/30',
-    arcMinutes: 25.0,
-    desktopPx: 26,
-    mobilePx: 20,
-    label: 'Level 1: 20/100',
-    description: 'Preliminary baseline'
-  },
-  {
-    level: 2,
-    id: '20/60',
-    snellenUS: '20/60',
-    snellenMetric: '6/18',
-    arcMinutes: 15.0,
-    desktopPx: 19,
-    mobilePx: 15,
-    label: 'Level 2: 20/60',
-    description: 'Intermediate vision baseline'
-  },
-  {
-    level: 3,
-    id: '20/40',
-    snellenUS: '20/40',
-    snellenMetric: '6/12',
-    arcMinutes: 10.0,
-    desktopPx: 14,
-    mobilePx: 11,
-    label: 'Level 3: 20/40',
-    description: 'Standard motor driving acuity threshold'
-  },
-  {
-    level: 4,
-    id: '20/30',
-    snellenUS: '20/30',
-    snellenMetric: '6/9',
-    arcMinutes: 7.5,
-    desktopPx: 10,
-    mobilePx: 8,
-    label: 'Level 4: 20/30',
-    description: 'Sharp functional vision'
-  },
-  {
-    level: 5,
-    id: '20/20',
-    snellenUS: '20/20',
-    snellenMetric: '6/6',
-    arcMinutes: 5.0,
-    desktopPx: 7,
-    mobilePx: 5.5,
-    label: 'Level 5: 20/20 (Smallest)',
-    description: 'Standard normal visual acuity'
-  }
+  { level: 1, id: '6/90', denominator: 300, snellenMetric: '6/90', arcMinutes: 75.0, tier: 'coarse' },
+  { level: 2, id: '6/75', denominator: 250, snellenMetric: '6/75', arcMinutes: 62.5, tier: 'coarse' },
+  { level: 3, id: '6/60', denominator: 200, snellenMetric: '6/60', arcMinutes: 50.0, tier: 'coarse' },
+  { level: 4, id: '6/48', denominator: 160, snellenMetric: '6/48', arcMinutes: 40.0, tier: 'coarse' },
+  { level: 5, id: '6/38', denominator: 125, snellenMetric: '6/38', arcMinutes: 31.25, tier: 'coarse' },
+  { level: 6, id: '6/30', denominator: 100, snellenMetric: '6/30', arcMinutes: 25.0, tier: 'moderate' },
+  { level: 7, id: '6/21', denominator: 70, snellenMetric: '6/21', arcMinutes: 17.5, tier: 'moderate' },
+  { level: 8, id: '6/15', denominator: 50, snellenMetric: '6/15', arcMinutes: 12.5, tier: 'moderate' },
+  { level: 9, id: '6/12', denominator: 40, snellenMetric: '6/12', arcMinutes: 10.0, tier: 'moderate' },
+  { level: 10, id: '6/9', denominator: 30, snellenMetric: '6/9', arcMinutes: 7.5, tier: 'standard' },
+  { level: 11, id: '6/7.5', denominator: 25, snellenMetric: '6/7.5', arcMinutes: 6.25, tier: 'standard' },
+  { level: 12, id: '6/6', denominator: 20, snellenMetric: '6/6', arcMinutes: 5.0, tier: 'standard' },
+  { level: 13, id: '6/5', denominator: 16, snellenMetric: '6/5', arcMinutes: 4.0, tier: 'fine' },
+  { level: 14, id: '6/4', denominator: 12.5, snellenMetric: '6/4', arcMinutes: 3.125, tier: 'fine' }
 ];
 
-export const TRIALS_PER_LEVEL = 3;
-export const PASS_THRESHOLD = 2; // At least 2 correct out of 3 to advance
+export const TRIALS_PER_LEVEL = 5;
+export const PASS_THRESHOLD = 4; // At least 4 correct out of 5 to pass a level
+export const CANT_SEE_CHOICE = 'CANT_SEE';
 
-// Stepped contrast levels for Contrast Vision Test (5 progressive opacity steps)
+// Contrast check: 3 Landolt C trials per contrast level (>= 2/3 passes level; reduces guessing to ~15%)
+export const CONTRAST_TRIALS_PER_LEVEL = 3;
+export const CONTRAST_PASS_THRESHOLD = 2;
+
 export const CONTRAST_LEVELS = [
-  {
-    step: 1,
-    contrastPct: '100%',
-    color: '#0A1E3F',
-    label: 'High Contrast (100%)',
-    desktopPx: 22,
-    mobilePx: 18
-  },
-  {
-    step: 2,
-    contrastPct: '50%',
-    color: '#475569',
-    label: 'Medium-High (50%)',
-    desktopPx: 21,
-    mobilePx: 17
-  },
-  {
-    step: 3,
-    contrastPct: '25%',
-    color: '#64748B',
-    label: 'Medium Contrast (25%)',
-    desktopPx: 20,
-    mobilePx: 16
-  },
-  {
-    step: 4,
-    contrastPct: '12%',
-    color: '#94A3B8',
-    label: 'Low Contrast (12%)',
-    desktopPx: 18,
-    mobilePx: 15
-  },
-  {
-    step: 5,
-    contrastPct: '5%',
-    color: '#CBD5E1',
-    label: 'Faint Contrast (5%)',
-    desktopPx: 17,
-    mobilePx: 14
-  }
+  { step: 1, contrastPct: '100%', color: '#000000', label: 'High contrast' },
+  { step: 2, contrastPct: '50%', color: '#475569', label: 'Medium-high contrast' },
+  { step: 3, contrastPct: '25%', color: '#64748B', label: 'Medium contrast' },
+  { step: 4, contrastPct: '12%', color: '#94A3B8', label: 'Low contrast' },
+  { step: 5, contrastPct: '5%', color: '#CBD5E1', label: 'Very faint contrast' }
 ];
 
-// Rich pool of Ishihara-style pseudoisochromatic color plates with diverse numbers and palettes
+// Intro demo plate ("12") always shown first so user understands the task
+export const DEMO_COLOR_PLATE = {
+  id: 'plate-12-demo',
+  isDemo: true,
+  number: '12',
+  correctAnswer: '12',
+  options: ['12', '72', '21', 'Nothing'],
+  targetColors: ['#E06A4B', '#EA7D5F'],
+  bgColors: ['#5E8B63', '#6D9A72', '#4F7A54']
+};
+
+// Isoluminant pseudoisochromatic screening plates (matched luminance between foreground red/orange & background green)
 export const COLOR_PLATE_POOL = [
-  {
-    id: 'plate-12',
-    number: '12',
-    correctAnswer: '12',
-    options: ['12', '72', '21', 'Nothing'],
-    targetColors: ['#E76F51', '#F4A261'],
-    bgColors: ['#588157', '#83A598', '#6A994E'],
-    title: 'Plate 1: Introductory Screening'
-  },
   {
     id: 'plate-74',
     number: '74',
     correctAnswer: '74',
     options: ['74', '21', '71', 'Nothing'],
-    targetColors: ['#2A9D8F', '#48CAE4'],
-    bgColors: ['#E07A5F', '#D4A373', '#F28482'],
-    title: 'Plate 2: Red-Green Perception'
+    targetColors: ['#B86B58', '#C67A67', '#A95D4B'],
+    bgColors: ['#6F8757', '#7D9564', '#61794A']
   },
   {
     id: 'plate-29',
     number: '29',
     correctAnswer: '29',
     options: ['29', '70', '26', 'Nothing'],
-    targetColors: ['#E76F51', '#F28482'],
-    bgColors: ['#606C38', '#84A98C', '#588157'],
-    title: 'Plate 3: Red-Green Sensitivity'
+    targetColors: ['#C0685A', '#CC7668', '#B15B4D'],
+    bgColors: ['#6A895C', '#78976A', '#5D7B50']
   },
   {
     id: 'plate-57',
     number: '57',
     correctAnswer: '57',
     options: ['57', '35', '51', 'Nothing'],
-    targetColors: ['#D97706', '#F59E0B'],
-    bgColors: ['#0D9488', '#14B8A6', '#2DD4BF'],
-    title: 'Plate 4: Chromatic Discrimination'
+    targetColors: ['#BE6E4E', '#CA7C5C', '#AF6041'],
+    bgColors: ['#6A8A58', '#789866', '#5D7C4C']
   },
   {
     id: 'plate-8',
     number: '8',
     correctAnswer: '8',
     options: ['8', '3', '6', 'Nothing'],
-    targetColors: ['#C0392B', '#E67E22'],
-    bgColors: ['#27AE60', '#2ECC71', '#1ABC9C'],
-    title: 'Plate 5: Numeral Discrimination'
+    targetColors: ['#B96C5E', '#C77B6D', '#AA5E50'],
+    bgColors: ['#6B895B', '#7A986A', '#5E7B4E']
   },
   {
     id: 'plate-15',
     number: '15',
     correctAnswer: '15',
     options: ['15', '17', '13', 'Nothing'],
-    targetColors: ['#E76F51', '#EE6C4D'],
-    bgColors: ['#52796F', '#84A98C', '#354F52'],
-    title: 'Plate 6: Hue Contrast'
+    targetColors: ['#C26D52', '#CE7B60', '#B35F45'],
+    bgColors: ['#6C8858', '#7A9666', '#5F7A4C']
   },
   {
     id: 'plate-45',
     number: '45',
     correctAnswer: '45',
     options: ['45', '42', '15', 'Nothing'],
-    targetColors: ['#E67E22', '#F39C12'],
-    bgColors: ['#16A085', '#1ABC9C', '#27AE60'],
-    title: 'Plate 7: Color Discrimination'
-  },
-  {
-    id: 'plate-26',
-    number: '26',
-    correctAnswer: '26',
-    options: ['26', '6', '2', 'Nothing'],
-    targetColors: ['#B91C1C', '#DC2626'],
-    bgColors: ['#4D7C0F', '#65A30D', '#84CC16'],
-    title: 'Plate 8: Protan & Deutan Check'
+    targetColors: ['#B76F58', '#C57D66', '#A8614A'],
+    bgColors: ['#688B5D', '#76996B', '#5B7D50']
   },
   {
     id: 'plate-16',
     number: '16',
     correctAnswer: '16',
     options: ['16', '18', '76', 'Nothing'],
-    targetColors: ['#EA580C', '#F97316'],
-    bgColors: ['#15803D', '#22C55E', '#4ADE80'],
-    title: 'Plate 9: Peripheral Color Sensitivity'
-  },
-  {
-    id: 'plate-6',
-    number: '6',
-    correctAnswer: '6',
-    options: ['6', '5', '8', 'Nothing'],
-    targetColors: ['#DC2626', '#F87171'],
-    bgColors: ['#0F766E', '#14B8A6', '#2DD4BF'],
-    title: 'Plate 10: High Sensitivity Check'
+    targetColors: ['#BD6A55', '#C97863', '#AE5C48'],
+    bgColors: ['#6E8755', '#7C9563', '#617948']
   }
 ];
 
-// Helper to pick randomized distinct plates per screening session
+/**
+ * Picks 3 colour vision plates: Plate 1 is always the "12" demo plate,
+ * followed by 2 randomized isoluminant screening plates (rough check).
+ */
 export function getRandomColorPlates(count = 3) {
   const shuffled = [...COLOR_PLATE_POOL].sort(() => 0.5 - Math.random());
-  return shuffled.slice(0, Math.min(count, shuffled.length));
+  const screeningCount = Math.max(0, count - 1);
+  return [DEMO_COLOR_PLATE, ...shuffled.slice(0, screeningCount)];
 }
 
-// Default export for backwards compatibility
-export const COLOR_PLATES = COLOR_PLATE_POOL.slice(0, 3);
-
 export const CLINICAL_DISCLAIMER =
-  'This online vision screening provides a preliminary computer-assisted visual function check for informational purposes only. It is not a diagnostic medical device and cannot replace a comprehensive dilated eye examination by an eye specialist (ophthalmologist). Many serious conditions such as retinal detachment, glaucoma, diabetic retinopathy, and macular degeneration can develop without early visual symptoms.';
+  'This is a screening tool, not a medical diagnosis. It cannot replace a comprehensive eye examination by an eye specialist (ophthalmologist).';

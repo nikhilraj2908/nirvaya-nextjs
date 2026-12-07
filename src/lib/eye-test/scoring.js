@@ -1,224 +1,264 @@
 /**
- * Nirvaya Eyecare Centre — Vision Screening Interpretation & Summary
- * Formats clinical vision screening results for Acuity, Contrast, Astigmatism, and Color Vision.
+ * Nirvaya Eyecare Centre — Band-Based Vision Screening Interpretation
+ * Scores each eye independently on its own clarity and astigmatism checks.
+ * Displays plain qualitative bands only (no numeric fractions or point totals).
  */
 
-export function interpretEyeResult(achievedAcuity) {
-  if (!achievedAcuity) {
+export const BAND_FINE = 'Seems fine';
+export const BAND_SOON = 'Get an eye check soon';
+export const BAND_PROMPT = 'See a doctor promptly';
+
+/**
+ * Evaluate a single eye strictly on its own Visual Acuity + own Astigmatism check.
+ * Never subtracts binocular Contrast or Colour results from an individual eye.
+ */
+export function evaluateSingleEye({ acuityResult = {}, astigmatismResult = {} }) {
+  const acuity = acuityResult?.achievedAcuity;
+  const reachedDisplayLimit = Boolean(acuityResult?.reachedDisplayLimit && acuity);
+  const astigmatismEven = astigmatismResult?.isUniform !== false;
+
+  if (!acuity) {
     return {
-      grade: 'pending',
-      badgeColor: 'bg-slate-100 text-slate-700 border-slate-200',
-      title: 'Not Completed',
-      summary: 'Screening was not finalized for this eye.'
+      band: BAND_SOON,
+      status: 'pending',
+      reachedDisplayLimit: false,
+      summary: 'Screening for this eye was not completed.',
+      acuityDetail: 'Not completed',
+      astigmatismDetail:
+        astigmatismResult?.isUniform === true
+          ? 'Lines look even'
+          : astigmatismResult?.isUniform === false
+          ? 'Some lines look darker'
+          : 'Not checked'
     };
   }
 
-  const id = achievedAcuity.id;
+  const denominator = acuity.denominator; // e.g., 200 (6/60) .. 20 (6/6) .. 12.5 (6/4), or null (< 6/60)
 
-  if (id === '20/20') {
-    return {
-      grade: 'excellent',
-      badgeColor: 'bg-emerald-50 text-emerald-800 border-emerald-300',
-      title: 'Normal Visual Acuity (20/20)',
-      summary: 'Preliminary screening indicates sharp resolution under current test conditions. Regular comprehensive check-ups are still advised for retina and eye pressure health.'
-    };
+  let acuityStatus = 'fine';
+  if (!reachedDisplayLimit) {
+    if (denominator === null || denominator >= 200) {
+      acuityStatus = 'prompt';
+    } else if (denominator > 30) {
+      acuityStatus = 'soon';
+    }
   }
 
-  if (id === '20/30') {
-    return {
-      grade: 'good',
-      badgeColor: 'bg-sky-50 text-sky-800 border-sky-300',
-      title: 'Good Functional Acuity (20/30)',
-      summary: 'Fine resolution is good. A clinical consultation can assess whether minor refractive correction or optical optimization could enhance comfort and clarity.'
-    };
+  let overallBand = BAND_FINE;
+  let status = 'fine';
+
+  if (acuityStatus === 'prompt') {
+    overallBand = BAND_PROMPT;
+    status = 'prompt';
+  } else if (acuityStatus === 'soon' || !astigmatismEven) {
+    overallBand = BAND_SOON;
+    status = 'soon';
   }
 
-  if (id === '20/40') {
-    return {
-      grade: 'fair',
-      badgeColor: 'bg-amber-50 text-amber-900 border-amber-300',
-      title: 'Baseline Acuity (20/40)',
-      summary: 'Meets standard driving baseline, but demonstrates mild visual reduction. An evaluation with an ophthalmologist is recommended to check refractive status and ocular health.'
-    };
+  const astigmatismDetail = !astigmatismEven ? 'Some lines look darker' : 'Lines look even';
+
+  let acuityDetail = 'Cleared fine detail checks';
+  if (reachedDisplayLimit) {
+    acuityDetail = 'Cleared every detail level testable on this screen';
+  } else if (acuityStatus === 'prompt') {
+    acuityDetail = 'Significant blur noted on clarity check';
+  } else if (acuityStatus === 'soon') {
+    acuityDetail = 'Mild or moderate blur noted on clarity check';
   }
 
-  if (id === '20/60' || id === '20/100') {
-    return {
-      grade: 'reduced',
-      badgeColor: 'bg-orange-50 text-orange-900 border-orange-300',
-      title: `Reduced Acuity (${id})`,
-      summary: 'Noticeable reduction in clarity detected at standard screening distances. We strongly advise scheduling a comprehensive clinical evaluation at Nirvaya Eyecare.'
-    };
-  }
-
-  if (id === '< 20/100') {
-    return {
-      grade: 'severe',
-      badgeColor: 'bg-rose-50 text-rose-900 border-rose-300',
-      title: 'Severe Acuity Reduction (< 20/100)',
-      summary: 'Visual acuity was below standard preliminary baseline (< 20/100). An in-person ophthalmic evaluation with Dr. Sandhya Gaur is strongly advised.'
-    };
+  let summary = 'Clarity and astigmatism checks look consistent on this screen.';
+  if (reachedDisplayLimit && astigmatismEven) {
+    summary =
+      'Passed all clarity levels testable on this screen, and lines look even on the astigmatism dial.';
+  } else if (status === 'prompt') {
+    summary =
+      'Noticeable blur was seen during the clarity check. Please arrange an in-clinic eye examination promptly.';
+  } else if (status === 'soon') {
+    if (acuityStatus === 'soon' && !astigmatismEven) {
+      summary =
+        'Both mild clarity reduction and uneven astigmatism lines were noted. An eye check is advised.';
+    } else if (!astigmatismEven) {
+      summary =
+        'Some lines looked darker on the astigmatism dial for this eye. A refraction check is recommended.';
+    } else {
+      summary =
+        'Reduced near or screen clarity was noted for this eye. An eye check with updated glasses evaluation is advised.';
+    }
   }
 
   return {
-    grade: 'attention',
-    badgeColor: 'bg-rose-50 text-rose-900 border-rose-300',
-    title: 'Evaluation Recommended',
-    summary: 'Visual acuity was below standard preliminary thresholds. An in-person examination by our specialist ophthalmology team is recommended for detailed assessment.'
-  };
-}
-
-export function interpretContrastResult(score = 5, total = 5) {
-  const normalThreshold = Math.ceil(total * 0.7); // 4 out of 5
-  if (score >= normalThreshold) {
-    return {
-      status: 'Normal Contrast Vision',
-      badgeColor: 'bg-emerald-50 text-emerald-800 border-emerald-300',
-      isNormal: true,
-      summary: 'Your ability to distinguish subtle gray shades from background is healthy. This suggests clear optical media (cornea and crystalline lens).'
-    };
-  }
-  return {
-    status: score === 0 ? 'Severe Reduction in Contrast' : 'Mild Reduction in Contrast',
-    badgeColor: 'bg-amber-50 text-amber-900 border-amber-300',
-    isNormal: false,
-    summary: 'Subtle contrast reduction noted. Contrast sensitivity can vary due to dry eyes, screen fatigue, early cataract changes, or ambient room lighting.'
-  };
-}
-
-export function interpretAstigmatismResult(isUniform = true) {
-  if (isUniform) {
-    return {
-      status: 'No Astigmatism Detected',
-      badgeColor: 'bg-emerald-50 text-emerald-800 border-emerald-300',
-      isNormal: true,
-      summary: 'All radiating dial meridians appear equally sharp and dark, suggesting uniform corneal and crystalline lens curvature.'
-    };
-  }
-  return {
-    status: 'Astigmatism Indicated',
-    badgeColor: 'bg-amber-50 text-amber-900 border-amber-300',
-    isNormal: false,
-    summary: 'Variations in line darkness or thickness observed across clock meridians. An in-person refraction can measure any cylindrical correction needed.'
-  };
-}
-
-export function interpretColorVisionResult(correctCount = 3, total = 3) {
-  if (total > 0 && correctCount >= total) {
-    return {
-      status: 'Normal Color Vision',
-      badgeColor: 'bg-emerald-50 text-emerald-800 border-emerald-300',
-      isNormal: true,
-      summary: 'Accurately identified all Ishihara pseudoisochromatic screening plates, indicating intact red-green and general color discrimination.'
-    };
-  }
-  return {
-    status: correctCount === 0 ? 'Significant Color Perception Variance' : 'Color Perception Variance',
-    badgeColor: 'bg-amber-50 text-amber-900 border-amber-300',
-    isNormal: false,
-    summary: 'One or more screening plates were perceived differently. Display color calibration or congenital/acquired color discrimination variations may be present.'
+    band: overallBand,
+    status,
+    reachedDisplayLimit,
+    summary,
+    acuityDetail,
+    astigmatismDetail
   };
 }
 
 /**
- * Calculates scores totaling 12/12 per eye across the 4 pillars:
- * 1. Visual Acuity (up to 3 pts)
- * 2. Contrast Vision (up to 3 pts)
- * 3. Astigmatism (up to 3 pts)
- * 4. Visual Field / Color Vision (up to 3 pts)
+ * Evaluate Contrast Vision independently (both eyes open, multiple trials per contrast level).
  */
-export function calculatePillarScores({
-  rightEyeResult = {},
-  leftEyeResult = {},
-  contrastResult = {},
-  astigmatismResult = {},
-  colorResult = {}
-}) {
-  const getAcuityPoints = (result) => {
-    const id = result?.achievedAcuity?.id;
-    if (id === '20/20') return 3;
-    if (id === '20/30') return 2.5;
-    if (id === '20/40') return 2;
-    if (id === '20/60') return 1;
-    if (id === '20/100') return 0.5;
-    // Failed 20/100 or below baseline gives 0 points
-    return 0;
-  };
+export function interpretContrastResult(contrastResult = {}) {
+  const passedLevels = contrastResult?.passedLevels ?? 0;
+  const totalLevels = contrastResult?.totalLevels ?? 5;
+  const completedAllOrMost = passedLevels >= Math.max(1, totalLevels - 1);
 
-  const rightAcuityPts = getAcuityPoints(rightEyeResult);
-  const leftAcuityPts = getAcuityPoints(leftEyeResult);
-
-  // Contrast Vision: 5 tests total, scaled proportionally to 3.0 max points
-  let contrastPts = 0;
-  if (contrastResult?.contrastScore !== undefined) {
-    const totalTrials = contrastResult.totalTrials || 5;
-    contrastPts = totalTrials > 0 ? (contrastResult.contrastScore / totalTrials) * 3 : 0;
+  if (completedAllOrMost) {
+    return {
+      band: BAND_FINE,
+      status: 'fine',
+      summary:
+        'Distinguished subtle gray shades well across repeated trials.'
+    };
   }
-
-  // Astigmatism: 3.0 pts if uniform, 0 pts if irregular/indicated
-  let astigmatismPts = 0;
-  if (astigmatismResult?.isUniform === true) {
-    astigmatismPts = 3;
-  } else if (astigmatismResult?.isUniform === false) {
-    astigmatismPts = 0;
-  }
-
-  // Color Vision: scaled proportionally to 3.0 max points
-  let colorPts = 0;
-  if (colorResult?.colorScore !== undefined) {
-    const totalPlates = colorResult.totalPlates || 3;
-    colorPts = totalPlates > 0 ? (colorResult.colorScore / totalPlates) * 3 : 0;
-  }
-
-  // Identify specific detected issues for patient summary
-  const issues = [];
-  const hasLeftIssue = leftAcuityPts < 3 || contrastPts < 2.4 || astigmatismPts < 3 || colorPts < 3;
-  const hasRightIssue = rightAcuityPts < 3 || contrastPts < 2.4 || astigmatismPts < 3 || colorPts < 3;
-
-  if (leftAcuityPts < 3) {
-    const snellen = leftEyeResult?.achievedAcuity?.snellenUS || '< 20/100';
-    issues.push(`Left Eye Acuity: ${snellen}`);
-  }
-  if (rightAcuityPts < 3) {
-    const snellen = rightEyeResult?.achievedAcuity?.snellenUS || '< 20/100';
-    issues.push(`Right Eye Acuity: ${snellen}`);
-  }
-  if (contrastPts < 2.4) {
-    issues.push('Reduced Contrast Vision');
-  }
-  if (astigmatismPts < 3) {
-    issues.push('Astigmatism Indicated');
-  }
-  if (colorPts < 3) {
-    issues.push('Color Perception Variance');
-  }
-
-  const issueSummary = issues.length > 0 ? issues.join(' • ') : null;
-
-  // If an eye has any issue, cap its score at 11 so it cannot display a false 12/12
-  const rightMax = hasRightIssue ? 11 : 12;
-  const leftMax = hasLeftIssue ? 11 : 12;
-
-  const rightTotal = Math.min(rightMax, Math.round(rightAcuityPts + contrastPts + astigmatismPts + colorPts));
-  const leftTotal = Math.min(leftMax, Math.round(leftAcuityPts + contrastPts + astigmatismPts + colorPts));
-
-  // Healthy ONLY if no issues were detected and BOTH eyes achieved 12/12
-  const isHealthy = issues.length === 0 && rightTotal === 12 && leftTotal === 12;
 
   return {
-    rightScore: rightTotal,
-    leftScore: leftTotal,
-    maxScore: 12,
-    isHealthy,
-    rightAcuityPts,
-    leftAcuityPts,
-    contrastPts,
-    astigmatismPts,
-    colorPts,
-    issueSummary,
-    hasIssues: !isHealthy
+    band: BAND_SOON,
+    status: 'soon',
+    summary:
+      'Had difficulty separating faint gray openings. Contrast can be affected by dry eyes, screen glare, or early lens changes.'
   };
 }
 
+/**
+ * Evaluate Astigmatism check using non-diagnostic wording.
+ */
+export function interpretAstigmatismResult(isUniform = true) {
+  if (isUniform) {
+    return {
+      band: BAND_FINE,
+      status: 'fine',
+      label: 'Lines look even',
+      summary: 'Radiating lines appeared evenly dark and sharp for this eye.'
+    };
+  }
+  return {
+    band: BAND_SOON,
+    status: 'soon',
+    label: 'Some lines look darker',
+    summary: 'Some radiating lines looked darker or thicker than others, which can suggest astigmatism.'
+  };
+}
 
+/**
+ * Evaluate Colour Vision rough check (3-plate check starting with "12" demo).
+ */
+export function interpretColorVisionResult(colorResult = {}) {
+  const testPlatesCorrect =
+    typeof colorResult?.testPlatesCorrect === 'number'
+      ? colorResult.testPlatesCorrect
+      : colorResult?.colorScore ?? 0;
+  const testPlatesTotal =
+    typeof colorResult?.testPlatesTotal === 'number'
+      ? colorResult.testPlatesTotal
+      : colorResult?.totalPlates ?? 2;
 
+  const passed = testPlatesTotal > 0 && testPlatesCorrect >= testPlatesTotal;
+
+  if (passed) {
+    return {
+      band: BAND_FINE,
+      status: 'fine',
+      summary:
+        'Passed this 3-plate rough colour check. Because this is a rough screen, visit a clinic if you need formal colour vision testing.'
+    };
+  }
+
+  return {
+    band: BAND_SOON,
+    status: 'soon',
+    summary:
+      'One or more colour vision plates were hard to distinguish on this rough check. An in-clinic colour vision evaluation is advised.'
+  };
+}
+
+/**
+ * Produce the complete independent band-based screening report.
+ */
+export function evaluateScreeningReport({
+  rightEyeResult = {},
+  leftEyeResult = {},
+  astigmatismRightResult = {},
+  astigmatismLeftResult = {},
+  contrastResult = {},
+  colorResult = {}
+}) {
+  const rightEye = evaluateSingleEye({
+    acuityResult: rightEyeResult,
+    astigmatismResult: astigmatismRightResult
+  });
+  const leftEye = evaluateSingleEye({
+    acuityResult: leftEyeResult,
+    astigmatismResult: astigmatismLeftResult
+  });
+  const contrast = interpretContrastResult(contrastResult);
+  const color = interpretColorVisionResult(colorResult);
+
+  const hasPrompt = rightEye.status === 'prompt' || leftEye.status === 'prompt';
+  const hasSoon =
+    rightEye.status === 'soon' ||
+    leftEye.status === 'soon' ||
+    contrast.status === 'soon' ||
+    color.status === 'soon';
+
+  let overallBand = BAND_FINE;
+  let overallStatus = 'fine';
+
+  if (hasPrompt) {
+    overallBand = BAND_PROMPT;
+    overallStatus = 'prompt';
+  } else if (hasSoon) {
+    overallBand = BAND_SOON;
+    overallStatus = 'soon';
+  }
+
+  const hasDisplayLimit = Boolean(
+    rightEye.reachedDisplayLimit || leftEye.reachedDisplayLimit
+  );
+
+  const flaggedAreas = [];
+  if (rightEye.status !== 'fine') flaggedAreas.push(`Right eye (${rightEye.band})`);
+  if (leftEye.status !== 'fine') flaggedAreas.push(`Left eye (${leftEye.band})`);
+  if (contrast.status !== 'fine') flaggedAreas.push(`Contrast (${contrast.band})`);
+  if (color.status !== 'fine') flaggedAreas.push(`Colour rough check (${color.band})`);
+
+  return {
+    overallBand,
+    overallStatus,
+    hasDisplayLimit,
+    flaggedSummary: flaggedAreas.length > 0 ? flaggedAreas.join(' • ') : null,
+    rightEye,
+    leftEye,
+    contrast,
+    color
+  };
+}
+
+/**
+ * Internal clinical summary (Indian 6/6 notation) for front-desk staff records only.
+ * Not rendered to patients on user-facing results screens.
+ */
+export function buildInternalStaffSummary({
+  isCalibrated,
+  viewingDistanceLabel,
+  rightEyeResult = {},
+  leftEyeResult = {},
+  astigmatismRightResult = {},
+  astigmatismLeftResult = {},
+  contrastResult = {},
+  colorResult = {},
+  report
+}) {
+  const calNote = isCalibrated
+    ? `Card Calibrated @ ${viewingDistanceLabel}`
+    : 'Uncalibrated / Not Reliable';
+  const r66 = rightEyeResult?.achievedAcuity?.snellenMetric || 'N/A';
+  const l66 = leftEyeResult?.achievedAcuity?.snellenMetric || 'N/A';
+  const rLim = rightEyeResult?.reachedDisplayLimit ? ' (display limit)' : '';
+  const lLim = leftEyeResult?.reachedDisplayLimit ? ' (display limit)' : '';
+  const rAstig = astigmatismRightResult?.isUniform ? 'even' : 'darker lines';
+  const lAstig = astigmatismLeftResult?.isUniform ? 'even' : 'darker lines';
+
+  return `Vision Screen [${calNote}] Overall: ${report?.overallBand || 'Completed'} | R: ${r66}${rLim}, Astig: ${rAstig} | L: ${l66}${lLim}, Astig: ${lAstig} | Contrast: ${contrastResult?.passedLevels ?? 0}/${contrastResult?.totalLevels ?? 5} | Colour rough check: ${colorResult?.testPlatesCorrect ?? 0}/${colorResult?.testPlatesTotal ?? 2}`;
+}

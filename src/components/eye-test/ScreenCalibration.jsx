@@ -1,171 +1,223 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { CreditCard, Check, ArrowRight, ArrowLeft, RotateCcw, HelpCircle } from 'lucide-react';
+import React, { useState } from 'react';
+import { CreditCard, ArrowRight, ArrowLeft, AlertTriangle, Ruler } from 'lucide-react';
 import Button from '@/components/common/Button';
-import { PHYSICAL_CARD_MM } from '@/lib/eye-test/constants';
-import { calculatePixelsPerMm, getDefaultPixelsPerMm } from '@/lib/eye-test/calibration';
+import {
+  PHYSICAL_CARD_MM,
+  NEAR_VIEWING_DISTANCE_MM,
+  VIEWING_DISTANCE_OPTIONS,
+  ACUITY_LEVELS
+} from '@/lib/eye-test/constants';
+import {
+  calculatePixelsPerMm,
+  getDefaultPixelsPerMm,
+  getLevelRenderability
+} from '@/lib/eye-test/calibration';
 
-export default function ScreenCalibration({ onComplete, onBack }) {
-  // Initial card width in CSS pixels (approx standard size based on default PPM)
-  const defaultPpm = getDefaultPixelsPerMm();
-  const initialCardWidthPx = Math.round(PHYSICAL_CARD_MM.width * defaultPpm);
-
-  const [cardWidth, setCardWidth] = useState(initialCardWidthPx);
-  const [isCalibrated, setIsCalibrated] = useState(false);
-
-  // Sync state if window resizes
-  useEffect(() => {
-    const defaultWidth = Math.round(PHYSICAL_CARD_MM.width * getDefaultPixelsPerMm());
-    setCardWidth((prev) => (prev ? prev : defaultWidth));
-  }, []);
+export default function ScreenCalibration({
+  initialDistanceMm = NEAR_VIEWING_DISTANCE_MM,
+  onComplete,
+  onBack
+}) {
+  const [cardWidth, setCardWidth] = useState(() =>
+    Math.round(PHYSICAL_CARD_MM.width * getDefaultPixelsPerMm())
+  );
+  const [viewingDistanceMm, setViewingDistanceMm] = useState(initialDistanceMm);
 
   const cardHeight = Math.round(cardWidth / PHYSICAL_CARD_MM.aspectRatio);
   const currentPpm = calculatePixelsPerMm(cardWidth);
+  const renderability = getLevelRenderability(ACUITY_LEVELS, viewingDistanceMm, currentPpm);
+  const testableLevels = renderability.filter((l) => l.testable);
+  const untestableLevels = renderability.filter((l) => !l.testable);
 
   const handleSliderChange = (e) => {
     setCardWidth(parseInt(e.target.value, 10));
-    setIsCalibrated(true);
   };
 
   const adjustWidth = (delta) => {
-    setCardWidth((prev) => Math.max(180, Math.min(500, prev + delta)));
-    setIsCalibrated(true);
+    setCardWidth((prev) => Math.max(150, Math.min(540, prev + delta)));
   };
 
-  const handleUseStandard = () => {
-    const stdPpm = getDefaultPixelsPerMm();
+  const handleSkipCalibration = () => {
+    const fallbackPpm = getDefaultPixelsPerMm();
     onComplete({
-      pixelsPerMm: stdPpm,
-      method: 'standard_estimate',
-      cardWidthPx: Math.round(PHYSICAL_CARD_MM.width * stdPpm)
+      pixelsPerMm: fallbackPpm,
+      isCalibrated: false,
+      method: 'skipped_uncalibrated',
+      cardWidthPx: Math.round(PHYSICAL_CARD_MM.width * fallbackPpm),
+      viewingDistanceMm
     });
   };
 
   const handleConfirm = () => {
     onComplete({
       pixelsPerMm: currentPpm,
+      isCalibrated: true,
       method: 'physical_card',
-      cardWidthPx: cardWidth
+      cardWidthPx: cardWidth,
+      viewingDistanceMm
     });
   };
 
   return (
-    <div className="p-5 sm:p-7 max-w-2xl mx-auto flex flex-col space-y-5 animate-in fade-in zoom-in-95 duration-200">
-      {/* Title */}
-      <div className="text-center space-y-1">
-        <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#0A1E3F]">
-          Screen Size Calibration
+    <div className="p-3.5 sm:p-5 max-w-2xl mx-auto flex flex-col space-y-2.5 bg-white text-slate-900">
+      {/* Title & Exact Instruction */}
+      <div className="text-center space-y-0.5">
+        <h3 className="font-heading text-lg sm:text-xl font-bold text-[#0A1E3F]">
+          Physical Size Calibration
         </h3>
-        <p className="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto">
-          Screens vary in physical size. Place any standard card (ATM, debit card, or driving license) against the box below and adjust the slider until the outline matches your card exactly.
+        <p className="text-xs text-slate-600 max-w-lg mx-auto leading-snug">
+          Hold a credit card flat against the screen and resize the box until it matches the card width (85.6 mm).
         </p>
       </div>
 
-      {/* Interactive Calibration Card Container */}
-      <div className="w-full flex flex-col items-center justify-center py-2">
+      {/* Interactive Calibration Card Box */}
+      <div className="w-full flex flex-col items-center justify-center py-0.5 overflow-x-auto">
         <div
           style={{ width: `${cardWidth}px`, height: `${cardHeight}px` }}
-          className="relative rounded-xl border-2 border-dashed border-[#C59B27] bg-gradient-to-br from-slate-900 via-[#0A1E3F] to-slate-950 text-white p-3.5 flex flex-col justify-between shadow-xl transition-all duration-75 select-none overflow-hidden"
+          className="relative rounded-xl border-2 border-dashed border-[#DFBF64] bg-gradient-to-br from-[#0A1E3F] via-[#102A54] to-[#16325C] text-white p-2.5 flex flex-col justify-between shadow-md transition-all duration-75 select-none overflow-hidden shrink-0"
         >
-          {/* Subtle golden corner marks */}
-          <div className="absolute top-1 left-1 w-2.5 h-2.5 border-t-2 border-l-2 border-[#DFBF64]" />
-          <div className="absolute top-1 right-1 w-2.5 h-2.5 border-t-2 border-r-2 border-[#DFBF64]" />
-          <div className="absolute bottom-1 left-1 w-2.5 h-2.5 border-b-2 border-l-2 border-[#DFBF64]" />
-          <div className="absolute bottom-1 right-1 w-2.5 h-2.5 border-b-2 border-r-2 border-[#DFBF64]" />
-
-          {/* Simulated Chip & Bank Card Details */}
           <div className="flex items-center justify-between">
-            <div className="w-9 h-7 rounded-md bg-gradient-to-tr from-amber-400 via-amber-200 to-amber-500 border border-amber-600/50 flex items-center justify-center opacity-90 shadow-xs">
-              <div className="w-6 h-4 border border-amber-800/40 rounded-xs grid grid-cols-2" />
-            </div>
-            <div className="text-[10px] font-mono tracking-widest text-[#DFBF64]/90 font-bold uppercase">
-              Standard ID-1 Card
+            <div className="w-7 h-5 rounded bg-gradient-to-br from-[#DFBF64] to-[#C59B27] border border-[#FDF9EE]/40 shadow-2xs" />
+            <div className="text-[9px] font-mono tracking-widest text-[#DFBF64] font-bold uppercase">
+              Credit / Debit Card
             </div>
           </div>
 
           <div className="text-center">
-            <p className="text-[11px] font-semibold text-slate-200 tracking-wide">
-              Match your card to this outline
+            <p className="text-[11px] font-bold text-white">
+              Match card width to this box
             </p>
-            <p className="text-[9px] text-[#DFBF64] font-mono">
-              85.60 mm × 53.98 mm
+            <p className="text-[9px] text-slate-300 font-mono">
+              85.6 mm × 54.0 mm
             </p>
           </div>
 
-          <div className="flex items-center justify-between text-[9px] font-mono text-slate-400">
-            <span>•••• 1234</span>
+          <div className="flex items-center justify-between text-[9px] font-mono text-slate-300">
+            <span>Standard card</span>
             <CreditCard className="w-3.5 h-3.5 text-[#DFBF64]" />
           </div>
         </div>
       </div>
 
-      {/* Slider Controls */}
-      <div className="w-full max-w-md mx-auto space-y-3 bg-slate-50 border border-slate-200 rounded-2xl p-4">
-        <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
-          <span>Card Width Size</span>
-          <span className="font-mono text-[#0A1E3F] font-bold bg-white px-2 py-0.5 rounded-md border border-slate-200">
-            {cardWidth} px ({currentPpm.toFixed(2)} px/mm)
-          </span>
+      {/* Slider & Distance Controls Grid */}
+      <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        {/* Card Width Slider */}
+        <div className="bg-[#F8FAFC] border border-slate-200 rounded-xl p-2.5 space-y-2">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-[#0A1E3F]">
+            <span>Resize card box</span>
+            <span className="text-[10px] text-[#9A7415]">Match physical card</span>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => adjustWidth(-2)}
+              aria-label="Decrease card box width"
+              className="w-7 h-7 rounded-lg bg-white border border-slate-300 hover:border-[#0A1E3F] hover:bg-slate-50 font-bold text-[#0A1E3F] flex items-center justify-center text-sm active:scale-95 cursor-pointer"
+            >
+              −
+            </button>
+            <input
+              type="range"
+              min="150"
+              max="540"
+              step="1"
+              value={cardWidth}
+              onChange={handleSliderChange}
+              aria-label="Resize calibration box to match credit card width"
+              className="flex-1 h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#C59B27]"
+            />
+            <button
+              type="button"
+              onClick={() => adjustWidth(2)}
+              aria-label="Increase card box width"
+              className="w-7 h-7 rounded-lg bg-white border border-slate-300 hover:border-[#0A1E3F] hover:bg-slate-50 font-bold text-[#0A1E3F] flex items-center justify-center text-sm active:scale-95 cursor-pointer"
+            >
+              +
+            </button>
+          </div>
         </div>
 
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => adjustWidth(-3)}
-            aria-label="Decrease card size"
-            className="w-8 h-8 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 font-bold text-slate-700 flex items-center justify-center text-sm shadow-2xs active:scale-95 cursor-pointer"
-          >
-            −
-          </button>
+        {/* Viewing Distance Selector */}
+        <div className="bg-[#F8FAFC] border border-slate-200 rounded-xl p-2.5 space-y-1.5">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-[#0A1E3F]">
+            <span className="inline-flex items-center gap-1">
+              <Ruler className="w-3.5 h-3.5 text-[#C59B27]" />
+              <span>Viewing Distance</span>
+            </span>
+            <span className="text-[10px] text-slate-500">Farther = finer detail</span>
+          </div>
 
-          <input
-            type="range"
-            min="180"
-            max="480"
-            step="1"
-            value={cardWidth}
-            onChange={handleSliderChange}
-            aria-label="Screen calibration card width slider"
-            className="flex-1 h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#C59B27]"
-          />
-
-          <button
-            type="button"
-            onClick={() => adjustWidth(3)}
-            aria-label="Increase card size"
-            className="w-8 h-8 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 font-bold text-slate-700 flex items-center justify-center text-sm shadow-2xs active:scale-95 cursor-pointer"
-          >
-            +
-          </button>
-        </div>
-
-        {/* Bypass Option */}
-        <div className="pt-1 flex items-center justify-between text-[11px] text-slate-500">
-          <button
-            type="button"
-            onClick={handleUseStandard}
-            className="text-slate-600 hover:text-[#0A1E3F] underline decoration-slate-400 font-medium cursor-pointer"
-          >
-            Don&apos;t have a card? Use standard display baseline
-          </button>
-          <span className="inline-flex items-center gap-1 text-[#8C6D1F]">
-            <Check className="w-3 h-3 text-[#C59B27]" />
-            ISO 8596 Ready
-          </span>
+          <div className="grid grid-cols-4 gap-1.5">
+            {VIEWING_DISTANCE_OPTIONS.map((opt) => {
+              const active = viewingDistanceMm === opt.mm;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setViewingDistanceMm(opt.mm)}
+                  className={`py-1.5 px-1 rounded-lg text-[11px] font-bold border transition-all cursor-pointer ${
+                    active
+                      ? 'bg-[#0A1E3F] text-white border-[#0A1E3F] shadow-2xs'
+                      : 'bg-white text-[#0A1E3F] border-slate-300 hover:border-[#C59B27]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
-      {/* Navigation Buttons */}
-      <div className="pt-2 flex items-center justify-between gap-3 border-t border-slate-100">
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0A1E3F] px-4 py-2 rounded-xl hover:bg-slate-100 transition-colors cursor-pointer"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back</span>
-        </button>
+      {/* Screen Capability Notice (no raw numeric acuity scores shown) */}
+      <div
+        className={`w-full rounded-xl p-2.5 text-[11px] leading-snug border ${
+          testableLevels.length === 0
+            ? 'bg-rose-50 border-rose-200 text-rose-900'
+            : untestableLevels.length > 0
+            ? 'bg-amber-50/75 border-amber-200 text-amber-950'
+            : 'bg-emerald-50/75 border-emerald-200 text-emerald-950'
+        }`}
+      >
+        {testableLevels.length === 0 ? (
+          <span className="font-semibold">
+            This screen cannot render the minimum opening clearly at this distance. Increase viewing distance above.
+          </span>
+        ) : untestableLevels.length > 0 ? (
+          <span>
+            <strong className="text-amber-900">Display note:</strong> Standard print levels are testable at this distance. Very fine print cannot be rendered cleanly on this screen here — select <strong>1 m</strong> or <strong>2 m</strong> above to test finer detail.
+          </span>
+        ) : (
+          <span>
+            <strong className="text-emerald-900">Full range ready:</strong> All clarity levels from coarse to fine are testable on this screen at the selected distance.
+          </span>
+        )}
+      </div>
+
+      {/* Skip & Nav Row */}
+      <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-slate-200">
+        <div className="flex items-center justify-between sm:justify-start gap-3">
+          <button
+            type="button"
+            onClick={onBack}
+            className="inline-flex items-center gap-1 text-xs font-bold text-[#0A1E3F] hover:bg-slate-100 px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleSkipCalibration}
+            className="inline-flex items-center gap-1 text-[11px] text-amber-800 hover:text-amber-950 underline font-semibold cursor-pointer"
+          >
+            <AlertTriangle className="w-3 h-3 shrink-0 text-amber-600" />
+            <span>Skip (uncalibrated / not reliable)</span>
+          </button>
+        </div>
 
         <Button
           variant="gold"
@@ -173,9 +225,10 @@ export default function ScreenCalibration({ onComplete, onBack }) {
           onClick={handleConfirm}
           icon={ArrowRight}
           iconPosition="right"
+          disabled={testableLevels.length === 0}
           className="font-bold text-xs sm:text-sm shadow-md cursor-pointer"
         >
-          Confirm & Test Right Eye
+          Confirm &amp; Start Test
         </Button>
       </div>
     </div>

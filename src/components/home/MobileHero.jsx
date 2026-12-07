@@ -320,7 +320,7 @@ export default function MobileHero({ onOpenPreBook, onOpenEyeTest }) {
                         aria-label={isHindi ? 'ऑनलाइन नेत्र जांच दृष्टि परीक्षण' : 'Test Your Eyes Online vision screening'}
                       >
                         <Eye className="w-4 h-4 text-[#C59B27] group-hover:text-white transition-colors shrink-0" aria-hidden="true" />
-                        <span>{isHindi ? 'ऑनलाइन नेत्र जांच करें' : 'Test Your Eyes Online'}</span>
+                        <span>{isHindi ? 'निकट दृष्टि जांच (40 सेमी)' : 'Near Vision Check (40 cm)'}</span>
                       </button>
                     </div>
                   ) : (
