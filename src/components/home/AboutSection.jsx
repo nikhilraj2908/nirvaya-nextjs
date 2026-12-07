@@ -142,7 +142,7 @@ export default function AboutSection() {
                     <span className="inline-flex items-center gap-2 text-white font-bold">
                       <img
                         src="/assets/dr-sandhya-gaur-portrait.jpg"
-                        alt="Dr Sandhya Gaur"
+                        alt="Dr. Sandhya Gaur"
                         className="w-6 h-6 rounded-full object-cover object-top border border-[#C59B27]"
                       />
                       {t.clinic.medicalDirector}

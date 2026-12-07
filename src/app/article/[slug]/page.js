@@ -85,7 +85,7 @@ export default async function ArticleDetailPage({ params }) {
     author: {
       '@type': 'Physician',
       name: article.author || 'Dr. Sandhya Gaur',
-      honorificSuffix: 'MD (AIIMS), FVRS, FAICO'
+      honorificSuffix: 'MD Ophthalmology (AIIMS, New Delhi) · DNB · FVRS (Vitreoretina & Uvea) · FAICO (Retina & Vitreous) – Gold Medalist'
     },
     publisher: {
       '@type': 'MedicalOrganization',

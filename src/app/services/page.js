@@ -13,7 +13,7 @@ export const metadata = {
   openGraph: {
     title: 'Ophthalmic Services & Retina Specialties | Nirvaya Eyecare Centre',
     description:
-      'Explore specialized eye treatments guided by Dr Sandhya Gaur (MD AIIMS). Class 100 HEPA cleanroom OT, same-day recovery, and advanced vitreoretinal microsurgery.',
+      'Explore specialized eye treatments guided by Dr. Sandhya Gaur, Ophthalmologist & Vitreoretinal Surgeon — Bhopal. Laminar-Airflow HEPA OT, same-day recovery, and advanced vitreoretinal microsurgery.',
     url: 'https://nirvayaeyecare.com/services',
     siteName: 'Nirvaya Eyecare Centre',
     locale: 'en_IN',

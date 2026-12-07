@@ -182,7 +182,7 @@ export default function PreBookModal({ isOpen, onClose, defaultSpecialty = '' })
               Pre-book a Specialist Slot
             </h3>
             <p className="text-xs text-slate-300 mt-0.5">
-              Nirvaya Eyecare Centre • Dr Sandhya Gaur (MD AIIMS)
+              Nirvaya Eyecare Centre • Dr. Sandhya Gaur — Ophthalmologist &amp; Vitreoretinal Surgeon
             </p>
           </div>
           <button

@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Nirvaya Eyecare Centre | Specialist-led Retina, Cataract & Eye Care in Bhopal",
-    "description": "Specialist-led day-care eye centre in Bhopal focused on vitreo-retinal surgery, micro-incision cataract, diabetic eye care, and pediatric ROP under Dr Sandhya Gaur (MD AIIMS)."
+    "description": "Specialist-led day-care eye centre in Bhopal focused on vitreo-retinal surgery, micro-incision cataract, diabetic eye care, and pediatric ROP under Dr. Sandhya Gaur, Ophthalmologist & Vitreoretinal Surgeon."
   },
   "common": {
     "preBookSlot": "Pre-book a Slot",
@@ -34,8 +34,8 @@
     "legalEntity": "M/s Nirvaya Health",
     "tagline": "Specialist-led Retina, Cataract & Comprehensive Eye Care",
     "shortDescription": "A specialist-led day-care eye centre in Bhopal delivering evidence-based vitreo-retinal surgery, micro-incision cataract surgery, diabetic eye care, and pediatric ROP screening.",
-    "medicalDirector": "Dr Sandhya Gaur",
-    "qualifications": "MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)",
+    "medicalDirector": "Dr. Sandhya Gaur",
+    "qualifications": "MD Ophthalmology (AIIMS, New Delhi) · DNB · FVRS (Vitreoretina & Uvea) · FAICO (Retina & Vitreous) – Gold Medalist",
     "addressLine1": "Plot No. 7, Rajvansh Colony",
     "addressLine2": "Ayodhya Bypass Road",
     "city": "Bhopal",
@@ -260,16 +260,16 @@
     },
     {
       "title": "Positive-Pressure HEPA OT",
-      "desc": "Class 100 laminar cleanroom infection defense"
+      "desc": "Laminar-airflow HEPA OT infection defense"
     }
   ],
   "about": {
     "eyebrow": "Clinical Vision & Specialist Leadership",
     "title": "Specialist-Led Eye Care in Central India",
     "lead": "Advanced retina care and precision cataract surgery, guided by experience and compassion.",
-    "narrativePrefix": "every patient evaluation, dilated fundus scan, and surgical planning is overseen directly by senior Vitreo-Retinal specialist",
+    "narrativePrefix": "every patient evaluation, dilated fundus scan, and surgical planning is overseen directly by Ophthalmologist & Vitreoretinal Surgeon",
     "narrativeSuffix": "with zero assembly-line rushing.",
-    "p1": "At Nirvaya Eyecare Centre, every patient evaluation, dilated fundus scan, and surgical planning is overseen directly by senior Vitreo-Retinal specialist Dr Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)) with zero assembly-line rushing.",
+    "p1": "At Nirvaya Eyecare Centre, every patient evaluation, dilated fundus scan, and surgical planning is overseen directly by Ophthalmologist & Vitreoretinal Surgeon Dr. Sandhya Gaur (MD Ophthalmology (AIIMS, New Delhi) · DNB · FVRS (Vitreoretina & Uvea) · FAICO (Retina & Vitreous) – Gold Medalist) with zero assembly-line rushing.",
     "badges": {
       "aiims": {
         "title": "AIIMS Rigour",
@@ -290,11 +290,11 @@
       "badge": "Day-Care Surgical Excellence",
       "title": "Modern Outpatient & Surgical Centre",
       "description": "Located along Danish Kunj Road, Bhopal, custom-designed for rapid same-day recovery without stressful overnight stays.",
-      "clinicalDirectorLabel": "Clinical Director:",
+      "clinicalDirectorLabel": "Lead Specialist:",
       "surgicalFocusLabel": "Surgical Focus:",
       "surgicalFocusValue": "Retina & Cataract",
       "infectionControlLabel": "Infection Control:",
-      "infectionControlValue": "Class 100 HEPA Clean Air OT",
+      "infectionControlValue": "Laminar-Airflow HEPA OT",
       "storyLink": "Read Full Centre Story & Institutional Pillars"
     }
   },
@@ -310,9 +310,9 @@
     "directoryCTA": "Explore Services Directory"
   },
   "doctor": {
-    "eyebrow": "CHIEF VITREORETINAL SURGEON",
-    "designation": "Medical Director & Chief Vitreoretinal Surgeon",
-    "degrees": "MD Ophthalmology (AIIMS New Delhi) · DNB · FVRS (Vitreoretina & Uvea) · FAICO Retina (Gold Medalist)",
+    "eyebrow": "OPHTHALMOLOGIST & VITREORETINAL SURGEON",
+    "designation": "Ophthalmologist & Vitreoretinal Surgeon",
+    "degrees": "MD Ophthalmology (AIIMS, New Delhi) · DNB · FVRS (Vitreoretina & Uvea) · FAICO (Retina & Vitreous) – Gold Medalist",
     "experienceLabel": "Experience:",
     "experienceValue": "12+ Years Dedicated",
     "opdHoursLabel": "OPD Hours:",
@@ -322,7 +322,7 @@
     "sectionEyebrow": "Medical Leadership & Surgical Mastery",
     "sectionTitle": "Expertise Shaped at India's Apex Institute",
     "bio": {
-      "prefix": "Dr Sandhya Gaur",
+      "prefix": "Dr. Sandhya Gaur",
       "part1": "completed her",
       "part2": "postgraduate residency at",
       "part3": "AIIMS",
@@ -356,9 +356,9 @@
         "desc": "Stereoscopic high-depth red reflex visualization and micron-level optical coherence tomography for early detection of retinal disorders."
       },
       {
-        "category": "Cleanroom Environment",
-        "title": "Class 100 HEPA Clean Air OT",
-        "desc": "Modular positive-pressure laminar airflow with 99.97% bacterial air filtration for ultra-sterile microsurgical safety and zero endophthalmitis."
+        "category": "Sterile Environment",
+        "title": "Laminar-Airflow HEPA OT",
+        "desc": "Modular positive-pressure laminar airflow with 99.97% bacterial air filtration for ultra-sterile microsurgical safety and infection control."
       }
     ]
   },
@@ -447,7 +447,7 @@
     "badge": "Specialist Ophthalmology in Bhopal",
     "headline": "Protect Your Vision with Timely, Specialist-Led Eye Care",
     "subtext": "Whether you require a detailed retina evaluation, expert cataract assessment, diabetic screening, or a second opinion on surgery—our dedicated team is here to guide you with clinical integrity.",
-    "trust1": "Dr Sandhya Gaur (MD AIIMS)",
+    "trust1": "Dr. Sandhya Gaur (Ophthalmologist & Vitreoretinal Surgeon)",
     "trust2": "Mon-Sat: 9:30 AM - 7:30 PM",
     "trust3": "Danish Kunj Road, Bhopal",
     "ctaPrimary": "Pre-book Consultation Slot",
@@ -455,9 +455,9 @@
     "ctaCall": "Call: +91 755 492 8200"
   },
   "footer": {
-    "tagline": "A specialized day-care eye centre in Bhopal focused on vitreo-retinal surgery, micro-incision cataract surgery, diabetic eye disease, and pediatric ROP screening under Dr Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)).",
+    "tagline": "A specialized day-care eye centre in Bhopal focused on vitreo-retinal surgery, micro-incision cataract surgery, diabetic eye disease, and pediatric ROP screening under Dr. Sandhya Gaur (MD Ophthalmology (AIIMS, New Delhi) · DNB · FVRS (Vitreoretina & Uvea) · FAICO (Retina & Vitreous) – Gold Medalist).",
     "legalEntityLabel": "Legal Entity:",
-    "medicalDirectorLabel": "Medical Director:",
+    "medicalDirectorLabel": "Lead Specialist:",
     "googleBusinessProfile": "Google Business Profile",
     "clinicalSpecialtiesTitle": "Clinical Specialties",
     "viewAllSpecialties": "View All Specialties →",
@@ -492,7 +492,7 @@
     ],
     "patientCareLinks": [
       "About Nirvaya Centre",
-      "Dr Sandhya Gaur",
+      "Dr. Sandhya Gaur",
       "Clinical Services",
       "Technology & OT",
       "Clinic Location & Map",
@@ -551,8 +551,8 @@
     "bannerDesc": "Schedule your clinical evaluation at Nirvaya Eyecare Centre, Danish Kunj Road, Bhopal.",
     "relatedHeading": "Other Clinical Sub-Specialties",
     "relatedCta": "Explore Procedure",
-    "sidebarDoctorRole": "Senior Vitreo-Retinal Surgeon",
-    "sidebarDoctorDesc": "Specialized vitreoretinal surgeon with extensive clinical training at AIIMS New Delhi and Sadguru Netra Chikitsalaya, Chitrakoot. Operating directly on complex retinal and anterior segment conditions in Bhopal.",
+    "sidebarDoctorRole": "Ophthalmologist & Vitreoretinal Surgeon",
+    "sidebarDoctorDesc": "Retina, Vitreous & Uvea specialist — AIIMS-trained, fellowship-trained vitreoretinal surgeon, operating directly on complex retinal and anterior segment conditions in Bhopal.",
     "sidebarCall": "Call:",
     "clinicDetailsTitle": "OPD Timings & Hospital Location",
     "timingsLabel": "OPD Hours",
@@ -565,7 +565,7 @@
     "badge": "Patient Education & Clinical Guidance",
     "title": "Clinical Articles & Eye Health Guides",
     "subtitlePrefix": "Practical, doctor-verified insights on vitreoretinal health, diabetic eye disease, early warning signs, and modern ophthalmic surgery — authored for patients by",
-    "subtitleAuthor": "Dr. Sandhya Gaur (MD AIIMS)",
+    "subtitleAuthor": "Dr. Sandhya Gaur — Ophthalmologist & Vitreoretinal Surgeon",
     "recentDate": "Recent",
     "defaultExcerpt": "Read the full clinical perspective by Dr. Sandhya Gaur.",
     "allCategory": "All",
@@ -581,14 +581,14 @@
     "notFoundDesc": "The clinical guide you are looking for may have been moved or updated.",
     "medicallyVerified": "Medically Verified",
     "haveQuestionsTitle": "Have Questions About Your Eyes?",
-    "haveQuestionsDesc": "Consult directly with Dr Sandhya Gaur at Nirvaya Eyecare Centre, Bhopal.",
+    "haveQuestionsDesc": "Consult directly with Dr. Sandhya Gaur at Nirvaya Eyecare Centre, Bhopal.",
     "callHospital": "Call Hospital",
     "tagsLabel": "Focus Topics:",
     "shareLabel": "Share this clinical guide:",
     "copyLink": "Copy Link",
     "copied": "Copied!",
     "aboutSurgeon": "About the Consulting Surgeon",
-    "surgeonBio": "Senior Vitreoretinal Consultant & Eye Surgeon from AIIMS New Delhi with over 12+ years of clinical excellence. Dedicated to advanced retinal repair, precision laser vision correction, and accessible patient-first education.",
+    "surgeonBio": "Ophthalmologist & Vitreoretinal Surgeon — Bhopal. Retina, Vitreous & Uvea specialist — AIIMS-trained, fellowship-trained vitreoretinal surgeon.",
     "readCredentials": "Read Full Credentials",
     "onThisPage": "On this page",
     "clinicalConsultation": "Clinical Consultation",
@@ -609,11 +609,11 @@
     "readGuide": "Read Guide",
     "questionBadge": "Question",
     "answerBadge": "Clinical Answer",
-    "heroRole": "Senior Vitreoretinal Consultant & Eye Surgeon • Nirvaya Eyecare Bhopal",
+    "heroRole": "Ophthalmologist & Vitreoretinal Surgeon — Bhopal • Nirvaya Eyecare",
     "consultingSurgeon": "Consulting Surgeon",
-    "sidebarSurgeonBio": "Senior Vitreoretinal Consultant & Eye Surgeon with sub-specialty clinical excellence from AIIMS New Delhi, dedicated to precision diagnostics and ethical care.",
+    "sidebarSurgeonBio": "Retina, Vitreous & Uvea specialist — AIIMS-trained, fellowship-trained vitreoretinal surgeon dedicated to precision diagnostics and ethical care.",
     "factSheetTitle": "Clinical Fact Sheet",
-    "consultantShort": "Dr. Sandhya Gaur (AIIMS)",
+    "consultantShort": "Dr. Sandhya Gaur (Ophthalmologist & Vitreoretinal Surgeon)",
     "opdVal": "Mon–Sat, 9:30 AM – 7:30 PM",
     "locationVal": "Ayodhya Bypass Rd, Bhopal",
     "directHelpline": "Direct OPD Helpline",
@@ -783,15 +783,15 @@
     "storyP2Suffix": "as an antidote to assembly-line medicine. We established an environment where every scan, detailed dilated fundus examination, and surgical plan is conducted directly by the operating specialist.",
     "storyP3": "From sutureless 25G/27G vitrectomy and anti-VEGF injections to customized micro-incision cataract surgery, every clinical protocol adheres strictly to international evidence-based standards.",
     "highlights": [
-      "Direct consultation with senior AIIMS specialist",
+      "Direct consultation with AIIMS-trained vitreoretinal surgeon",
       "Purpose-designed Day-Care surgical model",
-      "Class 100 HEPA-filtered sterile air OT",
+      "Laminar-Airflow HEPA OT",
       "Ethical diagnostics with zero commercial targets",
       "Dilated high-definition fundus biomicroscopy",
       "Same-day discharge with rapid visual rehabilitation"
     ],
-    "cardBadge": "Clinical Leadership",
-    "cardRole": "Consultant Vitreo-Retinal Surgeon & Medical Director",
+    "cardBadge": "Specialist Leadership",
+    "cardRole": "Ophthalmologist & Vitreoretinal Surgeon — Bhopal",
     "cardQuote": "Preserving sight demands technical mastery and patient trust. We prioritize transparent discussions, explaining exactly what is happening inside the eye before recommending any intervention.",
     "cardSpecLabel": "Primary Specialization:",
     "cardSpecVal": "Vitreo-Retina & Cataract",
@@ -810,7 +810,7 @@
       },
       {
         "title": "AIIMS New Delhi Surgical Rigour",
-        "desc": "Directed by Dr Sandhya Gaur, bringing apex-institute surgical precision and evidence-based protocols to Bhopal."
+        "desc": "Led by Dr. Sandhya Gaur, bringing apex-institute surgical precision and evidence-based protocols to Bhopal."
       },
       {
         "title": "Micro-Incision Vitreo-Retina",
@@ -843,12 +843,12 @@
       {
         "year": "Center Launch",
         "title": "Nirvaya Eyecare Centre, Bhopal",
-        "desc": "Establishing a dedicated day-care centre on Ayodhya Bypass Road equipped with modular Class 100 HEPA OT facilities."
+        "desc": "Establishing a dedicated day-care centre on Ayodhya Bypass Road equipped with modular Laminar-Airflow HEPA OT facilities."
       }
     ],
     "ctaEyebrow": "Expert Retina & Cataract Care in Bhopal",
     "ctaTitle": "Schedule a Detailed Consultation Today",
-    "ctaDesc": "Dilated fundus evaluations, diabetic retinopathy screening, and surgical opinions under Dr Sandhya Gaur.",
+    "ctaDesc": "Dilated fundus evaluations, diabetic retinopathy screening, and surgical opinions under Dr. Sandhya Gaur.",
     "ctaFindClinic": "Find Our Clinic",
     "facilitiesEyebrow": "Complete Institutional Care",
     "facilitiesTitle": "Beyond Retina: Diagnostics, Optical & Pharmacy Under One Roof",
@@ -872,12 +872,12 @@
       {
         "tag": "Institutional Readiness",
         "title": "Day-Care OT & TPA Coordination",
-        "desc": "Class 100 HEPA modular operating theatre, itemized transparent estimates, and structured clinical documentation for corporate and insurance panels."
+        "desc": "Laminar-Airflow HEPA OT, itemized transparent estimates, and structured clinical documentation for corporate and insurance panels."
       }
     ],
     "teamEyebrow": "Multidisciplinary Institution",
     "teamTitle": "Our Clinical & Surgical Team",
-    "teamDesc": "Led by Dr Sandhya Gaur, our centre is built around specialized clinical, diagnostic, surgical, and patient-support roles growing in step with specialty hiring.",
+    "teamDesc": "Led by Dr. Sandhya Gaur, our centre is built around specialized clinical, diagnostic, surgical, and patient-support roles growing in step with specialty hiring.",
     "teamLeadNote": "Every specialist and allied ophthalmic role follows unified clinical safety protocols and ethical patient communication.",
     "teamRoles": [
       {
@@ -903,21 +903,21 @@
       {
         "badge": "Surgical Theatre",
         "title": "Modular OT & Nursing Team",
-        "desc": "Trained ophthalmic scrub nurses and theatre technicians maintaining Class 100 HEPA sterile protocols and attentive same-day recovery."
+        "desc": "Trained ophthalmic scrub nurses and theatre technicians maintaining Laminar-Airflow HEPA OT sterile protocols and attentive same-day recovery."
       }
     ]
   },
   "doctorsPage": {
     "breadcrumb": "Our Doctors",
-    "badge": "Medical Leadership & Specialist Faculty",
-    "heroDesc": "Senior Consultant Vitreo-Retinal Surgeon & Medical Director at Nirvaya Eyecare Centre, bringing apex institute surgical rigour and patient-centred clinical empathy to Bhopal.",
+    "badge": "Ophthalmologist & Vitreoretinal Surgeon — Bhopal",
+    "heroDesc": "Ophthalmologist & Vitreoretinal Surgeon — Bhopal. Retina, Vitreous & Uvea specialist — AIIMS-trained, fellowship-trained vitreoretinal surgeon.",
     "ctaPreBook": "Pre-book Consultation Slot",
     "ctaCall": "Call Clinic Desk",
     "ctaPapers": "View 18+ Research Papers",
     "bioEyebrow": "Academic Excellence",
     "bioTitle": "Trained at India's Foremost Institute: AIIMS, New Delhi",
     "bioDesc": "Rigorous clinical grounding, ethical diagnosis, and high-complexity vitreo-retinal surgery.",
-    "bioP1Start": "Dr Sandhya Gaur completed her postgraduate medical residency (MD Ophthalmology) at the prestigious",
+    "bioP1Start": "Dr. Sandhya Gaur completed her postgraduate medical residency (MD Ophthalmology) at the prestigious",
     "bioP1Highlight": "Dr. Rajendra Prasad Centre for Ophthalmic Sciences, All India Institute of Medical Sciences (AIIMS, New Delhi)",
     "bioP1End": "— the country's apex eye care institute.",
     "bioP2Start": "Following her residency, she undertook rigorous advanced fellowship training in",
@@ -970,7 +970,7 @@
     "feeLabel": "Consultation:",
     "surgicalEyebrow": "Surgical Expertise",
     "surgicalTitle": "Core Specialized Surgical Procedures",
-    "surgicalDesc": "Dedicated microsurgical capabilities performed in our Class 100 HEPA clean air modular OT.",
+    "surgicalDesc": "Dedicated microsurgical capabilities performed in our Laminar-Airflow HEPA OT.",
     "surgicalExpertise": [
       {
         "title": "Advanced Sutureless Vitrectomy (25G / 27G)",
@@ -1034,10 +1034,10 @@
         "desc": "Targeted retinal photocoagulation for proliferative diabetic retinopathy, retinal vascular occlusions, and peripheral retinal tears without collateral burns."
       },
       {
-        "name": "Class 100 HEPA Clean Air Modular OT",
+        "name": "Laminar-Airflow HEPA OT",
         "category": "Sterility & Infection Control",
-        "spec": "Positive Pressure Laminar Airflow (ISO 5 / Class 100)",
-        "desc": "Engineered air filtration with 0.3-micron particulate capture, surgical scrub zones, and dedicated autoclave sterility to eliminate endophthalmitis risks."
+        "spec": "Modular Positive-Pressure Laminar-Airflow HEPA Filtration",
+        "desc": "Engineered HEPA air filtration, surgical scrub zones, and dedicated autoclave sterility protocols to reduce post-operative infection risk."
       },
       {
         "name": "Optical Biometry & Ultrasonic A/B-Scan",
@@ -1047,16 +1047,16 @@
       }
     ],
     "sterilityBadge": "Infection Control Protocols",
-    "sterilityTitle": "Zero-Tolerance Sterility & Cleanroom Airflow",
-    "sterilityDesc": "Post-operative endophthalmitis is the most critical risk in intraocular surgery. At Nirvaya, our modular operating theatre is built to Class 100 HEPA air filtration standards, maintaining constant positive pressure air exchange and micro-particulate elimination.",
+    "sterilityTitle": "Zero-Tolerance Sterility & Laminar-Airflow Filtration",
+    "sterilityDesc": "Post-operative endophthalmitis is the most critical risk in intraocular surgery. At Nirvaya, our modular operating theatre uses positive-pressure laminar-airflow HEPA filtration to maintain constant sterile air exchange.",
     "sterilityBullets": [
-      "ISO 5 / Class 100 HEPA laminar airflow directly over surgical field",
+      "Laminar-airflow HEPA filtration directed over the surgical field",
       "Dedicated multi-stage autoclave sterilization protocols",
       "Single-use sterile surgical consumables and micro-vitrectomy cutters",
       "Regular microbial air sampling and strict OT entry isolation"
     ],
-    "cleanroomCardTitle": "Class 100 HEPA Cleanroom",
-    "cleanroomCardDesc": "Engineered to maintain less than 100 particles of size 0.5 micron per cubic foot of air, matching international ophthalmic surgical cleanroom benchmarks.",
+    "cleanroomCardTitle": "Laminar-Airflow HEPA OT",
+    "cleanroomCardDesc": "Engineered positive-pressure HEPA air handling and sealed antimicrobial modular surfaces designed for ophthalmic surgical infection control.",
     "cleanroomCardFoot": "Designed for safe same-day vitrectomy & cataract discharge."
   },
   "preBookPage": {
@@ -1120,7 +1120,7 @@
         "desc": "Discrete 30-minute consultation window."
       },
       {
-        "title": "Class 100 HEPA OT",
+        "title": "Laminar-Airflow HEPA OT",
         "desc": "Super-specialty vitreoretinal & phaco surgical suite."
       }
     ],

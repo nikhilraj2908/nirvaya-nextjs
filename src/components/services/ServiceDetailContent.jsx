@@ -405,10 +405,10 @@ export default function ServiceDetailContent({ service: rawService }) {
                       {t.clinic.medicalDirector}
                     </h3>
                     <p className="text-xs text-[#C59B27] font-semibold">
-                      MD (AIIMS New Delhi)
+                      {t.doctor.designation}
                     </p>
-                    <p className="text-[11px] text-slate-500">
-                      DNB, FVRS, FAICO Retina (Gold Medalist)
+                    <p className="text-[11px] text-slate-500 leading-snug mt-0.5">
+                      {t.clinic.qualifications}
                     </p>
                   </div>
                 </div>

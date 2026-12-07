@@ -28,10 +28,10 @@ export default function HomePage() {
       {/* 4. Core Clinical Specialties (4 Flagship Focus Areas) */}
       <SpecialtiesSection />
 
-      {/* 5. Specialist Spotlight: Dr Sandhya Gaur */}
+      {/* 5. Specialist Spotlight: Dr. Sandhya Gaur */}
       <DoctorSection />
 
-      {/* 6. Clinical Technology & OT Cleanroom Facility (3 Core Pillars) */}
+      {/* 6. Clinical Technology & Laminar-Airflow HEPA OT Facility (3 Core Pillars) */}
       <TechnologySection />
 
       {/* 7. Clinical Knowledge Hub: Articles & Research Publications */}

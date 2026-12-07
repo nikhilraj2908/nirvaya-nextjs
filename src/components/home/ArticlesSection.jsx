@@ -17,7 +17,7 @@ export default function ArticlesSection() {
   const articleContent = {
     'diabetic-retinopathy-guide': {
       title: 'Why People with Diabetes Need Annual Dilated Retina Examinations',
-      author: 'Dr Sandhya Gaur (MD AIIMS, FVRS)',
+      author: 'Dr. Sandhya Gaur — Ophthalmologist & Vitreoretinal Surgeon',
       date: 'Published for Patient Education',
       body: (
         <div className="space-y-4 text-slate-700 text-sm leading-relaxed">
@@ -42,7 +42,7 @@ export default function ArticlesSection() {
     },
     'modern-cataract-iol-choices': {
       title: 'Understanding Monofocal vs Toric vs Multifocal IOLs for Cataract Surgery',
-      author: 'Dr Sandhya Gaur (MD AIIMS, FVRS)',
+      author: 'Dr. Sandhya Gaur — Ophthalmologist & Vitreoretinal Surgeon',
       date: 'Published for Patient Education',
       body: (
         <div className="space-y-4 text-slate-700 text-sm leading-relaxed">
@@ -66,7 +66,7 @@ export default function ArticlesSection() {
     },
     'what-is-rop-screening': {
       title: 'What Every Parent of a Preterm Baby Must Know About ROP',
-      author: 'Dr Sandhya Gaur (MD AIIMS, FVRS)',
+      author: 'Dr. Sandhya Gaur — Ophthalmologist & Vitreoretinal Surgeon',
       date: 'Published for Patient Education',
       body: (
         <div className="space-y-4 text-slate-700 text-sm leading-relaxed">

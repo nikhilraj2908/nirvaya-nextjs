@@ -8,7 +8,7 @@ export const revalidate = 60; // Cache on Vercel Edge CDN with ISR
 export const metadata = {
   title: 'Clinical Eye Care Articles & Guides | Nirvaya Eyecare Bhopal',
   description:
-    'Patient educational articles, surgical guides, and evidence-based eye health information by Dr Sandhya Gaur (MD AIIMS) at Nirvaya Eyecare Centre, Bhopal.',
+    'Patient educational articles, surgical guides, and evidence-based eye health information by Dr. Sandhya Gaur at Nirvaya Eyecare Centre, Bhopal.',
   alternates: {
     canonical: 'https://nirvayaeyecare.com/article'
   },

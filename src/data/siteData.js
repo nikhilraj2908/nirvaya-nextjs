@@ -251,10 +251,10 @@ export const CONDITIONS_TREATED = [
 ];
 
 export const DOCTOR_PROFILE = {
-  name: "Dr Sandhya Gaur",
+  name: "Dr. Sandhya Gaur",
   image: "/assets/dr-sandhya-gaur-portrait.jpg",
-  designation: "Medical Director & Chief Vitreoretinal Surgeon",
-  degrees: "MD Ophthalmology (AIIMS New Delhi) · DNB · FVRS (Vitreoretina & Uvea) · FAICO Retina (Gold Medalist)",
+  designation: "Ophthalmologist & Vitreoretinal Surgeon",
+  degrees: "MD Ophthalmology (AIIMS, New Delhi) · DNB · FVRS (Vitreoretina & Uvea) · FAICO (Retina & Vitreous) – Gold Medalist",
   qualifications: [
     { title: "MD (Ophthalmology)", institution: "All India Institute of Medical Sciences (AIIMS), New Delhi", note: "Dr. R.P. Centre for Ophthalmic Sciences" },
     { title: "DNB (Ophthalmology)", institution: "National Board of Examinations (NBE)", note: "New Delhi" },
@@ -318,9 +318,9 @@ export const TECHNOLOGY_FACILITIES = [
     features: ["Uniform spot laser profile", "Short pulse duration options", "Minimal collateral tissue heating"]
   },
   {
-    title: "Modular Positive-Pressure HEPA Clean Air OT",
+    title: "Modular Positive-Pressure Laminar-Airflow HEPA OT",
     category: "Infection Control",
-    description: "Dedicated ophthalmic surgical theatre engineered with Class 100 laminar airflow and continuous air exchanges to maintain zero-compromise surgical asepsis.",
+    description: "Dedicated ophthalmic surgical theatre engineered with laminar-airflow HEPA filtration and continuous air exchanges to maintain zero-compromise surgical asepsis.",
     features: ["HEPA-filtered laminar airflow", "Seamless anti-microbial surfaces", "Strict protocol sterilization monitoring"]
   },
   {

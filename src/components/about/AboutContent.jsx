@@ -121,7 +121,7 @@ export default function AboutContent() {
               </div>
             </div>
 
-            {/* Right Card: Clinical Director Spotlight */}
+            {/* Right Card: Lead Specialist Spotlight */}
             <div className="lg:col-span-5">
               <div className="relative rounded-2xl bg-gradient-to-b from-[#0A1E3F] to-[#061226] text-white p-8 sm:p-10 shadow-xl border border-slate-700/80 overflow-hidden">
                 <div className="absolute top-0 right-0 w-48 h-48 bg-[#DFBF64]/10 rounded-full blur-2xl pointer-events-none" />

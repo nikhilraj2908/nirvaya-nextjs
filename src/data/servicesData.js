@@ -116,13 +116,13 @@ export const SERVICES_DATA = {
     badgeColor: 'gold',
     image: '/images/specialties/vitreoretinal-surgery.jpg',
     metaTitle: 'Vitreoretinal Surgery & Vitrectomy in Bhopal | Nirvaya Eyecare',
-    metaDescription: 'Advanced sutureless 25G/27G vitrectomy for retinal detachment, macular hole, diabetic bleeding and trauma by AIIMS-trained surgeon Dr Sandhya Gaur in Bhopal.',
+    metaDescription: 'Advanced sutureless 25G/27G vitrectomy for retinal detachment, macular hole, diabetic bleeding and trauma by AIIMS-trained surgeon Dr. Sandhya Gaur in Bhopal.',
     preBookValue: 'Vitreoretinal Surgery',
     preBookButtonText: 'Pre-book a Slot for Vitreoretinal Surgery',
-    heroLead: 'Sutureless micro-incision vitrectomy surgery (MIVS) performed by AIIMS-trained vitreoretinal specialist Dr. Sandhya Gaur in a Class 100 HEPA-filtered cleanroom operating theater in Bhopal.',
+    heroLead: 'Sutureless micro-incision vitrectomy surgery (MIVS) performed by AIIMS-trained, fellowship-trained vitreoretinal surgeon Dr. Sandhya Gaur in a laminar-airflow HEPA OT in Bhopal.',
     quickStats: [
       { label: 'Surgical Technique', value: '25G / 27G Sutureless MIVS' },
-      { label: 'Sterility Standard', value: 'Class 100 HEPA Cleanroom OT' },
+      { label: 'Sterility Standard', value: 'Laminar-Airflow HEPA OT' },
       { label: 'Discharge', value: 'Same-Day Daycare Discharge' },
       { label: 'Anesthesia', value: 'Local Monitored Block (Painless)' }
     ],
@@ -163,7 +163,7 @@ export const SERVICES_DATA = {
       },
       {
         step: '02',
-        title: 'Class 100 Cleanroom Micro-Incision Surgery',
+        title: 'Laminar-Airflow HEPA Micro-Incision Surgery',
         desc: 'Micro-cannulas placed trans-conjunctivally. Vitreous gel removed and membrane peeling executed with sub-micron precision.'
       },
       {
@@ -351,7 +351,7 @@ export const SERVICES_DATA = {
       {
         step: '02',
         title: 'Sterile Surgical Preparation',
-        desc: 'Eye cleansed with povidone-iodine and numbing drops applied. Done in our Class 100 cleanroom to ensure near-zero infection risk.'
+        desc: 'Eye cleansed with povidone-iodine and numbing drops applied. Performed in our Laminar-Airflow HEPA OT to ensure stringent infection control.'
       },
       {
         step: '03',

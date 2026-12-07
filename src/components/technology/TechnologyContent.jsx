@@ -99,7 +99,7 @@ export default function TechnologyContent() {
         </Container>
       </section>
 
-      {/* Sterility & Class 100 HEPA Cleanroom Section */}
+      {/* Sterility & Laminar-Airflow HEPA OT Section */}
       <section className="py-20 lg:py-24 bg-white border-b border-slate-200">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">

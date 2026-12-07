@@ -54,10 +54,10 @@ export const metadata = {
     default: 'Nirvaya Eyecare Centre | Specialist-led Retina, Cataract & Comprehensive Eye Care in Bhopal',
     template: '%s | Nirvaya Eyecare Centre'
   },
-  description: 'Nirvaya Eyecare Centre is a specialist-led day-care eye centre in Bhopal focused on vitreo-retinal surgery, cataract, diabetic retinopathy, ROP, and comprehensive eye care. Directed by Dr Sandhya Gaur (MD AIIMS, FVRS).',
+  description: 'Nirvaya Eyecare Centre is a specialist-led day-care eye centre in Bhopal focused on vitreo-retinal surgery, cataract, diabetic retinopathy, ROP, and comprehensive eye care. Led by Dr. Sandhya Gaur — Ophthalmologist & Vitreoretinal Surgeon.',
   keywords: [
     'Nirvaya Eyecare Centre',
-    'Dr Sandhya Gaur',
+    'Dr. Sandhya Gaur',
     'retina specialist Bhopal',
     'cataract surgery Bhopal',
     'diabetic eye care',
@@ -67,7 +67,7 @@ export const metadata = {
     'Ayodhya Bypass Road eye clinic',
     'macular degeneration injection'
   ],
-  authors: [{ name: 'Dr Sandhya Gaur' }, { name: 'M/s Nirvaya Health' }],
+  authors: [{ name: 'Dr. Sandhya Gaur' }, { name: 'M/s Nirvaya Health' }],
   creator: 'Nirvaya Eyecare Centre',
   publisher: 'M/s Nirvaya Health',
   formatDetection: {
@@ -77,7 +77,7 @@ export const metadata = {
   },
   openGraph: {
     title: 'Nirvaya Eyecare Centre | Specialist-led Eye Care in Bhopal',
-    description: 'Advanced Vitreo-Retinal & Micro-Incision Cataract Surgery Centre led by Dr Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)).',
+    description: 'Retina, Vitreous & Uvea specialist — AIIMS-trained, fellowship-trained vitreoretinal surgeon Dr. Sandhya Gaur (MD Ophthalmology (AIIMS, New Delhi) · DNB · FVRS (Vitreoretina & Uvea) · FAICO (Retina & Vitreous) – Gold Medalist).',
     url: 'https://nirvayaeyecare.com',
     siteName: 'Nirvaya Eyecare Centre',
     locale: 'en_IN',
@@ -94,7 +94,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Nirvaya Eyecare Centre | Specialist-led Eye Care in Bhopal',
-    description: 'Advanced Vitreo-Retinal & Micro-Incision Cataract Surgery Centre led by Dr Sandhya Gaur (MD AIIMS).',
+    description: 'Ophthalmologist & Vitreoretinal Surgeon — Bhopal. Led by Dr. Sandhya Gaur (MD Ophthalmology, AIIMS New Delhi).',
     images: ['/assets/img1.webp']
   },
   icons: {
@@ -155,9 +155,9 @@ const clinicJsonLd = {
       ],
       'founder': {
         '@type': 'Person',
-        'name': 'Dr Sandhya Gaur',
-        'jobTitle': 'Medical Director & Senior Vitreo-Retinal Surgeon',
-        'alumniOf': 'All India Institute of Medical Sciences (AIIMS New Delhi)',
+        'name': 'Dr. Sandhya Gaur',
+        'jobTitle': 'Ophthalmologist & Vitreoretinal Surgeon',
+        'alumniOf': 'All India Institute of Medical Sciences (AIIMS, New Delhi)',
         'honorificPrefix': 'Dr.',
         'medicalSpecialty': 'Vitreoretinal Surgery'
       }
@@ -165,11 +165,11 @@ const clinicJsonLd = {
     {
       '@type': 'Physician',
       '@id': 'https://nirvayaeyecare.com/#physician',
-      'name': 'Dr Sandhya Gaur',
-      'jobTitle': 'Senior Consultant Vitreo-Retinal Surgeon',
+      'name': 'Dr. Sandhya Gaur',
+      'jobTitle': 'Ophthalmologist & Vitreoretinal Surgeon',
       'medicalSpecialty': 'Vitreoretinal Surgery',
-      'alumniOf': 'AIIMS New Delhi',
-      'award': 'FAICO Retina Gold Medalist',
+      'alumniOf': 'AIIMS, New Delhi',
+      'award': 'FAICO (Retina & Vitreous) – Gold Medalist',
       'worksFor': {
         '@id': 'https://nirvayaeyecare.com/#medicalbusiness'
       }

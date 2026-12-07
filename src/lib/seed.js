@@ -106,7 +106,7 @@ export async function ensureDatabaseSeeded(force = false) {
         },
         {
           id: 'usr-doctor-01',
-          name: 'Dr Sandhya Gaur',
+          name: 'Dr. Sandhya Gaur',
           email: 'doctor.sandhya@nirvaya.com',
           phone: '9826056789',
           passwordHash: defaultPasswordHash,

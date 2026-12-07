@@ -734,7 +734,7 @@ export default function RefractiveSurgeryGuide() {
             </h3>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
               Book your comprehensive Pentacam tomography and suitability evaluation with Dr.
-              Sandhya Gaur (MD AIIMS) at Nirvaya Eyecare Centre, Bhopal. Discover which procedure is
+              Sandhya Gaur (Ophthalmologist &amp; Vitreoretinal Surgeon — Bhopal) at Nirvaya Eyecare Centre. Discover which procedure is
               safest for your eyes.
             </p>
           </div>
