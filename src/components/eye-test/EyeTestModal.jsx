@@ -221,10 +221,10 @@ export default function EyeTestModal({
       {/* Main Modal Window */}
       <div
         ref={modalRef}
-        className="relative w-full max-w-2xl bg-white rounded-3xl sm:rounded-[2rem] border border-slate-200/90 shadow-[0_25px_70px_rgba(10,30,63,0.35)] overflow-hidden z-10 flex flex-col max-h-[92vh] sm:max-h-[90vh] my-auto animate-in fade-in zoom-in-95 duration-200"
+        className="relative w-full max-w-2xl sm:max-w-3xl bg-white rounded-3xl sm:rounded-[2rem] border border-slate-200/90 shadow-[0_25px_70px_rgba(10,30,63,0.35)] overflow-hidden z-10 flex flex-col max-h-[96vh] sm:max-h-[94vh] my-auto animate-in fade-in zoom-in-95 duration-200"
       >
         {/* Modal Top Header Bar */}
-        <div className="px-5 sm:px-7 py-3.5 border-b border-slate-100 flex items-center justify-between bg-white shrink-0">
+        <div className="px-4 sm:px-6 py-2.5 sm:py-3 border-b border-slate-100 flex items-center justify-between bg-white shrink-0">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-[#DFBF64] animate-pulse" />
             <h2 id="eye-test-modal-title" className="text-xs sm:text-sm font-bold text-[#0A1E3F] tracking-tight font-heading">

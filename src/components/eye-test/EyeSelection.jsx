@@ -10,7 +10,7 @@ export default function EyeSelection({ currentEye, onStartTest }) {
   const coveringEyeLabel = isRightEye ? 'LEFT' : 'RIGHT';
 
   return (
-    <div className="p-6 sm:p-8 max-w-xl mx-auto flex flex-col items-center text-center space-y-6 animate-in fade-in zoom-in-95 duration-200">
+    <div className="p-4 sm:p-6 max-w-xl mx-auto flex flex-col items-center text-center space-y-4 sm:space-y-5 animate-in fade-in zoom-in-95 duration-200">
       {/* Eye Badge & Illustration */}
       <div className="relative">
         <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-tr from-[#0A1E3F] via-[#16325C] to-slate-900 border-2 border-[#C59B27]/40 flex items-center justify-center text-white shadow-xl">

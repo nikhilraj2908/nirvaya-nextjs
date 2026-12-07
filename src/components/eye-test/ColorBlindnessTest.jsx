@@ -165,9 +165,9 @@ export default function ColorBlindnessTest({ onComplete }) {
   };
 
   return (
-    <div className="p-4 sm:p-6 max-w-xl mx-auto flex flex-col items-center space-y-4 animate-in fade-in zoom-in-95 duration-200">
+    <div className="p-3.5 sm:p-5 max-w-2xl mx-auto flex flex-col items-center space-y-2.5 sm:space-y-3 animate-in fade-in zoom-in-95 duration-200">
       {/* Top Header Row */}
-      <div className="w-full flex items-center justify-between gap-2 border-b border-slate-200/80 pb-2.5">
+      <div className="w-full flex items-center justify-between gap-2 border-b border-slate-200/80 pb-2">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-[#0A1E3F] text-white">
           <Palette className="w-3.5 h-3.5 text-[#DFBF64]" />
           <span>Color Vision Test</span>
@@ -180,63 +180,53 @@ export default function ColorBlindnessTest({ onComplete }) {
         </div>
       </div>
 
-      {/* Eye Instruction Banner: Keep Both Eyes Open */}
-      <div className="w-full bg-blue-50/70 border border-blue-200/80 rounded-2xl p-2.5 sm:p-3 flex items-center justify-between gap-3 text-left">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-[#0A1E3F] text-emerald-400 flex items-center justify-center shrink-0">
-            <Eye className="w-4 h-4" />
+      {/* Compact Eye Instruction Banner: Keep Both Eyes Open */}
+      <div className="w-full bg-blue-50/70 border border-blue-200/80 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-left">
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="w-7 h-7 rounded-lg bg-[#0A1E3F] text-emerald-400 flex items-center justify-center shrink-0">
+            <Eye className="w-3.5 h-3.5" />
           </div>
-          <div>
-            <span className="text-xs font-bold text-[#0A1E3F] flex items-center gap-1.5">
-              Keep Both Eyes Open
-              <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                Both Eyes
-              </span>
-            </span>
-            <span className="text-[11px] text-slate-600 block mt-0.5">
-              Keep both eyes open. Wear your everyday glasses/lenses if you use them.
-            </span>
+          <div className="text-[11px] text-slate-700 leading-tight truncate sm:whitespace-normal">
+            <strong className="text-[#0A1E3F]">Keep Both Eyes Open</strong> — Wear everyday glasses/lenses if you use them.
           </div>
         </div>
 
-        <div className="hidden sm:flex items-center gap-1 text-[11px] font-semibold text-slate-500 bg-white px-2.5 py-1 rounded-full border border-slate-200 shrink-0">
-          <Hand className="w-3.5 h-3.5 text-[#C59B27]" />
+        <div className="hidden sm:flex items-center gap-1 text-[10.5px] font-semibold text-slate-500 bg-white px-2 py-0.5 rounded-full border border-slate-200 shrink-0">
+          <Hand className="w-3 h-3 text-[#C59B27]" />
           <span>~40–50 cm</span>
         </div>
       </div>
 
       {/* Instruction question */}
-      <div className="text-center space-y-1">
-        <p className="text-sm sm:text-base font-bold text-[#0A1E3F]">
-          What number do you see in the circle?
-        </p>
-        <p className="text-xs text-slate-500">
-          Observe the colored circle below and choose the number that stands out.
-        </p>
-      </div>
+      <p className="text-sm sm:text-base font-bold text-[#0A1E3F] text-center leading-snug">
+        What number do you see in the circle?
+      </p>
 
-      {/* Ishihara Plate Display */}
-      <div className="p-2 sm:p-4 rounded-3xl bg-white border border-slate-200 shadow-md">
-        <IshiharaPlateSVG plate={activePlate} />
-      </div>
+      {/* Side-by-Side Plate & Options */}
+      <div className="w-full flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 py-1">
+        {/* Ishihara Plate Display */}
+        <div className="p-2.5 sm:p-3 rounded-3xl bg-white border border-slate-200 shadow-md w-[170px] sm:w-[215px] shrink-0">
+          <IshiharaPlateSVG plate={activePlate} />
+        </div>
 
-      {/* Multiple Choice Options */}
-      <div className="w-full max-w-xs grid grid-cols-2 gap-2.5 pt-1">
-        {activePlate.options.map((option) => (
-          <button
-            key={option}
-            type="button"
-            onClick={() => handleSelect(option)}
-            disabled={Boolean(selectedOption)}
-            className={`py-3 px-4 rounded-2xl font-bold text-sm sm:text-base border-2 transition-all cursor-pointer shadow-xs active:scale-95 ${
-              selectedOption === option
-                ? 'bg-[#0A1E3F] border-[#0A1E3F] text-[#DFBF64] ring-4 ring-[#DFBF64]/20'
-                : 'bg-white border-slate-200 hover:border-[#DFBF64] text-[#0A1E3F] hover:bg-slate-50'
-            }`}
-          >
-            {option}
-          </button>
-        ))}
+        {/* Multiple Choice Options */}
+        <div className="w-full max-w-xs sm:w-64 grid grid-cols-2 gap-2.5">
+          {activePlate.options.map((option) => (
+            <button
+              key={option}
+              type="button"
+              onClick={() => handleSelect(option)}
+              disabled={Boolean(selectedOption)}
+              className={`py-3 px-4 rounded-2xl font-bold text-sm sm:text-base border-2 transition-all cursor-pointer shadow-xs active:scale-95 ${
+                selectedOption === option
+                  ? 'bg-[#0A1E3F] border-[#0A1E3F] text-[#DFBF64] ring-4 ring-[#DFBF64]/20'
+                  : 'bg-white border-slate-200 hover:border-[#DFBF64] text-[#0A1E3F] hover:bg-slate-50'
+              }`}
+            >
+              {option}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );

@@ -22,50 +22,39 @@ export default function AstigmatismTest({ onComplete }) {
   };
 
   return (
-    <div className="p-4 sm:p-6 max-w-xl mx-auto flex flex-col items-center space-y-3.5 animate-in fade-in zoom-in-95 duration-200">
+    <div className="p-3.5 sm:p-5 max-w-2xl mx-auto flex flex-col items-center space-y-2.5 sm:space-y-3 animate-in fade-in zoom-in-95 duration-200">
       {/* Top Header */}
-      <div className="text-center space-y-1">
-        <h3 className="font-heading text-lg sm:text-xl font-extrabold text-[#0A1E3F]">
+      <div className="text-center space-y-0.5">
+        <h3 className="font-heading text-base sm:text-lg font-extrabold text-[#0A1E3F]">
           Astigmatism Test
         </h3>
-        <p className="text-sm sm:text-base font-bold text-[#0A1E3F]">
+        <p className="text-xs sm:text-sm font-bold text-[#0A1E3F]">
           Do all radiating lines appear equally dark and sharp?
-        </p>
-        <p className="text-xs text-slate-500 max-w-sm mx-auto">
-          Focus on the central dot. Check whether every radiating spoke looks uniform in shade, or if some lines look darker.
         </p>
       </div>
 
-      {/* Eye Instruction Banner: Keep Both Eyes Open */}
-      <div className="w-full bg-blue-50/70 border border-blue-200/80 rounded-2xl p-2.5 sm:p-3 flex items-center justify-between gap-3 text-left">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-[#0A1E3F] text-emerald-400 flex items-center justify-center shrink-0">
-            <Eye className="w-4 h-4" />
+      {/* Compact Eye Instruction Banner: Keep Both Eyes Open */}
+      <div className="w-full bg-blue-50/70 border border-blue-200/80 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-left">
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="w-7 h-7 rounded-lg bg-[#0A1E3F] text-emerald-400 flex items-center justify-center shrink-0">
+            <Eye className="w-3.5 h-3.5" />
           </div>
-          <div>
-            <span className="text-xs font-bold text-[#0A1E3F] flex items-center gap-1.5">
-              Keep Both Eyes Open
-              <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                Both Eyes
-              </span>
-            </span>
-            <span className="text-[11px] text-slate-600 block mt-0.5">
-              Look with both eyes open (wear your everyday glasses if you use them).
-            </span>
+          <div className="text-[11px] text-slate-700 leading-tight truncate sm:whitespace-normal">
+            <strong className="text-[#0A1E3F]">Keep Both Eyes Open</strong> — Wear everyday glasses if you use them.
           </div>
         </div>
 
-        <div className="hidden sm:flex items-center gap-1 text-[11px] font-semibold text-slate-500 bg-white px-2.5 py-1 rounded-full border border-slate-200 shrink-0">
-          <Hand className="w-3.5 h-3.5 text-[#C59B27]" />
+        <div className="hidden sm:flex items-center gap-1 text-[10.5px] font-semibold text-slate-500 bg-white px-2 py-0.5 rounded-full border border-slate-200 shrink-0">
+          <Hand className="w-3 h-3 text-[#C59B27]" />
           <span>~40–50 cm</span>
         </div>
       </div>
 
       {/* Sunburst Fan Chart */}
-      <div className="w-full max-w-sm aspect-[4/3] rounded-3xl bg-white border-2 border-slate-200 flex flex-col items-center justify-center p-4 shadow-sm relative select-none">
+      <div className="w-full max-w-[300px] sm:max-w-sm rounded-2xl bg-white border-2 border-slate-200 flex flex-col items-center justify-center px-4 py-3 shadow-sm relative select-none">
         <svg
           viewBox="-110 -85 220 100"
-          className="w-full h-auto max-w-[280px]"
+          className="w-full h-auto max-w-[230px] sm:max-w-[250px]"
           shapeRendering="geometricPrecision"
           aria-label="Astigmatic Fan Chart"
         >

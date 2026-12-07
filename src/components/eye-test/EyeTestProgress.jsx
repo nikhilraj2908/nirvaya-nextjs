@@ -48,7 +48,7 @@ export default function EyeTestProgress({ currentStep }) {
   const activeStageIndex = STAGES.findIndex((s) => s.steps.includes(currentStep));
 
   return (
-    <div className="w-full px-4 sm:px-8 pt-3 pb-2.5 border-b border-slate-100 bg-white">
+    <div className="w-full px-4 sm:px-8 pt-2 pb-2 border-b border-slate-100 bg-white shrink-0">
       <div className="max-w-xl mx-auto flex items-start justify-between">
         {STAGES.map((stage, idx) => {
           const isDone = idx < activeStageIndex;
@@ -57,9 +57,9 @@ export default function EyeTestProgress({ currentStep }) {
           return (
             <React.Fragment key={stage.id}>
               {/* Stage Step Node */}
-              <div className="flex flex-col items-center gap-1.5 shrink-0">
+              <div className="flex flex-col items-center gap-1 shrink-0">
                 <div
-                  className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300 ${
+                  className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center text-[11px] font-bold transition-all duration-300 ${
                     isDone
                       ? 'bg-[#0EAE8A] text-white shadow-xs'
                       : isCurrent
