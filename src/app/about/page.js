@@ -4,7 +4,7 @@ import AboutContent from '@/components/about/AboutContent';
 export const metadata = {
   title: 'About Nirvaya Eyecare Centre | Dr Sandhya Gaur (MD AIIMS)',
   description:
-    'Learn about Nirvaya Eyecare Centre in Bhopal. Founded by Dr Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, (FAICO Retina Gold Medalist)) with dedicated Day-Care vitreoretinal surgery and Class 100 HEPA cleanroom OT.',
+    'Learn about Nirvaya Eyecare Centre in Bhopal. Led by Dr Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)) — a dedicated Day-Care eye institution with retina, cataract, diagnostics, optical, and pharmacy.',
   alternates: {
     canonical: 'https://nirvayaeyecare.com/about'
   },

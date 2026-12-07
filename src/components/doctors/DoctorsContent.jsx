@@ -87,7 +87,7 @@ export default function DoctorsContent() {
                   {t.clinic.medicalDirector}
                 </h1>
                 <p className="text-base sm:text-lg text-[#DFBF64] font-medium leading-relaxed mt-1">
-                  MD (AIIMS New Delhi) • DNB • FVRS • (FAICO Retina Gold Medalist)
+                  {t.clinic.qualifications}
                 </p>
               </div>
             </div>

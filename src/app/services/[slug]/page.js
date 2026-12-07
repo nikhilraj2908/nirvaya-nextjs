@@ -24,7 +24,7 @@ export async function generateMetadata({ params }) {
     title: service.metaTitle || `${service.title} in Bhopal | Nirvaya Eyecare`,
     description:
       service.metaDescription ||
-      `Expert ${service.title} by Dr Sandhya Gaur (MD AIIMS) at Nirvaya Eyecare Centre, Ayodhya Bypass Road, Bhopal.`,
+      `Expert ${service.title} by Dr Sandhya Gaur (MD AIIMS) at Nirvaya Eyecare Centre, Danish Kunj Road, Bhopal.`,
     alternates: {
       canonical: `https://nirvayaeyecare.com/services/${service.slug}`
     },

@@ -15,10 +15,20 @@ import {
   Microscope,
   MapPin,
   ArrowRight,
-  Phone
+  Phone,
+  Glasses,
+  Pill,
+  Building2,
+  Users,
+  Stethoscope,
+  Eye,
+  HeartHandshake,
+  Activity
 } from 'lucide-react';
 
 const pillarIcons = [ShieldCheck, Award, Microscope, Heart];
+const facilityIcons = [Microscope, Glasses, Pill, Building2];
+const teamIcons = [Eye, Stethoscope, Activity, HeartHandshake, Users];
 
 export default function AboutContent() {
   const { t } = useLanguage();
@@ -93,7 +103,7 @@ export default function AboutContent() {
                 <p>
                   <strong className="text-[#0A1E3F]">{t.clinic.name}</strong> {a.storyP2Prefix}{' '}
                   <strong className="text-[#0A1E3F]">
-                    {t.clinic.medicalDirector} ({t.clinic.qualifications})
+                    {t.clinic.medicalDirector}
                   </strong>{' '}
                   {a.storyP2Suffix}
                 </p>
@@ -135,7 +145,7 @@ export default function AboutContent() {
                         {t.clinic.medicalDirector}
                       </h3>
                       <p className="text-xs text-[#DFBF64] font-medium mt-1 leading-snug">
-                        MD (AIIMS New Delhi) • DNB • FVRS • (FAICO Retina Gold Medalist)
+                        {t.clinic.qualifications}
                       </p>
                       <p className="text-xs text-slate-400 mt-0.5">
                         {a.cardRole}
@@ -212,6 +222,95 @@ export default function AboutContent() {
               );
             })}
           </div>
+        </Container>
+      </section>
+
+      {/* Institutional Care Beyond Retina: Diagnostics, Optical & Pharmacy */}
+      <section className="py-20 lg:py-24 bg-white border-b border-slate-200/80">
+        <Container>
+          <SectionHeading
+            align="left"
+            eyebrow={a.facilitiesEyebrow}
+            title={a.facilitiesTitle}
+            description={a.facilitiesDesc}
+            className="mb-12 max-w-3xl"
+          />
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {(a.facilities || []).map((item, idx) => {
+              const Icon = facilityIcons[idx] || Building2;
+              return (
+                <div
+                  key={idx}
+                  className="bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200/80 hover:border-[#C59B27]/60 shadow-2xs hover:shadow-md transition-all duration-300 flex flex-col"
+                >
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <div className="w-11 h-11 rounded-xl bg-[#0A1E3F] text-[#DFBF64] flex items-center justify-center shrink-0">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-50 text-[#8C6D1F] border border-[#C59B27]/30">
+                      {item.tag}
+                    </span>
+                  </div>
+                  <h3 className="font-heading text-base sm:text-lg font-bold text-[#0A1E3F] mb-2 leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </Container>
+      </section>
+
+      {/* Our Multidisciplinary Team */}
+      <section className="py-20 lg:py-24 bg-slate-50 border-b border-slate-200/80">
+        <Container>
+          <SectionHeading
+            align="left"
+            eyebrow={a.teamEyebrow}
+            title={a.teamTitle}
+            description={a.teamDesc}
+            className="mb-10 max-w-3xl"
+          />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {(a.teamRoles || []).map((role, idx) => {
+              const Icon = teamIcons[idx] || Users;
+              return (
+                <div
+                  key={idx}
+                  className="bg-white rounded-2xl p-6 border border-slate-200/90 hover:border-[#0A1E3F]/30 shadow-2xs hover:shadow-md transition-all duration-300 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-4">
+                      <div className="w-10 h-10 rounded-xl bg-[#0A1E3F]/5 text-[#0A1E3F] border border-slate-200 flex items-center justify-center shrink-0">
+                        <Icon className="w-5 h-5 text-[#C59B27]" />
+                      </div>
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+                        {role.badge}
+                      </span>
+                    </div>
+                    <h3 className="font-heading text-base sm:text-lg font-bold text-[#0A1E3F] mb-2">
+                      {role.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      {role.desc}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {a.teamLeadNote && (
+            <div className="mt-8 p-4 sm:p-5 rounded-2xl bg-[#0A1E3F] text-slate-200 text-xs sm:text-sm flex items-center gap-3 border border-slate-800">
+              <ShieldCheck className="w-5 h-5 text-[#DFBF64] shrink-0" />
+              <span>{a.teamLeadNote}</span>
+            </div>
+          )}
         </Container>
       </section>
 

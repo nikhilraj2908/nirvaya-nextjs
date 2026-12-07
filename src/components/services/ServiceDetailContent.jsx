@@ -408,7 +408,7 @@ export default function ServiceDetailContent({ service: rawService }) {
                       MD (AIIMS New Delhi)
                     </p>
                     <p className="text-[11px] text-slate-500">
-                      DNB, FVRS, (FAICO Retina Gold Medalist)
+                      DNB, FVRS, FAICO Retina (Gold Medalist)
                     </p>
                   </div>
                 </div>

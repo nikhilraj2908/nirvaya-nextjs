@@ -1,7 +1,7 @@
 /**
  * Authoritative clinical services directory for Nirvaya Eyecare Centre, Bhopal.
  * Curated from clinical documentation and patient care protocols guided by
- * Dr. Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, (FAICO Retina Gold Medalist)).
+ * Dr. Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)).
  */
 
 export const SERVICES_DATA = {

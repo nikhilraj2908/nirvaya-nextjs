@@ -35,14 +35,14 @@
     "tagline": "Specialist-led Retina, Cataract & Comprehensive Eye Care",
     "shortDescription": "A specialist-led day-care eye centre in Bhopal delivering evidence-based vitreo-retinal surgery, micro-incision cataract surgery, diabetic eye care, and pediatric ROP screening.",
     "medicalDirector": "Dr Sandhya Gaur",
-    "qualifications": "MD (AIIMS New Delhi), DNB, FVRS, (FAICO Retina Gold Medalist)",
+    "qualifications": "MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)",
     "addressLine1": "Plot No. 7, Rajvansh Colony",
     "addressLine2": "Ayodhya Bypass Road",
     "city": "Bhopal",
     "state": "Madhya Pradesh",
     "pincode": "462016",
     "landmark": "Near Ayodhya Nagar Square, Easy Parking Available",
-    "fullAddress": "Plot No. 7, Rajvansh Colony, Ayodhya Bypass Road, Bhopal, MP - 462016",
+    "fullAddress": "Plot No. 7, Rajvansh Colony, Danish Kunj Road, Bhopal, MP - 462016",
     "timings": {
       "weekdays": "Monday – Saturday: 9:30 AM – 7:30 PM",
       "sunday": "Sunday: 10:00 AM – 1:00 PM (Emergency & Prior Slots Only)",
@@ -61,13 +61,13 @@
     "emergencyCall": "Emergency 24/7",
     "preBookAppointment": "Pre-Book Appointment",
     "topBarAddressShort": "Bhopal",
-    "topBarAddress": "Ayodhya Bypass Road, Bhopal",
+    "topBarAddress": "Danish Kunj Road, Bhopal",
     "topBarOpd": "OPD: 9:30 AM – 7:30 PM (Mon–Sat)",
     "exploreAllServices": "Explore All Clinical Services Directory",
     "viewAllServicesArrow": "View All Services →",
     "whatsappDrawer": "WhatsApp",
     "callClinicDrawer": "Call Clinic",
-    "drawerFooter": "Ayodhya Bypass Road, Bhopal • Mon-Sat 9:30 AM - 7:30 PM"
+    "drawerFooter": "Danish Kunj Road, Bhopal • Mon-Sat 9:30 AM - 7:30 PM"
   },
   "navDropdown": {
     "services": [
@@ -137,8 +137,16 @@
       "headline": "Specialist-led Retina & Cataract Eye Care Center",
       "description": "Expert evaluation and personalised eye care for retina, cataract, diabetic eye disease, ROP and comprehensive ophthalmology in Bhopal.",
       "subDetail": "Equipped for delicate microsurgery and comprehensive medical retina management under Dr Sandhya Gaur.",
-      "tags": ["The Human Eye", "Vitreoretinal Surgery", "Phaco Cataract", "ROP Screening"],
-      "stat": { "label": "Lead Surgeon", "value": "AIIMS Alumna" }
+      "tags": [
+        "The Human Eye",
+        "Vitreoretinal Surgery",
+        "Phaco Cataract",
+        "ROP Screening"
+      ],
+      "stat": {
+        "label": "Lead Surgeon",
+        "value": "AIIMS Alumna"
+      }
     },
     {
       "stage": 1,
@@ -146,8 +154,15 @@
       "headline": "Cataract Surgery — Phaco & SICS",
       "description": "Modern micro-incision cataract surgery with premium intraocular lens options, backed by AIIMS training and published research on advanced IOL power calculation.",
       "subDetail": "Day-care stitchless phacoemulsification with rapid visual recovery.",
-      "tags": ["Micro-Phaco MICS", "Premium Toric & Multifocal IOLs", "Rapid 24h Recovery"],
-      "stat": { "label": "", "value": "Stitchless" }
+      "tags": [
+        "Micro-Phaco MICS",
+        "Premium Toric & Multifocal IOLs",
+        "Rapid 24h Recovery"
+      ],
+      "stat": {
+        "label": "",
+        "value": "Stitchless"
+      }
     },
     {
       "stage": 2,
@@ -155,8 +170,15 @@
       "headline": "Vitreoretinal Surgery — Vitrectomy",
       "description": "Advanced sutureless vitrectomy for retinal detachment, macular hole, vitreous haemorrhage, diabetic complications and complex posterior-segment disease.",
       "subDetail": "Ultra-high speed sutureless micro-incision vitrectomy surgery (MIVS 25G/27G).",
-      "tags": ["25G/27G MIVS", "Retinal Detachment", "Macular Hole Repair"],
-      "stat": { "label": "Cut Speed", "value": "10,000 cuts/min" }
+      "tags": [
+        "25G/27G MIVS",
+        "Retinal Detachment",
+        "Macular Hole Repair"
+      ],
+      "stat": {
+        "label": "Cut Speed",
+        "value": "10,000 cuts/min"
+      }
     },
     {
       "stage": 3,
@@ -164,8 +186,15 @@
       "headline": "Medical Retina, Lasers & Injections",
       "description": "Comprehensive care for diabetic retinopathy, age-related macular degeneration (AMD) and retinal vein occlusion — retinal laser photocoagulation and anti-VEGF intravitreal injections.",
       "subDetail": "High-definition optical coherence tomography (OCT) and targeted anti-VEGF therapy under strict aseptic protocols.",
-      "tags": ["Anti-VEGF Injections", "Green Laser Photocoagulation", "Diabetic Retinopathy"],
-      "stat": { "label": "Laser Wavelength", "value": "532nm Green Laser" }
+      "tags": [
+        "Anti-VEGF Injections",
+        "Green Laser Photocoagulation",
+        "Diabetic Retinopathy"
+      ],
+      "stat": {
+        "label": "Laser Wavelength",
+        "value": "532nm Green Laser"
+      }
     },
     {
       "stage": 4,
@@ -173,8 +202,15 @@
       "headline": "Comprehensive Eye Evaluation",
       "description": "Meticulous, dilated examination of the full visual pathway — from cornea to optic nerve — with modern retinal imaging for early, accurate diagnosis.",
       "subDetail": "Comprehensive screening for glaucoma, ischemic neuropathies, and vascular changes.",
-      "tags": ["Dilated Fundus Exam", "RNFL Analysis", "Optical Diagnostics"],
-      "stat": { "label": "Care Standard", "value": "Evidence-Based" }
+      "tags": [
+        "Dilated Fundus Exam",
+        "RNFL Analysis",
+        "Optical Diagnostics"
+      ],
+      "stat": {
+        "label": "Care Standard",
+        "value": "Evidence-Based"
+      }
     },
     {
       "stage": 5,
@@ -182,8 +218,15 @@
       "headline": "Uveitis & Inflammatory Eye Disease",
       "description": "Specialist diagnosis and treatment of uveitis — inflammation of the iris, ciliary body and choroid — including infective, autoimmune and paediatric uveitis, managed with targeted medical therapy.",
       "subDetail": "Systemic multi-disciplinary workup for complex ocular inflammation.",
-      "tags": ["Anterior & Posterior Uveitis", "Immunosuppressive Therapy", "Pediatric Uveitis"],
-      "stat": { "label": "Diagnostics", "value": "Targeted Immunology" }
+      "tags": [
+        "Anterior & Posterior Uveitis",
+        "Immunosuppressive Therapy",
+        "Pediatric Uveitis"
+      ],
+      "stat": {
+        "label": "Diagnostics",
+        "value": "Targeted Immunology"
+      }
     },
     {
       "stage": 6,
@@ -191,8 +234,15 @@
       "headline": "ROP — Retinopathy of Prematurity",
       "description": "Dedicated screening and timely laser / injection treatment of Retinopathy of Prematurity for premature and low-birth-weight babies — protecting the tiniest eyes in Bhopal.",
       "subDetail": "Time-sensitive bedside neonatal retina screening adhering to national AIIMS protocols.",
-      "tags": ["Preterm Neonates (<34 wks)", "Bedside Screening", "Diode Laser & Anti-VEGF"],
-      "stat": { "label": "Pediatric Service", "value": "Neonatal ROP" }
+      "tags": [
+        "Preterm Neonates (<34 wks)",
+        "Bedside Screening",
+        "Diode Laser & Anti-VEGF"
+      ],
+      "stat": {
+        "label": "Pediatric Service",
+        "value": "Neonatal ROP"
+      }
     }
   ],
   "trustStrip": [
@@ -219,7 +269,7 @@
     "lead": "Advanced retina care and precision cataract surgery, guided by experience and compassion.",
     "narrativePrefix": "every patient evaluation, dilated fundus scan, and surgical planning is overseen directly by senior Vitreo-Retinal specialist",
     "narrativeSuffix": "with zero assembly-line rushing.",
-    "p1": "At Nirvaya Eyecare Centre, every patient evaluation, dilated fundus scan, and surgical planning is overseen directly by senior Vitreo-Retinal specialist Dr Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, (FAICO Retina Gold Medalist)) with zero assembly-line rushing.",
+    "p1": "At Nirvaya Eyecare Centre, every patient evaluation, dilated fundus scan, and surgical planning is overseen directly by senior Vitreo-Retinal specialist Dr Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)) with zero assembly-line rushing.",
     "badges": {
       "aiims": {
         "title": "AIIMS Rigour",
@@ -239,7 +289,7 @@
     "card": {
       "badge": "Day-Care Surgical Excellence",
       "title": "Modern Outpatient & Surgical Centre",
-      "description": "Located along Ayodhya Bypass Road, Bhopal, custom-designed for rapid same-day recovery without stressful overnight stays.",
+      "description": "Located along Danish Kunj Road, Bhopal, custom-designed for rapid same-day recovery without stressful overnight stays.",
       "clinicalDirectorLabel": "Clinical Director:",
       "surgicalFocusLabel": "Surgical Focus:",
       "surgicalFocusValue": "Retina & Cataract",
@@ -262,7 +312,7 @@
   "doctor": {
     "eyebrow": "CHIEF VITREORETINAL SURGEON",
     "designation": "Medical Director & Chief Vitreoretinal Surgeon",
-    "degrees": "MD Ophthalmology (AIIMS New Delhi) · DNB · FVRS (Vitreoretina & Uvea) · (FAICO Retina Gold Medalist)",
+    "degrees": "MD Ophthalmology (AIIMS New Delhi) · DNB · FVRS (Vitreoretina & Uvea) · FAICO Retina (Gold Medalist)",
     "experienceLabel": "Experience:",
     "experienceValue": "12+ Years Dedicated",
     "opdHoursLabel": "OPD Hours:",
@@ -345,7 +395,7 @@
   },
   "location": {
     "eyebrow": "Visit Our Centre",
-    "title": "Convenient Location on Ayodhya Bypass Road, Bhopal",
+    "title": "Convenient Location on Danish Kunj Road, Bhopal",
     "description": "Nirvaya Eyecare Centre is purpose-built to offer relaxed, ground-floor accessibility with spacious waiting areas and hassle-free vehicular parking.",
     "consultationHoursTitle": "Consultation & Day-Care Hours",
     "consultationHoursSub": "Routine OPD & Surgical Admissions",
@@ -364,9 +414,21 @@
     "openInNav": "Open in Navigation App",
     "mapSubtitle": "Direct main road access.",
     "transitNodes": [
-      { "label": "Square Access", "title": "Ayodhya Nagar", "distance": "2 mins away" },
-      { "label": "Rail Transit", "title": "Bhopal Central", "distance": "~15 mins drive" },
-      { "label": "Airport Corridor", "title": "Raja Bhoj BHO", "distance": "~25 mins drive" }
+      {
+        "label": "Square Access",
+        "title": "Ayodhya Nagar",
+        "distance": "2 mins away"
+      },
+      {
+        "label": "Rail Transit",
+        "title": "Bhopal Central",
+        "distance": "~15 mins drive"
+      },
+      {
+        "label": "Airport Corridor",
+        "title": "Raja Bhoj BHO",
+        "distance": "~25 mins drive"
+      }
     ]
   },
   "faq": {
@@ -387,13 +449,13 @@
     "subtext": "Whether you require a detailed retina evaluation, expert cataract assessment, diabetic screening, or a second opinion on surgery—our dedicated team is here to guide you with clinical integrity.",
     "trust1": "Dr Sandhya Gaur (MD AIIMS)",
     "trust2": "Mon-Sat: 9:30 AM - 7:30 PM",
-    "trust3": "Ayodhya Bypass Road, Bhopal",
+    "trust3": "Danish Kunj Road, Bhopal",
     "ctaPrimary": "Pre-book Consultation Slot",
     "ctaWhatsApp": "Chat on WhatsApp",
     "ctaCall": "Call: +91 755 492 8200"
   },
   "footer": {
-    "tagline": "A specialized day-care eye centre in Bhopal focused on vitreo-retinal surgery, micro-incision cataract surgery, diabetic eye disease, and pediatric ROP screening under Dr Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, (FAICO Retina Gold Medalist)).",
+    "tagline": "A specialized day-care eye centre in Bhopal focused on vitreo-retinal surgery, micro-incision cataract surgery, diabetic eye disease, and pediatric ROP screening under Dr Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)).",
     "legalEntityLabel": "Legal Entity:",
     "medicalDirectorLabel": "Medical Director:",
     "googleBusinessProfile": "Google Business Profile",
@@ -486,7 +548,7 @@
     "faqHeading": "Frequently Asked Questions",
     "bannerEyebrow": "Evidence-Based Ophthalmic Care",
     "bannerTitle": "Protect Your Sight with Dr. Sandhya Gaur",
-    "bannerDesc": "Schedule your clinical evaluation at Nirvaya Eyecare Centre, Ayodhya Bypass Road, Bhopal.",
+    "bannerDesc": "Schedule your clinical evaluation at Nirvaya Eyecare Centre, Danish Kunj Road, Bhopal.",
     "relatedHeading": "Other Clinical Sub-Specialties",
     "relatedCta": "Explore Procedure",
     "sidebarDoctorRole": "Senior Vitreo-Retinal Surgeon",
@@ -561,9 +623,9 @@
   },
   "contactPage": {
     "breadcrumb": "Contact & Location",
-    "badge": "Ayodhya Bypass Road, Bhopal",
+    "badge": "Danish Kunj Road, Bhopal",
     "title": "Get in Touch with Our Eye Care Specialists",
-    "subtitle": "Conveniently located along Ayodhya Bypass Road, Bhopal with hassle-free ground-floor access and dedicated patient parking.",
+    "subtitle": "Conveniently located along Danish Kunj Road, Bhopal with hassle-free ground-floor access and dedicated patient parking.",
     "ctaPreBook": "Pre-book OPD Slot",
     "ctaCall": "Call",
     "deskEyebrow": "Direct Clinical Desk",
@@ -592,14 +654,38 @@
     "emailPlaceholder": "e.g. rajesh@example.com",
     "concernLabel": "Primary Eye Concern",
     "concernOptions": [
-      { "value": "", "label": "Select Specialty / Concern" },
-      { "value": "Retina & Macula Consultation", "label": "Retina & Macula Consultation" },
-      { "value": "Cataract & Lens Replacement", "label": "Cataract & Lens Replacement" },
-      { "value": "Diabetic Retinopathy Screening", "label": "Diabetic Retinopathy Screening" },
-      { "value": "Intravitreal Injections (Anti-VEGF)", "label": "Intravitreal Injections (Anti-VEGF)" },
-      { "value": "Floaters & Sudden Flashes", "label": "Floaters & Sudden Flashes (Urgent)" },
-      { "value": "Glaucoma Evaluation", "label": "Glaucoma Evaluation" },
-      { "value": "Comprehensive Eye Checkup", "label": "Comprehensive Eye Checkup" }
+      {
+        "value": "",
+        "label": "Select Specialty / Concern"
+      },
+      {
+        "value": "Retina & Macula Consultation",
+        "label": "Retina & Macula Consultation"
+      },
+      {
+        "value": "Cataract & Lens Replacement",
+        "label": "Cataract & Lens Replacement"
+      },
+      {
+        "value": "Diabetic Retinopathy Screening",
+        "label": "Diabetic Retinopathy Screening"
+      },
+      {
+        "value": "Intravitreal Injections (Anti-VEGF)",
+        "label": "Intravitreal Injections (Anti-VEGF)"
+      },
+      {
+        "value": "Floaters & Sudden Flashes",
+        "label": "Floaters & Sudden Flashes (Urgent)"
+      },
+      {
+        "value": "Glaucoma Evaluation",
+        "label": "Glaucoma Evaluation"
+      },
+      {
+        "value": "Comprehensive Eye Checkup",
+        "label": "Comprehensive Eye Checkup"
+      }
     ],
     "messageLabel": "Describe Symptoms or Queries",
     "messagePlaceholder": "Please share details such as duration of blurred vision, diabetic history, previous reports, or preferred consultation dates...",
@@ -724,7 +810,7 @@
       },
       {
         "title": "AIIMS New Delhi Surgical Rigour",
-        "desc": "Directed by Dr Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, (FAICO Retina Gold Medalist)), bringing apex-institute surgical precision and evidence-based protocols to Bhopal."
+        "desc": "Directed by Dr Sandhya Gaur, bringing apex-institute surgical precision and evidence-based protocols to Bhopal."
       },
       {
         "title": "Micro-Incision Vitreo-Retina",
@@ -763,7 +849,63 @@
     "ctaEyebrow": "Expert Retina & Cataract Care in Bhopal",
     "ctaTitle": "Schedule a Detailed Consultation Today",
     "ctaDesc": "Dilated fundus evaluations, diabetic retinopathy screening, and surgical opinions under Dr Sandhya Gaur.",
-    "ctaFindClinic": "Find Our Clinic"
+    "ctaFindClinic": "Find Our Clinic",
+    "facilitiesEyebrow": "Complete Institutional Care",
+    "facilitiesTitle": "Beyond Retina: Diagnostics, Optical & Pharmacy Under One Roof",
+    "facilitiesDesc": "Built as a comprehensive eye care institution for patients, families, and corporate/TPA panels — combining advanced diagnostics, dispensing, and day-care surgery in one place.",
+    "facilities": [
+      {
+        "tag": "Precision Imaging",
+        "title": "In-House Ocular Diagnostics",
+        "desc": "Spectral-Domain OCT, digital fundus imaging, optical biometry, automated perimetry, and B-scan ultrasound for accurate same-visit clinical workups."
+      },
+      {
+        "tag": "Eyewear Dispensing",
+        "title": "Precision Optical Store",
+        "desc": "Optometrist-guided spectacle fitting, high-index single-vision and progressive lenses, anti-glare digital eyewear, and durable pediatric frames."
+      },
+      {
+        "tag": "Safe Formulations",
+        "title": "Dedicated Eye Pharmacy",
+        "desc": "Authentic, temperature-controlled topical drops, post-operative sterile care kits, glaucoma therapy, and preservative-free ocular lubricants."
+      },
+      {
+        "tag": "Institutional Readiness",
+        "title": "Day-Care OT & TPA Coordination",
+        "desc": "Class 100 HEPA modular operating theatre, itemized transparent estimates, and structured clinical documentation for corporate and insurance panels."
+      }
+    ],
+    "teamEyebrow": "Multidisciplinary Institution",
+    "teamTitle": "Our Clinical & Surgical Team",
+    "teamDesc": "Led by Dr Sandhya Gaur, our centre is built around specialized clinical, diagnostic, surgical, and patient-support roles growing in step with specialty hiring.",
+    "teamLeadNote": "Every specialist and allied ophthalmic role follows unified clinical safety protocols and ethical patient communication.",
+    "teamRoles": [
+      {
+        "badge": "Surgical Faculty",
+        "title": "Phaco & Cataract Surgeon",
+        "desc": "Dedicated anterior-segment surgical specialist for stitchless micro-incision phacoemulsification and premium toric/multifocal IOL planning (expanding faculty)."
+      },
+      {
+        "badge": "Primary Eye Care",
+        "title": "General Ophthalmologist",
+        "desc": "Comprehensive outpatient eye examinations, glaucoma screening, dry eye management, and preventive referrals across all age groups (expanding faculty)."
+      },
+      {
+        "badge": "Diagnostic Support",
+        "title": "Clinical Optometrists",
+        "desc": "Precision refraction, contact lens evaluation, OCT & biometry acquisition, automated visual fields, and pediatric vision testing."
+      },
+      {
+        "badge": "Patient & TPA Desk",
+        "title": "Patient Care Counsellor",
+        "desc": "Transparent explanation of procedures, IOL options, pre-/post-op instructions, and smooth corporate or TPA insurance documentation."
+      },
+      {
+        "badge": "Surgical Theatre",
+        "title": "Modular OT & Nursing Team",
+        "desc": "Trained ophthalmic scrub nurses and theatre technicians maintaining Class 100 HEPA sterile protocols and attentive same-day recovery."
+      }
+    ]
   },
   "doctorsPage": {
     "breadcrumb": "Our Doctors",
@@ -965,13 +1107,22 @@
     "summaryTimeLabel": "Appointment Time",
     "summaryPickSlot": "Select an available slot",
     "summaryLocationLabel": "Hospital Location",
-    "summaryLocationVal": "Nirvaya Eyecare Centre, Ayodhya Bypass Road, Bhopal",
+    "summaryLocationVal": "Nirvaya Eyecare Centre, Danish Kunj Road, Bhopal",
     "continueBtn": "Continue to Patient Details",
     "summaryFootnote": "Slot reservation confirmed upon details submission.",
     "trustCards": [
-      { "title": "AIIMS Faculty Led", "desc": "Direct consultation with fellowship-trained surgeon." },
-      { "title": "Unhurried Clinical Care", "desc": "Discrete 30-minute consultation window." },
-      { "title": "Class 100 HEPA OT", "desc": "Super-specialty vitreoretinal & phaco surgical suite." }
+      {
+        "title": "AIIMS Faculty Led",
+        "desc": "Direct consultation with fellowship-trained surgeon."
+      },
+      {
+        "title": "Unhurried Clinical Care",
+        "desc": "Discrete 30-minute consultation window."
+      },
+      {
+        "title": "Class 100 HEPA OT",
+        "desc": "Super-specialty vitreoretinal & phaco surgical suite."
+      }
     ],
     "changeSlotDate": "Change Slot / Date",
     "step4Desktop": "Step 4 of 4 • ",
