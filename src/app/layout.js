@@ -127,7 +127,7 @@ const clinicJsonLd = {
       'priceRange': '$$',
       'address': {
         '@type': 'PostalAddress',
-        'streetAddress': 'Danish kunj road',
+        'streetAddress': 'Danish Kunj Road ',
         'addressLocality': 'Bhopal',
         'addressRegion': 'Madhya Pradesh',
         'postalCode': '462041',

@@ -37,12 +37,12 @@
     "medicalDirector": "Dr. Sandhya Gaur",
     "qualifications": "MD Ophthalmology (AIIMS, New Delhi) · DNB · FVRS (Vitreoretina & Uvea) · FAICO (Retina & Vitreous) – Gold Medalist",
     "addressLine1": "Plot No. 7",
-    "addressLine2": "Danish kunj road",
+    "addressLine2": "Danish Kunj Road",
     "city": "Bhopal",
     "state": "Madhya Pradesh",
     "pincode": "462016",
-    "landmark": "Near Ayodhya Nagar Square, Easy Parking Available",
-    "fullAddress": "Plot No. 7, Danish kunj road, MP - 462016",
+    "landmark": "Danish Kunj, Easy Parking Available",
+    "fullAddress": "Plot No. 7, Danish Kunj Road, MP - 462016",
     "timings": {
       "weekdays": "Monday – Saturday: 9:30 AM – 7:30 PM",
       "sunday": "Sunday: 10:00 AM – 1:00 PM (Emergency & Prior Slots Only)",
@@ -61,13 +61,13 @@
     "emergencyCall": "Emergency 24/7",
     "preBookAppointment": "Pre-Book Appointment",
     "topBarAddressShort": "Bhopal",
-    "topBarAddress": "Danish kunj road",
+    "topBarAddress": "Danish Kunj Road, Bhopal",
     "topBarOpd": "OPD: 9:30 AM – 7:30 PM (Mon–Sat)",
     "exploreAllServices": "Explore All Clinical Services Directory",
     "viewAllServicesArrow": "View All Services →",
     "whatsappDrawer": "WhatsApp",
     "callClinicDrawer": "Call Clinic",
-    "drawerFooter": "Danish kunj road • Mon-Sat 9:30 AM - 7:30 PM"
+    "drawerFooter": "Danish Kunj Road, Bhopal• Mon-Sat 9:30 AM - 7:30 PM"
   },
   "navDropdown": {
     "services": [
