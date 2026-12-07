@@ -136,16 +136,16 @@ export default function AboutContent() {
                     <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#C59B27] to-[#DFBF64] p-0.5 shadow-lg shrink-0 overflow-hidden">
                       <img
                         src="/assets/dr-sandhya-gaur-portrait.jpg"
-                        alt={t.clinic.medicalDirector}
+                        alt={a.cardName || t.clinic.medicalDirector}
                         className="w-full h-full object-cover object-top rounded-[14px]"
                       />
                     </div>
                     <div>
                       <h3 className="font-heading text-2xl font-bold text-white">
-                        {t.clinic.medicalDirector}
+                        {a.cardName || t.clinic.medicalDirector}
                       </h3>
                       <p className="text-xs text-[#DFBF64] font-medium mt-1 leading-snug">
-                        {t.clinic.qualifications}
+                        {a.cardQualifications || t.clinic.qualifications}
                       </p>
                       <p className="text-xs text-slate-400 mt-0.5">
                         {a.cardRole}

@@ -55,7 +55,9 @@ export default function AboutSection() {
                 <strong className="text-[#0A1E3F]">{t.clinic.name}</strong>
                 {isHindi ? ' ' : ', '}
                 {t.about.narrativePrefix}{' '}
-                <strong className="text-[#0A1E3F]">{t.clinic.medicalDirector} ({t.clinic.qualifications})</strong>{' '}
+                <strong className="text-[#0A1E3F]">
+                  {t.about.narrativeDoctor || `${t.clinic.medicalDirector} (${t.clinic.qualifications})`}
+                </strong>{' '}
                 {t.about.narrativeSuffix}
               </p>
             </div>

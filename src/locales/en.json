@@ -267,9 +267,10 @@
     "eyebrow": "Clinical Vision & Specialist Leadership",
     "title": "Specialist-Led Eye Care in Central India",
     "lead": "Advanced retina care and precision cataract surgery, guided by experience and compassion.",
-    "narrativePrefix": "every patient evaluation, dilated fundus scan, and surgical planning is overseen directly by Ophthalmologist & Vitreoretinal Surgeon",
+    "narrativePrefix": "every patient evaluation, dilated fundus scan, and surgical planning is overseen directly by senior Vitreo-Retinal specialist",
+    "narrativeDoctor": "Dr Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist))",
     "narrativeSuffix": "with zero assembly-line rushing.",
-    "p1": "At Nirvaya Eyecare Centre, every patient evaluation, dilated fundus scan, and surgical planning is overseen directly by Ophthalmologist & Vitreoretinal Surgeon Dr. Sandhya Gaur (MD Ophthalmology (AIIMS, New Delhi) · DNB · FVRS (Vitreoretina & Uvea) · FAICO (Retina & Vitreous) – Gold Medalist) with zero assembly-line rushing.",
+    "p1": "At Nirvaya Eyecare Centre, every patient evaluation, dilated fundus scan, and surgical planning is overseen directly by senior Vitreo-Retinal specialist Dr Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)) with zero assembly-line rushing.",
     "badges": {
       "aiims": {
         "title": "AIIMS Rigour",
@@ -790,8 +791,10 @@
       "Dilated high-definition fundus biomicroscopy",
       "Same-day discharge with rapid visual rehabilitation"
     ],
-    "cardBadge": "Specialist Leadership",
-    "cardRole": "Ophthalmologist & Vitreoretinal Surgeon — Bhopal",
+    "cardBadge": "Clinical Leadership",
+    "cardName": "Dr Sandhya Gaur",
+    "cardQualifications": "MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)",
+    "cardRole": "Consultant Vitreo-Retinal Surgeon & Medical Director",
     "cardQuote": "Preserving sight demands technical mastery and patient trust. We prioritize transparent discussions, explaining exactly what is happening inside the eye before recommending any intervention.",
     "cardSpecLabel": "Primary Specialization:",
     "cardSpecVal": "Vitreo-Retina & Cataract",
