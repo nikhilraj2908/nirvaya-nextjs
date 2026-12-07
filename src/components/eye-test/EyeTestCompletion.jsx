@@ -41,14 +41,14 @@ function EyeStatusIcon({ status = 'fine', className = 'w-20 h-11 sm:w-24 sm:h-13
     status === 'fine'
       ? '#D1FAE5'
       : status === 'prompt'
-      ? '#FEE2E2'
-      : '#FEF3C7';
+        ? '#FEE2E2'
+        : '#FEF3C7';
   const strokeColor =
     status === 'fine'
       ? '#059669'
       : status === 'prompt'
-      ? '#DC2626'
-      : '#D97706';
+        ? '#DC2626'
+        : '#D97706';
 
   return (
     <svg
@@ -190,19 +190,19 @@ export default function EyeTestCompletion({
   const overallBannerStyle =
     report.overallStatus === 'fine'
       ? {
-          box: 'bg-emerald-50/75 border-emerald-200 text-emerald-950',
-          iconWrap: 'bg-emerald-600 border-emerald-600 text-white',
-          title: 'text-emerald-950',
-          body: 'text-emerald-900'
-        }
+        box: 'bg-emerald-50/75 border-emerald-200 text-emerald-950',
+        iconWrap: 'bg-emerald-600 border-emerald-600 text-white',
+        title: 'text-emerald-950',
+        body: 'text-emerald-900'
+      }
       : report.overallStatus === 'prompt'
-      ? {
+        ? {
           box: 'bg-rose-50/80 border-rose-200 text-rose-950',
           iconWrap: 'bg-rose-600 border-rose-600 text-white',
           title: 'text-rose-950',
           body: 'text-rose-900'
         }
-      : {
+        : {
           box: 'bg-[#FDF9EE] border-[#DFBF64]/70 text-[#0A1E3F]',
           iconWrap: 'bg-[#C59B27] border-[#C59B27] text-white',
           title: 'text-[#0A1E3F]',
@@ -519,7 +519,7 @@ export default function EyeTestCompletion({
             className="text-xs text-[#0A1E3F] hover:text-[#C59B27] hover:underline inline-flex items-center gap-1.5 font-medium transition-colors"
           >
             <Phone className="w-3.5 h-3.5 text-[#C59B27]" />
-            <span>Call front desk: <strong>{CLINIC_INFO.phone}</strong> (Ayodhya Bypass, Bhopal)</span>
+            <span>Call front desk: <strong>{CLINIC_INFO.phone}</strong> (Danish Kunj, Bhopal)</span>
           </a>
         </div>
       </div>

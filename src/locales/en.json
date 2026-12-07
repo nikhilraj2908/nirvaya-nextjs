@@ -36,13 +36,13 @@
     "shortDescription": "A specialist-led day-care eye centre in Bhopal delivering evidence-based vitreo-retinal surgery, micro-incision cataract surgery, diabetic eye care, and pediatric ROP screening.",
     "medicalDirector": "Dr. Sandhya Gaur",
     "qualifications": "MD Ophthalmology (AIIMS, New Delhi) · DNB · FVRS (Vitreoretina & Uvea) · FAICO (Retina & Vitreous) – Gold Medalist",
-    "addressLine1": "Plot No. 7, Rajvansh Colony",
+    "addressLine1": "Plot No. 7",
     "addressLine2": "Danish kunj road",
     "city": "Bhopal",
     "state": "Madhya Pradesh",
     "pincode": "462016",
     "landmark": "Near Ayodhya Nagar Square, Easy Parking Available",
-    "fullAddress": "Plot No. 7, Rajvansh Colony, Danish kunj road, MP - 462016",
+    "fullAddress": "Plot No. 7, Danish kunj road, MP - 462016",
     "timings": {
       "weekdays": "Monday – Saturday: 9:30 AM – 7:30 PM",
       "sunday": "Sunday: 10:00 AM – 1:00 PM (Emergency & Prior Slots Only)",
@@ -616,7 +616,7 @@
     "factSheetTitle": "Clinical Fact Sheet",
     "consultantShort": "Dr. Sandhya Gaur (Ophthalmologist & Vitreoretinal Surgeon)",
     "opdVal": "Mon–Sat, 9:30 AM – 7:30 PM",
-    "locationVal": "Ayodhya Bypass Rd, Bhopal",
+    "locationVal": "Danish Kunj Rd, Bhopal",
     "directHelpline": "Direct OPD Helpline",
     "immediateQuestionsTitle": "Have Immediate Questions?",
     "immediateQuestionsDesc": "Our clinical team is available to assist you with symptom guidance, doctor availability, and priority booking.",
@@ -705,11 +705,11 @@
     "routeNodes": [
       {
         "title": "From Bhopal Railway Station",
-        "desc": "Approx. 15–20 minutes via Ayodhya Bypass. Direct auto-rickshaws and cabs are readily available round-the-clock."
+        "desc": "Approx. 15–20 minutes via Danish Kunj. Direct auto-rickshaws and cabs are readily available round-the-clock."
       },
       {
         "title": "From MP Nagar / New Market",
-        "desc": "Approx. 20–25 minutes via Link Road 1 / Chetak Bridge to Ayodhya Bypass. Smooth arterial road transit."
+        "desc": "Approx. 20–25 minutes via Link Road 1 / Chetak Bridge to Danish Kunj. Smooth arterial road transit."
       },
       {
         "title": "Parking & Accessibility",
