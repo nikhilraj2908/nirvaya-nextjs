@@ -267,10 +267,10 @@
     "eyebrow": "Clinical Vision & Specialist Leadership",
     "title": "Specialist-Led Eye Care in Central India",
     "lead": "Advanced retina care and precision cataract surgery, guided by experience and compassion.",
-    "narrativePrefix": "every patient evaluation, dilated fundus scan, and surgical planning is overseen directly by senior Vitreo-Retinal specialist",
+    "narrativePrefix": "retina care is led personally by",
     "narrativeDoctor": "Dr Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist))",
-    "narrativeSuffix": "with zero assembly-line rushing.",
-    "p1": "At Nirvaya Eyecare Centre, every patient evaluation, dilated fundus scan, and surgical planning is overseen directly by senior Vitreo-Retinal specialist Dr Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)) with zero assembly-line rushing.",
+    "narrativeSuffix": "; every case is reviewed under one clinical protocol.",
+    "p1": "At Nirvaya Eyecare Centre, retina care is led personally by Dr Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)); every case is reviewed under one clinical protocol.",
     "badges": {
       "aiims": {
         "title": "AIIMS Rigour",
@@ -507,7 +507,7 @@
     "badgePrefix": "Full Clinical Portfolio",
     "badgeSuffix": "Sub-Specialties",
     "heroTitle": "Specialized Vitreo-Retinal & Advanced Eye Care",
-    "heroLeadPrefix": "Evidence-based surgical, laser, and diagnostic protocols performed directly by",
+    "heroLeadPrefix": "Evidence-based surgical, laser, and diagnostic eye care under the clinical leadership of",
     "heroLeadSuffix": "in Bhopal.",
     "ctaBook": "Pre-book an Appointment",
     "searchPlaceholder": "Search procedure, symptom...",
@@ -781,10 +781,10 @@
     "storyDesc": "Why Nirvaya Eyecare Centre was built as a dedicated day-care surgical centre.",
     "storyP1": "In high-volume hospital environments, patients facing sight-threatening conditions like retinal detachment, diabetic vitreous hemorrhage, and advanced cataract often experience rushed consultations and impersonal surgical handoffs.",
     "storyP2Prefix": "was conceived by",
-    "storyP2Suffix": "as an antidote to assembly-line medicine. We established an environment where every scan, detailed dilated fundus examination, and surgical plan is conducted directly by the operating specialist.",
+    "storyP2Suffix": "as an antidote to assembly-line medicine. Retina care is led personally by Dr Sandhya Gaur, with every diagnostic and surgical case reviewed under one shared clinical protocol.",
     "storyP3": "From sutureless 25G/27G vitrectomy and anti-VEGF injections to customized micro-incision cataract surgery, every clinical protocol adheres strictly to international evidence-based standards.",
     "highlights": [
-      "Direct consultation with AIIMS-trained vitreoretinal surgeon",
+      "Retina care led by AIIMS-trained vitreoretinal surgeon",
       "Purpose-designed Day-Care surgical model",
       "Laminar-Airflow HEPA OT",
       "Ethical diagnostics with zero commercial targets",
@@ -1116,7 +1116,7 @@
     "trustCards": [
       {
         "title": "AIIMS Faculty Led",
-        "desc": "Direct consultation with fellowship-trained surgeon."
+        "desc": "Specialist-led care under one unified clinical protocol."
       },
       {
         "title": "Unhurried Clinical Care",

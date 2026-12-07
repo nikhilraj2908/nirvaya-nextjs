@@ -57,7 +57,8 @@ export default function AboutSection() {
                 {t.about.narrativePrefix}{' '}
                 <strong className="text-[#0A1E3F]">
                   {t.about.narrativeDoctor || `${t.clinic.medicalDirector} (${t.clinic.qualifications})`}
-                </strong>{' '}
+                </strong>
+                {t.about.narrativeSuffix.startsWith(';') ? '' : ' '}
                 {t.about.narrativeSuffix}
               </p>
             </div>
