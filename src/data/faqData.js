@@ -4,7 +4,6 @@ export const FAQ_CATEGORIES = [
   { id: 'retina', label: { en: 'Retina & Vitrectomy', hi: 'रेटिना और विट्रेक्टॉमी' } },
   { id: 'cataract', label: { en: 'Cataract Surgery', hi: 'मोतियाबिंद सर्जरी' } },
   { id: 'glaucoma', label: { en: 'Glaucoma & Eye Pressure', hi: 'ग्लूकोमा और आंखों का दबाव' } },
-  { id: 'refractive', label: { en: 'LASIK & Refractive Surgery', hi: 'लेसिक और रिफ्रेक्टिव सर्जरी' } },
   { id: 'digital', label: { en: 'Digital Eye Strain & CVS', hi: 'डिजिटल आई स्ट्रेन (CVS)' } },
   { id: 'injections', label: { en: 'Anti-VEGF Injections', hi: 'Anti-VEGF इंजेक्शन' } },
   { id: 'insurance', label: { en: 'Insurance & Checklist', hi: 'बीमा और दस्तावेज़ सूची' } }
@@ -24,7 +23,7 @@ export const ALL_FAQS = [
       hi: 'अनावश्यक प्रतीक्षा समय से बचने तथा विस्तृत जांच एवं परामर्श हेतु पहले से स्लॉट बुक करना अत्यधिक उचित है। तथापि, दृष्टि में अचानक गिरावट या किसी भी नेत्र आघात (इमरजेंसी) पर तुरंत प्राथमिकता के साथ देखा जाता है।'
     },
     keyTakeaway: {
-      en: 'Dedicated 20-30 min unhurried consultation; walk-in priority for acute emergencies.',
+      en: 'Dedicated 20–30 min unhurried consultation; walk-in priority for acute emergencies.',
       hi: '20–30 मिनट का शांत व विस्तृत परामर्श; आपातकालीन स्थितियों में वॉक-इन प्राथमिकता।'
     },
     ctaText: { en: 'Pre-Book Appointment', hi: 'अपॉइंटमेंट प्री-बुक करें' },
@@ -107,6 +106,25 @@ export const ALL_FAQS = [
     ctaLink: '/contact'
   },
   {
+    id: 'consultation-fee',
+    category: 'appointments',
+    categoryLabel: { en: 'Consultation & Fees', hi: 'परामर्श एवं शुल्क' },
+    question: {
+      en: 'What is the OPD consultation fee, and what does the consultation include?',
+      hi: 'ओपीडी (OPD) परामर्श शुल्क क्या है और इसमें क्या-क्या शामिल होता है?'
+    },
+    answer: {
+      en: 'Please call or WhatsApp our clinic desk for the current OPD consultation fee, as charges depend on the type of visit. A standard outpatient consultation includes patient registration, visual acuity testing, refraction check where needed, intraocular pressure (IOP) measurement, and slit-lamp anterior segment and retinal evaluation by the ophthalmologist. Specialized diagnostic imaging or tests — such as Spectral-Domain OCT, optical biometry, automated perimetry, fundus photography, or B-scan ultrasound — are performed only when clinically indicated and billed transparently as separate items.',
+      hi: 'वर्तमान ओपीडी परामर्श शुल्क की जानकारी के लिए कृपया हमारे क्लिनिक डेस्क पर कॉल या WhatsApp करें। एक मानक ओपीडी परामर्श में पंजीकरण, विज़ुअल एक्यूटी जांच, आवश्यकतानुसार चश्मे के नंबर का परीक्षण, आंखों के दबाव (IOP) की जांच और नेत्र विशेषज्ञ द्वारा स्लिट-लैंप व फंडस जांच शामिल होते हैं। यदि चिकित्सकीय आवश्यकता हो, तो SD-OCT, ऑप्टिकल बायोमेट्री, ऑटोमेटेड पेरीमेट्री, फंडस फ़ोटोग्राफ़ी या B-स्कैन अल्ट्रासाउंड जैसी विशेष जांचें अलग से की जाती हैं और उनका शुल्क पहले स्पष्ट रूप से बताया जाता है।'
+    },
+    keyTakeaway: {
+      en: 'Includes vision testing, eye pressure (IOP), slit-lamp & specialist evaluation; specialized scans (OCT, biometry, B-scan) are billed separately only if advised.',
+      hi: 'दृष्टि परीक्षण, आंखों का दबाव (IOP), स्लिट-लैंप व विशेषज्ञ मूल्यांकन शामिल; विशेष स्कैन (OCT, बायोमेट्री, B-स्कैन) सलाह होने पर ही अलग से किए जाते हैं।'
+    },
+    ctaText: { en: 'Ask Desk / Pre-Book Slot', hi: 'डेस्क से पूछें / स्लॉट बुक करें' },
+    ctaLink: '/pre-book'
+  },
+  {
     id: 'vitrectomy-recovery',
     category: 'retina',
     categoryLabel: { en: 'Vitreo-Retina', hi: 'विट्रियो-रेटिना' },
@@ -185,20 +203,20 @@ export const ALL_FAQS = [
   {
     id: 'cashless-insurance',
     category: 'insurance',
-    categoryLabel: { en: 'Insurance & TPA', hi: 'बीमा व TPA सहायता' },
+    categoryLabel: { en: 'Insurance & Reimbursement', hi: 'बीमा व रीइम्बर्समेंट' },
     question: {
-      en: 'Do you offer cashless mediclaim insurance and reimbursement support?',
-      hi: 'क्या यहां कैशलेस मेडिक्लेम और रीइम्बर्समेंट की सुविधा उपलब्ध है?'
+      en: 'Is cashless mediclaim or insurance reimbursement support available?',
+      hi: 'क्या यहां कैशलेस मेडिक्लेम या बीमा रीइम्बर्समेंट की सुविधा उपलब्ध है?'
     },
     answer: {
-      en: 'Yes. Our dedicated patient-care desk provides full documentation assistance for all leading health insurance providers and TPAs. We prepare detailed itemized bills, operative notes, discharge summaries, and pre-authorization requests for daycare surgical procedures such as micro-incision cataract surgery, vitrectomy, and intravitreal anti-VEGF injections.',
-      hi: 'जी हाँ, हमारे क्लिनिक में सभी प्रमुख बीमा कंपनियों व टीपीए (TPA) के लिए आवश्यक समस्त दस्तावेज, डिस्चार्ज समरी, ऑपरेशन नोट्स और बिलिंग सहायता उपलब्ध कराई जाती है।'
+      en: 'We currently provide reimbursement paperwork (itemised bills, operative notes, discharge summary). Cashless facility with TPAs is being set up — please check with our desk for the latest status.',
+      hi: 'वर्तमान में हम बीमा रीइम्बर्समेंट के लिए आवश्यक दस्तावेज (विस्तृत बिल, ऑपरेटिव नोट्स और डिस्चार्ज समरी) प्रदान करते हैं। टीपीए (TPA) के साथ कैशलेस सुविधा स्थापित करने की प्रक्रिया चल रही है — कृपया अद्यतन जानकारी के लिए हमारे डेस्क से संपर्क करें।'
     },
     keyTakeaway: {
-      en: 'Full support for insurance pre-authorization and reimbursement paperwork for all day-care procedures.',
-      hi: 'सभी डे-केयर प्रक्रियाओं के लिए बीमा प्री-ऑथराइजेशन व रीइम्बर्समेंट दस्तावेज़ीकरण में पूर्ण सहयोग।'
+      en: 'Reimbursement documentation (itemised bills, operative notes, discharge summary) is provided; cashless TPA facility is being set up.',
+      hi: 'रीइम्बर्समेंट दस्तावेज (विस्तृत बिल, ऑपरेटिव नोट्स व डिस्चार्ज समरी) उपलब्ध; कैशलेस TPA सुविधा की प्रक्रिया जारी है।'
     },
-    ctaText: { en: 'Contact Billing Desk', hi: 'बिलिंग डेस्क से संपर्क करें' },
+    ctaText: { en: 'Check with Billing Desk', hi: 'डेस्क से जानकारी लें' },
     ctaLink: '/contact'
   },
   {
@@ -276,25 +294,6 @@ export const ALL_FAQS = [
     },
     ctaText: { en: 'Read Glaucoma Guide', hi: 'ग्लूकोमा गाइड पढ़ें' },
     ctaLink: '/article/glaucoma-symptoms-types-and-complications'
-  },
-  {
-    id: 'refractive-surgery-faq',
-    category: 'refractive',
-    categoryLabel: { en: 'Freedom from Glasses', hi: 'चश्मे से आज़ादी' },
-    question: {
-      en: 'Who is an eligible candidate for LASIK, Contoura Vision, or ICL surgery?',
-      hi: 'लेसिक (LASIK), कॉन्टूरा विजन या आईसीएल (ICL) सर्जरी के लिए कौन उपयुक्त उम्मीदवार हैं?'
-    },
-    answer: {
-      en: 'LASIK and laser refractive surgery are planned for a future phase at Nirvaya Eyecare Centre (Coming Soon — not currently open for booking). For future eligibility information: candidates must be 18 years or older, with a stable spectacle prescription for at least 1 year, and free of active eye infections or corneal disease (like keratoconus).',
-      hi: 'निर्वाया आईकेयर सेंटर में लेसिक (LASIK) व लेजर रिफ्रेक्टिव सर्जरी आगामी चरण में प्रस्तावित है (जल्द आ रहा है — फिलहाल बुकिंग उपलब्ध नहीं है)। सामान्य पात्रता हेतु 18 वर्ष से अधिक आयु, कम से कम 1 वर्ष से स्थिर चश्मे का नंबर, और स्वस्थ कॉर्निया आवश्यक होता है।'
-    },
-    keyTakeaway: {
-      en: 'Upcoming phase service (Coming Soon — not yet open for booking). Educational guide only.',
-      hi: 'आगामी चरण सेवा (जल्द आ रहा है — फिलहाल बुकिंग उपलब्ध नहीं)। केवल शैक्षणिक जानकारी।'
-    },
-    ctaText: { en: 'Explore Refractive Surgery', hi: 'रिफ्रेक्टिव सर्जरी गाइड पढ़ें' },
-    ctaLink: '/article/refractive-surgery-freedom-from-glasses-lasik-smile-icl'
   },
   {
     id: 'lazy-eye-treatment-faq',

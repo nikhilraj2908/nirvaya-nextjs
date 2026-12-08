@@ -16,26 +16,33 @@ import { useLanguage } from '@/context/LanguageContext';
 export default function DoctorSection() {
   const { t } = useLanguage();
   const metricsRef = useRef(null);
-  const [hasAnimated, setHasAnimated] = useState(false);
-  const [papersCount, setPapersCount] = useState(0);
-  const [surgeriesCount, setSurgeriesCount] = useState(0);
+  const hasAnimatedRef = useRef(false);
+  // Render real career totals in SSR HTML for crawlers/no-JS, then animate on scroll
+  const [papersCount, setPapersCount] = useState(18);
+  const [surgeriesCount, setSurgeriesCount] = useState(10000);
 
   // Count-up animation triggered when user scrolls into view of this section
   useEffect(() => {
     const node = metricsRef.current;
     if (!node) return;
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    let rafId = null;
 
     const observer = new IntersectionObserver(
       (entries) => {
         const [entry] = entries;
-        if (entry.isIntersecting && !hasAnimated) {
-          setHasAnimated(true);
+        if (entry.isIntersecting && !hasAnimatedRef.current) {
+          hasAnimatedRef.current = true;
+          observer.disconnect();
 
           const duration = 1800; // 1.8 seconds duration
           const startTime = performance.now();
 
           // Smooth cubic ease-out
-          const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+          const easeOutCubic = (val) => 1 - Math.pow(1 - val, 3);
 
           const animate = (currentTime) => {
             const elapsed = currentTime - startTime;
@@ -52,14 +59,14 @@ export default function DoctorSection() {
             setSurgeriesCount(currentSurgeries);
 
             if (progress < 1) {
-              requestAnimationFrame(animate);
+              rafId = requestAnimationFrame(animate);
             } else {
               setPapersCount(18);
               setSurgeriesCount(10000);
             }
           };
 
-          requestAnimationFrame(animate);
+          rafId = requestAnimationFrame(animate);
         }
       },
       {
@@ -72,8 +79,9 @@ export default function DoctorSection() {
 
     return () => {
       observer.disconnect();
+      if (rafId !== null) cancelAnimationFrame(rafId);
     };
-  }, [hasAnimated]);
+  }, []);
 
   return (
     <section id="doctor" className="relative py-16 lg:py-24 bg-gradient-to-b from-[#FAFBFD] via-[#F4F7FC] to-[#FAFBFD] border-t border-slate-200/80 scroll-mt-24 overflow-hidden">
@@ -231,8 +239,8 @@ export default function DoctorSection() {
                 <div className="w-8 h-[2px] bg-gradient-to-r from-transparent via-[#C59B27] to-transparent rounded-full my-1 opacity-70" />
 
                 {/* Bottom Subtitle Slot */}
-                <div className="h-9 sm:h-10 flex items-center justify-center w-full">
-                  <span className="text-[11px] sm:text-xs text-slate-600 font-semibold leading-tight line-clamp-2">
+                <div className="min-h-9 sm:min-h-10 flex items-center justify-center w-full">
+                  <span className="text-[11px] sm:text-xs text-slate-600 font-semibold leading-tight">
                     {t.doctor.metrics.papers}
                   </span>
                 </div>
@@ -254,19 +262,19 @@ export default function DoctorSection() {
                 <div className="w-8 h-[2px] bg-gradient-to-r from-transparent via-[#C59B27] to-transparent rounded-full my-1 opacity-70" />
 
                 {/* Bottom Subtitle Slot */}
-                <div className="h-9 sm:h-10 flex items-center justify-center w-full">
-                  <span className="text-[11px] sm:text-xs text-slate-600 font-semibold leading-tight line-clamp-2">
+                <div className="min-h-9 sm:min-h-10 flex items-center justify-center w-full">
+                  <span className="text-[11px] sm:text-xs text-slate-600 font-semibold leading-tight">
                     {t.doctor.metrics.faico}
                   </span>
                 </div>
               </div>
 
-              {/* Box 3: 10,000+ Evaluations & Surgeries */}
+              {/* Box 3: 10,000+ Eyes Examined & Operated in Her Career */}
               <div className="group relative h-full min-h-[135px] sm:min-h-[145px] p-3 sm:p-4 rounded-2xl sm:rounded-3xl bg-gradient-to-b from-white to-[#F8FAFC] border border-slate-200/90 shadow-[0_4px_18px_-4px_rgba(10,30,63,0.06)] hover:shadow-md hover:border-[#C59B27]/40 transition-all duration-300 flex flex-col justify-between items-center text-center">
                 {/* Top Metric Slot */}
                 <div className="h-12 sm:h-14 flex items-center justify-center w-full">
                   <span className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#0A1E3F] font-heading tracking-tight leading-none">
-                    {surgeriesCount.toLocaleString()}+
+                    {surgeriesCount.toLocaleString('en-US')}+
                   </span>
                 </div>
 
@@ -274,8 +282,8 @@ export default function DoctorSection() {
                 <div className="w-8 h-[2px] bg-gradient-to-r from-transparent via-[#C59B27] to-transparent rounded-full my-1 opacity-70" />
 
                 {/* Bottom Subtitle Slot */}
-                <div className="h-9 sm:h-10 flex items-center justify-center w-full">
-                  <span className="text-[11px] sm:text-xs text-slate-600 font-semibold leading-tight line-clamp-2">
+                <div className="min-h-9 sm:min-h-10 flex items-center justify-center w-full">
+                  <span className="text-[11px] sm:text-xs text-slate-600 font-semibold leading-tight">
                     {t.doctor.metrics.surgeries}
                   </span>
                 </div>

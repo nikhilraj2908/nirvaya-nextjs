@@ -4,6 +4,7 @@ import React from 'react';
 import { MapPin, Phone, Clock, Languages } from 'lucide-react';
 import { CLINIC_INFO } from '@/data/siteData';
 import SafeLink from '@/components/common/SafeLink';
+import ClinicHours from '@/components/common/ClinicHours';
 import { useLanguage } from '@/context/LanguageContext';
 
 export default function TopHeader({
@@ -29,7 +30,7 @@ export default function TopHeader({
 
           <div className="hidden md:flex items-center gap-1.5 text-slate-400 text-xs">
             <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" aria-hidden="true" />
-            <span>{t.nav.topBarOpd}</span>
+            <ClinicHours variant="topBar" />
           </div>
 
           <SafeLink

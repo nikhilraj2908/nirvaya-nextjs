@@ -2,12 +2,13 @@
   {
     "id": "doc-sandhya-01",
     "createdAt": "2026-10-13T12:22:20.359Z",
-    "updatedAt": "2026-10-26T12:30:00.000Z",
+    "updatedAt": "2026-12-08T06:20:00.000Z",
     "name": "Dr. Sandhya Gaur",
     "slug": "dr-sandhya-gaur",
-    "qualification": "MD Ophthalmology (AIIMS, New Delhi) · DNB · FVRS (Vitreoretina & Uvea) · FAICO (Retina & Vitreous) – Gold Medalist",
+    "qualification": "MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)",
     "designation": "Ophthalmologist & Vitreoretinal Surgeon",
     "specialties": [
+      "Retina, Uvea & ROP",
       "Vitreoretinal Surgery (Vitrectomy)",
       "Retinal Laser Procedures & Barrage Laser",
       "Intravitreal Injections (Anti-VEGF & Steroids)",
@@ -17,12 +18,12 @@
       "Comprehensive Ophthalmology & Retinal Imaging"
     ],
     "experienceYears": 12,
-    "biography": "Dr. Sandhya Gaur is an AIIMS-trained ophthalmologist and fellowship-trained vitreoretinal surgeon practising in Bhopal, with dedicated sub-specialty expertise in diseases of the retina, vitreous and uvea, and in Retinopathy of Prematurity (ROP). She completed her MD in Ophthalmology at the All India Institute of Medical Sciences (AIIMS), New Delhi — India's premier medical institution — followed by DNB certification and long-term surgical vitreoretina fellowship training (FVRS, Vitreoretina & Uvea) at Sadguru Netra Chikitsalaya, Chitrakoot, one of the world's highest-volume eye hospitals. She was awarded the FAICO fellowship in Retina & Vitreous by the All India Ophthalmological Society as a Gold Medalist. Her experience spans complex retinal and uveal pathology in adults and children — managed both medically and surgically — including vitrectomy, retinal laser procedures, intravitreal injections, ROP screening and treatment, and cataract surgery by phacoemulsification and SICS. An accomplished researcher and author of 18+ peer-reviewed publications, Dr. Gaur serves as Associate Editor of the Haryana Journal of Ophthalmology and has trained DNB and MS residents. She is committed to empathetic, evidence-based patient care and to community ophthalmology outreach.",
+    "biography": "Dr. Sandhya Gaur is an AIIMS-trained ophthalmologist and fellowship-trained vitreoretinal surgeon practising in Bhopal, with dedicated sub-specialty expertise in diseases of the retina, vitreous and uvea, and in Retinopathy of Prematurity (ROP). She completed her MD in Ophthalmology at the All India Institute of Medical Sciences (AIIMS), New Delhi — India's premier medical institution — followed by DNB certification and long-term surgical vitreoretina fellowship training (FVRS, Vitreoretina & Uvea) at Sadguru Netra Chikitsalaya (SNC), Chitrakoot — the highest-volume retina centre of Central India. She was awarded the FAICO fellowship in Retina & Vitreous by the All India Ophthalmological Society as a Gold Medalist. Her experience spans complex retinal and uveal pathology in adults and children — managed both medically and surgically — including vitrectomy, retinal laser procedures, intravitreal injections, ROP screening and treatment, and cataract surgery by phacoemulsification and SICS. An accomplished researcher and author of 18+ peer-reviewed publications, Dr. Gaur serves as Associate Editor of the Haryana Journal of Ophthalmology and has trained DNB and MS residents. She is committed to empathetic, evidence-based patient care and to community ophthalmology outreach.",
     "image": "/assets/dr-sandhya-gaur-portrait.jpg",
     "education": [
       "All India Institute of Medical Sciences (AIIMS), New Delhi — MD Ophthalmology (Dr. R.P. Centre)",
       "National Board of Examinations (NBE) — DNB Ophthalmology",
-      "Sadguru Netra Chikitsalaya, Chitrakoot — Long-Term Surgical Fellowship in Vitreoretina & Uvea (FVRS)",
+      "Sadguru Netra Chikitsalaya (SNC), Chitrakoot — Long-Term Surgical Fellowship in Vitreoretina & Uvea (FVRS) (Highest-Volume Retina Centre of Central India)",
       "All India Ophthalmological Society (AIOS) — FAICO (Retina & Vitreous) Gold Medalist"
     ],
     "awards": [
@@ -48,7 +49,7 @@
       "Morning (10:00 AM – 1:00 PM)",
       "Evening (5:00 PM – 7:30 PM)"
     ],
-    "consultationFee": 800,
+    "consultationFee": null,
     "isActive": true,
     "displayOrder": 1,
     "social": {

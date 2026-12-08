@@ -10,15 +10,22 @@ import {
   MapPin,
   Home,
   PlusCircle,
-  Eye
+  Eye,
+  MessageCircle
 } from 'lucide-react';
 import { formatReadableDate, TIME_ZONE_LABEL } from '@/utils/bookingDateHelpers';
+import { CLINIC_INFO } from '@/data/siteData';
 import { useLanguage } from '@/context/LanguageContext';
 
 export default function BookingConfirmation({ booking, onResetBooking }) {
   const { t } = useLanguage();
   const pb = t.preBookPage;
   if (!booking) return null;
+
+  const whatsappMessage = encodeURIComponent(
+    `Hello Nirvaya Eyecare Centre, I submitted slot request ${booking.bookingRef} for ${booking.doctorName} on ${formatReadableDate(booking.preferredDate)} (${booking.preferredSlot}). Patient: ${booking.patientName} (+91 ${booking.phone}).`
+  );
+  const whatsappUrl = `https://wa.me/${CLINIC_INFO.whatsappRaw}?text=${whatsappMessage}`;
 
   return (
     <div className="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-9 shadow-lg max-w-2xl mx-auto">
@@ -131,14 +138,26 @@ export default function BookingConfirmation({ booking, onResetBooking }) {
           <span>{pb.returnHome}</span>
         </SafeLink>
 
-        <button
-          type="button"
-          onClick={onResetBooking}
-          className="w-full sm:w-auto px-6 py-3 bg-[#0A1E3F] text-[#DFBF64] rounded-xl text-xs font-bold hover:bg-[#132c57] transition-all shadow-md flex items-center justify-center space-x-1.5 cursor-pointer"
-        >
-          <PlusCircle className="w-4 h-4" />
-          <span>{pb.bookAnother}</span>
-        </button>
+        <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full sm:w-auto px-5 py-3 bg-emerald-600 text-white rounded-xl text-xs font-bold hover:bg-emerald-700 transition-colors flex items-center justify-center space-x-1.5"
+          >
+            <MessageCircle className="w-4 h-4" />
+            <span>{pb.whatsappConfirmBtn}</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={onResetBooking}
+            className="w-full sm:w-auto px-6 py-3 bg-[#0A1E3F] text-[#DFBF64] rounded-xl text-xs font-bold hover:bg-[#132c57] transition-all shadow-md flex items-center justify-center space-x-1.5 cursor-pointer"
+          >
+            <PlusCircle className="w-4 h-4" />
+            <span>{pb.bookAnother}</span>
+          </button>
+        </div>
       </div>
     </div>
   );

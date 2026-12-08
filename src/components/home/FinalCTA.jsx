@@ -4,6 +4,7 @@ import React from 'react';
 import { CLINIC_INFO } from '@/data/siteData';
 import Container from '@/components/common/Container';
 import Button from '@/components/common/Button';
+import ClinicHours from '@/components/common/ClinicHours';
 import { Calendar, MessageSquare, Phone, ShieldCheck, Clock, MapPin } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 
@@ -97,7 +98,7 @@ export default function FinalCTA({ onOpenPreBook }) {
               </div>
               <div className="flex items-center gap-1.5">
                 <Clock className="w-4 h-4 text-[#DFBF64] shrink-0" />
-                <span>{t.finalCTA.trust2}</span>
+                <ClinicHours variant="compactInline" />
               </div>
               <div className="flex items-center gap-1.5">
                 <MapPin className="w-4 h-4 text-sky-400 shrink-0" />

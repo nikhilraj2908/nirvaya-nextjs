@@ -14,13 +14,23 @@ import {
 import { useLanguage } from '@/context/LanguageContext';
 import servicesHi from '@/locales/services_hi.json';
 
+const FLAGSHIP_SPECIALTY_IDS = [
+  'services-vitreoretinal',
+  'services-cataract',
+  'services-lasers',
+  'services-injections'
+];
+
 export default function SpecialtiesSection() {
   const { isHindi, t } = useLanguage();
-  const flagshipSpecialties = SPECIALTIES.slice(0, 4).map((spec) => {
-    if (!isHindi) return spec;
-    const hiOverride = servicesHi.specialties[spec.id];
-    return hiOverride ? { ...spec, ...hiOverride } : spec;
-  });
+  const flagshipSpecialties = FLAGSHIP_SPECIALTY_IDS
+    .map((id) => SPECIALTIES.find((s) => s.id === id))
+    .filter(Boolean)
+    .map((spec) => {
+      if (!isHindi) return spec;
+      const hiOverride = servicesHi.specialties[spec.id];
+      return hiOverride ? { ...spec, ...hiOverride } : spec;
+    });
 
   return (
     <section id="services" className="relative py-16 lg:py-24 bg-gradient-to-b from-[#EEF3F8] via-[#E5EDF6] to-[#EEF3F8] border-t border-slate-200/90 scroll-mt-24 overflow-hidden">

@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Check, Award, Clock } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
+import { getDoctorDisplaySpecialty } from '@/utils/bookingDateHelpers';
 
 function DoctorAvatar({ doctor, isSelected, initials }) {
   const [imgError, setImgError] = useState(false);
@@ -139,9 +140,7 @@ export default function DoctorSelector({
                     {doctor.qualification || pb.specialistSurgeon}
                   </p>
                   <p className="text-[11px] text-slate-600 line-clamp-1 mt-0.5 font-medium">
-                    {doctor.specialties && doctor.specialties[0]
-                      ? doctor.specialties[0]
-                      : doctor.designation}
+                    {getDoctorDisplaySpecialty(doctor)}
                   </p>
                 </div>
               </div>

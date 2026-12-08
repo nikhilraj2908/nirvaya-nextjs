@@ -370,8 +370,8 @@ export default function PreBookContent() {
   const selectedDoctor = doctors.find((d) => d.id === selectedDoctorId) || doctors[0] || {
     id: selectedDoctorId || 'doc-sandhya-01',
     name: defaultDocFallback?.name || 'Dr. Sandhya Gaur',
-    specialty: defaultDocFallback?.specialty || 'Retina & Vitreoretinal Surgery',
-    qualification: 'MD Ophthalmology (AIIMS, New Delhi) · DNB · FVRS (Vitreoretina & Uvea) · FAICO (Retina & Vitreous) – Gold Medalist'
+    specialty: defaultDocFallback?.specialty || 'Retina, Uvea & ROP',
+    qualification: 'MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)'
   };
 
   return (

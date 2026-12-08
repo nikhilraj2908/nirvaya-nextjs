@@ -12,13 +12,13 @@ export const SCHEDULE_SETTINGS = {
   slotDurationMinutes: 30,
   bookingWindowDays: 30,
   minNoticeMinutes: 120, // 2 hours minimum advance notice
-  capacityPerSlot: 1 // 1 patient per discrete slot
+  capacityPerSlot: 1 // 1 patient per dedicated slot
 };
 
 export const DOCTOR_SCHEDULES = {
   'doc-sandhya-01': {
     name: 'Dr. Sandhya Gaur',
-    specialty: 'Retina & Vitreoretinal Surgery',
+    specialty: 'Retina, Uvea & ROP',
     workingDays: [1, 2, 3, 4, 5, 6], // Mon-Sat (0 is Sun)
     sessions: [
       { start: '09:00', end: '13:00', period: 'Morning' },

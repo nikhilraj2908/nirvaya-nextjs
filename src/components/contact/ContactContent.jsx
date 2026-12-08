@@ -3,20 +3,21 @@
 import React, { useState } from 'react';
 import SafeLink from '@/components/common/SafeLink';
 import Container from '@/components/common/Container';
+import ClinicHours from '@/components/common/ClinicHours';
 import { CLINIC_INFO } from '@/data/siteData';
 import { IS_PREVIEW, showPreviewToast } from '@/lib/preview';
+import { bookAppointment, trackEvent } from '@/services/api';
 import {
   MapPin,
   Phone,
-  Clock,
   Calendar,
   Send,
   CheckCircle2,
   Navigation,
   MessageCircle,
-  ShieldCheck,
   Building2,
-  Car
+  Car,
+  AlertTriangle
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 
@@ -32,9 +33,14 @@ export default function ContactContent() {
     consent: false
   });
   const [consentError, setConsentError] = useState('');
+  const [submitError, setSubmitError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submittedRef, setSubmittedRef] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e) => {
+  const isUrgentFloaters = formData.concern === 'Floaters & Sudden Flashes';
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (IS_PREVIEW) {
       showPreviewToast('Preview mode – submissions disabled');
@@ -48,8 +54,41 @@ export default function ContactContent() {
       );
       return;
     }
+
     setConsentError('');
-    setSubmitted(true);
+    setSubmitError('');
+    setIsSubmitting(true);
+
+    try {
+      const res = await bookAppointment({
+        patientName: formData.name.trim(),
+        phone: formData.phone.trim(),
+        email: formData.email.trim() || null,
+        specialty: formData.concern || 'Comprehensive Eye Checkup',
+        preferredSlot: isUrgentFloaters ? 'Urgent Callback Requested' : 'Flexible Callback',
+        reason: formData.message.trim(),
+        consent: true,
+        status: 'new',
+        source: 'contact_enquiry'
+      });
+
+      trackEvent('appointment_booked', {
+        source: 'contact_enquiry',
+        specialty: formData.concern || 'Comprehensive Eye Checkup'
+      });
+
+      setSubmittedRef(res?.appointment?.bookingRef || '');
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitError(
+        err?.message ||
+          (isHindi
+            ? 'पूछताछ सहेजने में त्रुटि हुई। कृपया सीधे फोन या WhatsApp पर संपर्क करें।'
+            : 'Unable to submit your inquiry right now. Please call or WhatsApp our clinic desk directly.')
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleWhatsAppDirect = () => {
@@ -203,24 +242,7 @@ export default function ContactContent() {
                 </div>
 
                 {/* Timings Card */}
-                <div className="p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#0A1E3F] text-[#DFBF64] flex items-center justify-center shrink-0 mt-0.5">
-                    <Clock className="w-5 h-5" />
-                  </div>
-                  <div className="space-y-1">
-                    <h3 className="text-sm font-bold text-[#0A1E3F]">{cp.hoursCardTitle}</h3>
-                    <p className="text-xs sm:text-sm text-slate-600">
-                      <strong>{cp.weekdaysLabel}</strong> {cp.weekdaysVal}
-                    </p>
-                    <p className="text-xs sm:text-sm text-slate-600">
-                      <strong>{cp.sundayLabel}</strong> {cp.sundayVal}
-                    </p>
-                    <div className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-xs font-semibold">
-                      <ShieldCheck className="w-3.5 h-3.5" />
-                      <span>{cp.traumaBadge}</span>
-                    </div>
-                  </div>
-                </div>
+                <ClinicHours variant="contact" title={cp.hoursCardTitle} />
               </div>
             </div>
 
@@ -247,6 +269,27 @@ export default function ContactContent() {
                     <h4 className="font-heading text-xl font-bold text-[#0A1E3F]">
                       {cp.successTitle}
                     </h4>
+                    {submittedRef && (
+                      <div className="inline-block px-3 py-1 rounded-full bg-slate-100 text-[#0A1E3F] font-mono text-xs font-bold border border-slate-200">
+                        Ref: {submittedRef}
+                      </div>
+                    )}
+                    {isUrgentFloaters && (
+                      <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-left text-xs text-rose-900 space-y-2 max-w-md mx-auto">
+                        <div className="flex items-center gap-2 font-bold text-rose-800">
+                          <AlertTriangle className="w-4 h-4 shrink-0 text-rose-600" />
+                          <span>{cp.urgentFloatersTitle}</span>
+                        </div>
+                        <p className="leading-relaxed">{cp.urgentFloatersDesc}</p>
+                        <a
+                          href={`tel:${CLINIC_INFO.phoneEmergency}`}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-800 text-white font-bold text-xs transition-colors"
+                        >
+                          <Phone className="w-3.5 h-3.5" />
+                          <span>{cp.urgentCallNow} {CLINIC_INFO.phoneEmergency}</span>
+                        </a>
+                      </div>
+                    )}
                     <p className="text-sm text-slate-600 max-w-md mx-auto">
                       {cp.successThankYou} <strong className="text-[#0A1E3F]">{formData.name}</strong>. {cp.successCallPrefix}{' '}
                       <strong className="text-[#0A1E3F]">{formData.phone}</strong> {cp.successCallSuffix}
@@ -262,6 +305,8 @@ export default function ContactContent() {
                       <button
                         onClick={() => {
                           setSubmitted(false);
+                          setSubmittedRef('');
+                          setSubmitError('');
                           setConsentError('');
                           setFormData((prev) => ({ ...prev, consent: false }));
                         }}
@@ -334,6 +379,37 @@ export default function ContactContent() {
                         </select>
                       </div>
                     </div>
+
+                    {isUrgentFloaters && (
+                      <div
+                        role="alert"
+                        className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-950 space-y-2.5"
+                      >
+                        <div className="flex items-start gap-2.5">
+                          <AlertTriangle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+                          <div className="space-y-1 text-xs sm:text-sm">
+                            <p className="font-bold text-rose-900">{cp.urgentFloatersTitle}</p>
+                            <p className="text-rose-800 leading-relaxed text-xs">{cp.urgentFloatersDesc}</p>
+                          </div>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2.5 pl-7">
+                          <a
+                            href={`tel:${CLINIC_INFO.phoneEmergency}`}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold transition-colors"
+                          >
+                            <Phone className="w-3.5 h-3.5" />
+                            <span>{cp.urgentCallNow} {CLINIC_INFO.phoneEmergency}</span>
+                          </a>
+                          <a
+                            href={`tel:${CLINIC_INFO.phoneRaw}`}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white hover:bg-rose-100 text-rose-900 border border-rose-300 text-xs font-bold transition-colors"
+                          >
+                            <Phone className="w-3.5 h-3.5" />
+                            <span>{CLINIC_INFO.phone}</span>
+                          </a>
+                        </div>
+                      </div>
+                    )}
 
                     <div>
                       <label className="block text-xs font-bold text-[#0A1E3F] uppercase tracking-wider mb-1.5">
@@ -410,13 +486,20 @@ export default function ContactContent() {
                       )}
                     </div>
 
+                    {submitError && (
+                      <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-semibold">
+                        {submitError}
+                      </div>
+                    )}
+
                     <div className="pt-2 flex flex-col sm:flex-row gap-3">
                       <button
                         type="submit"
-                        className="flex-1 py-3.5 px-6 rounded-xl bg-[#0A1E3F] hover:bg-[#122B55] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
+                        disabled={isSubmitting}
+                        className="flex-1 py-3.5 px-6 rounded-xl bg-[#0A1E3F] hover:bg-[#122B55] disabled:opacity-60 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
                       >
                         <Send className="w-4 h-4 text-[#DFBF64]" />
-                        <span>{cp.submitBtn}</span>
+                        <span>{isSubmitting ? t.common.loading : cp.submitBtn}</span>
                       </button>
 
                       <button

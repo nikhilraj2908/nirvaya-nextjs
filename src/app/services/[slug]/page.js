@@ -60,7 +60,7 @@ export default async function ServiceDetailPage({ params }) {
       '@type': 'Physician',
       name: 'Dr. Sandhya Gaur',
       jobTitle: 'Ophthalmologist & Vitreoretinal Surgeon',
-      honorificSuffix: 'MD Ophthalmology (AIIMS, New Delhi) · DNB · FVRS (Vitreoretina & Uvea) · FAICO (Retina & Vitreous) – Gold Medalist'
+      honorificSuffix: 'MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)'
     },
     provider: {
       '@type': 'MedicalBusiness',

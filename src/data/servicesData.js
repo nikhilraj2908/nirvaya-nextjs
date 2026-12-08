@@ -577,10 +577,10 @@ export const SERVICES_DATA = {
     metaDescription: 'Relieve chronic dry eyes, MGD and treat red eye safely without steroids with Dr Sandhya Gaur in Bhopal.',
     preBookValue: 'Dry Eye & Red Eye Care',
     preBookButtonText: 'Pre-book a Slot for Dry Eye Care',
-    heroLead: 'Specialized ocular surface therapy for chronic dry eye, meibomian gland dysfunction (MGD), and safe, zero-steroid red eye management.',
+    heroLead: 'Specialized ocular surface therapy for chronic dry eye, meibomian gland dysfunction (MGD), and targeted red-eye care with steroids used only under medical supervision.',
     quickStats: [
       { label: 'Dry Eye Diagnosis', value: 'TBUT & Schirmer Tear Testing' },
-      { label: 'Red Eye Protocol', value: 'Zero-Steroid Safe Management' },
+      { label: 'Red Eye Protocol', value: 'Steroids Only Under Supervision' },
       { label: 'Therapy Options', value: 'Thermal Lid Care & Punctal Plugs' },
       { label: 'Specialist Care', value: 'Comprehensive Slit-Lamp Exam' }
     ],
@@ -659,17 +659,17 @@ export const SERVICES_DATA = {
     badgeColor: 'gold',
     image: '/images/specialties/pediatric-amblyopia.jpg',
     metaTitle: 'Pediatric Lazy Eye (Amblyopia) Specialist in Bhopal | Nirvaya Eyecare',
-    metaDescription: 'Early preschool screening, cycloplegic refraction, and occlusion therapy to reverse pediatric lazy eye (Amblyopia) before age 7–8 with Dr Sandhya Gaur in Bhopal.',
+    metaDescription: 'Early preschool screening, cycloplegic refraction, and occlusion therapy for pediatric lazy eye (Amblyopia) — best results when treated early, ideally before 7–8 years.',
     preBookValue: 'Pediatric Amblyopia (Lazy Eye)',
     preBookButtonText: 'Pre-book a Slot for Pediatric Eye Check-up',
-    heroLead: 'Evidence-based occlusion therapy, cycloplegic refraction, and childhood squint evaluation to permanently reverse Amblyopia (Lazy Eye) before age 7–8.',
+    heroLead: 'Evidence-based occlusion therapy, cycloplegic refraction, and childhood squint evaluation for Amblyopia (Lazy Eye) — achieving the best results when treated early, ideally before 7–8 years.',
     quickStats: [
       { label: 'Amblyopia Window', value: 'Critical Treatment Before Age 7–8' },
       { label: 'Refraction Method', value: 'Accurate Cycloplegic Refraction' },
       { label: 'Core Therapy', value: 'Occlusion (Patching) & Glasses' },
       { label: 'Pediatric Checkup', value: 'Gentle, Child-Friendly Clinic' }
     ],
-    overview: 'In children, unequal refractive power, squint, or a blocked visual pathway can lead to Amblyopia (Lazy Eye), where the brain suppresses input from one eye. Because children rarely notice or complain about poor vision in one eye, timely preschool screening is vital. If caught early before age 7 to 8, Amblyopia can be completely reversed.',
+    overview: 'In children, unequal refractive power, squint, or a blocked visual pathway can lead to Amblyopia (Lazy Eye), where the brain suppresses input from one eye. Because children rarely notice or complain about poor vision in one eye, timely preschool screening is vital. Amblyopia achieves the best results when treated early, ideally before 7–8 years.',
     indications: [
       {
         title: 'Pediatric Amblyopia (Lazy Eye) Occlusion Therapy',
@@ -748,7 +748,7 @@ export const SERVICES_DATA = {
     badgeColor: 'blue',
     image: '/images/specialties/computer-vision.jpg',
     metaTitle: 'Computer Vision Syndrome & Eye Strain in Bhopal | Nirvaya Eyecare',
-    metaDescription: 'Relieve digital eye strain, computer headaches, and dry eyes with ergonomic screening, 20-20-20 protocols and blue-cut lenses with Dr Sandhya Gaur in Bhopal.',
+    metaDescription: 'Relieve digital eye strain, computer headaches, and dry eyes with ergonomic screening, tear-film care, and 20-20-20 break routines in Bhopal.',
     preBookValue: 'Computer Vision Syndrome',
     preBookButtonText: 'Pre-book a Slot for Digital Eye Strain',
     heroLead: 'Evidence-based relief for screen fatigue, digital dry eye, headaches, and blurred vision caused by prolonged smartphone and computer monitor usage.',
@@ -805,8 +805,8 @@ export const SERVICES_DATA = {
       },
       {
         step: '04',
-        title: 'Ergonomic & Blue-Light Filtering Recommendations',
-        desc: 'Guidance on monitor brightness, room illumination, and blue-cut anti-reflective lenses.'
+        title: 'Ergonomic & Screen-Comfort Recommendations',
+        desc: 'Guidance on monitor distance, room illumination, blink habits, and standard anti-reflective lenses where needed.'
       }
     ],
     whoShouldGetChecked: [
@@ -817,8 +817,8 @@ export const SERVICES_DATA = {
     ],
     faqs: [
       {
-        q: 'Do blue-cut glasses really help?',
-        a: 'Blue-filtering anti-reflective lenses help reduce screen glare, improve visual contrast, and regulate circadian sleep rhythms when working late evenings.'
+        q: 'Do blue-cut glasses help with digital eye strain?',
+        a: 'Current clinical evidence does not support blue-light filtering lenses for reducing digital eye strain or protecting eye health. Accurate refractive correction, regular screen breaks (20-20-20 rule), and managing dry eye remain the evidence-based approach.'
       },
       {
         q: 'Can screen time cause permanent eye damage?',
@@ -838,7 +838,7 @@ export const SERVICES_DATA = {
     badgeColor: 'gold',
     image: '/images/specialties/rop-neonatal.jpg',
     metaTitle: 'Neonatal ROP Screening & Treatment in Bhopal | Nirvaya Eyecare',
-    metaDescription: 'Timely bedside ROP screening and laser treatment for premature newborns by fellowship-trained pediatric retina surgeon Dr Sandhya Gaur in Bhopal.',
+    metaDescription: 'Timely ROP screening and laser treatment in the NICU for premature newborns by fellowship-trained pediatric retina surgeon Dr Sandhya Gaur in Bhopal.',
     preBookValue: 'ROP Screening & Treatment',
     preBookButtonText: 'Pre-book a Slot for ROP Screening',
     heroLead: 'Time-critical retinal screening and laser photocoagulation for premature and low-birth-weight infants to prevent irreversible childhood blindness.',
@@ -923,10 +923,10 @@ export const SERVICES_DATA = {
     badgeColor: 'blue',
     image: '/images/specialties/cataract-phaco.jpg',
     metaTitle: 'Micro-Incision Cataract Surgery in Bhopal | Nirvaya Eyecare',
-    metaDescription: 'Blade-free micro-incision phacoemulsification with premium Toric, Multifocal and EDOF IOLs with Dr Sandhya Gaur in Bhopal.',
+    metaDescription: 'Stitchless, topical-anaesthesia phacoemulsification with premium Toric, Multifocal and EDOF IOLs with Dr Sandhya Gaur in Bhopal.',
     preBookValue: 'Cataract Surgery (Phaco)',
     preBookButtonText: 'Pre-book a Slot for Cataract Surgery',
-    heroLead: 'Blade-free micro-incision phacoemulsification (MICS) with advanced optical biometry and premium Toric and Multifocal intraocular lenses in Bhopal.',
+    heroLead: 'Stitchless, topical-anaesthesia micro-incision phacoemulsification (MICS) with advanced optical biometry and premium Toric and Multifocal intraocular lenses in Bhopal.',
     quickStats: [
       { label: 'Incision Size', value: '1.8 – 2.2 mm (Stitchless)' },
       { label: 'Anesthesia', value: 'Topical Drops (No Injection)' },

@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Container from '@/components/common/Container';
+import ClinicHours from '@/components/common/ClinicHours';
 import { CLINIC_INFO } from '@/data/siteData';
 import { ALL_SERVICES } from '@/data/servicesData';
 import {
@@ -491,16 +492,10 @@ export default function ServiceDetailContent({ service: rawService }) {
               </div>
 
               {/* Clinic Timings & Location Card */}
-              <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm space-y-3">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0A1E3F]">
-                  <Clock className="w-4 h-4 text-[#C59B27]" />
-                  <span>{t.serviceDetailPage.clinicDetailsTitle}</span>
-                </div>
-                <div className="text-xs text-slate-600 space-y-1">
-                  <p className="font-semibold text-slate-800">{t.clinic.timings.weekdays}</p>
-                  <p className="text-slate-500">{t.clinic.fullAddress}</p>
-                </div>
-              </div>
+              <ClinicHours
+                variant="sidebar"
+                title={t.serviceDetailPage.clinicDetailsTitle}
+              />
 
               {/* Related Sub-Specialties */}
               {relatedServices.length > 0 && (

@@ -78,7 +78,7 @@ export default function ServicesContent() {
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
                 {t.servicesPage.heroLeadPrefix}{' '}
                 <span className="text-[#DFBF64] font-medium">
-                  {t.clinic.medicalDirector} (MD AIIMS New Delhi)
+                  {t.clinic.medicalDirector} ({isHindi ? 'MD AIIMS नई दिल्ली' : 'MD AIIMS New Delhi'})
                 </span>{' '}
                 {t.servicesPage.heroLeadSuffix}
               </p>

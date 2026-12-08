@@ -69,3 +69,18 @@ export function generateIdempotencyKey() {
   }
   return `idem_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
 }
+
+/**
+ * Resolve concise primary specialty text for a doctor card / booking summary.
+ */
+export function getDoctorDisplaySpecialty(doctor) {
+  if (!doctor) return '';
+  const raw = doctor.specialties?.[0] || doctor.specialty || doctor.designation || '';
+  if (
+    doctor.id === 'doc-sandhya-01' &&
+    (!raw || raw === 'Vitreoretinal Surgery (Vitrectomy)' || raw === 'Retina & Vitreoretinal Surgery')
+  ) {
+    return 'Retina, Uvea & ROP';
+  }
+  return raw;
+}

@@ -199,7 +199,7 @@ export async function POST(req) {
       startTimeUtc: targetSlot.startTimeUtc,
       endTimeUtc: targetSlot.endTimeUtc,
       reason: (reason || '').trim(),
-      status: 'confirmed',
+      status: 'pending',
       source,
       sessionId
     };
@@ -244,7 +244,7 @@ export async function POST(req) {
 
     const responseBody = {
       success: true,
-      message: 'Your appointment has been successfully scheduled.',
+      message: 'Your preferred slot request has been received. Our desk will confirm on WhatsApp within working hours.',
       booking: {
         id: savedAppointment.id,
         bookingRef: savedAppointment.bookingRef,

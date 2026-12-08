@@ -2203,6 +2203,13 @@ export default function AdminPage() {
                                 </span>
                               </div>
                             )}
+                            {appt.source === 'contact_enquiry' && (
+                              <div className="mt-1">
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-sky-50 text-sky-800 text-[10px] font-bold border border-sky-200">
+                                  Contact Enquiry
+                                </span>
+                              </div>
+                            )}
                             {appt.reason && (
                               <p className="text-[11px] text-slate-400 italic line-clamp-1 mt-0.5">
                                 &ldquo;{appt.reason}&rdquo;

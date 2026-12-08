@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import SafeLink from '@/components/common/SafeLink';
 import Container from '@/components/common/Container';
 import SectionHeading from '@/components/common/SectionHeading';
+import ClinicHours from '@/components/common/ClinicHours';
 import { CLINIC_INFO } from '@/data/siteData';
 import { getDoctors } from '@/services/api';
 import {
@@ -182,39 +183,14 @@ export default function DoctorsContent() {
             {/* Right Card: Clinical Philosophy & OPD Timings */}
             <div className="lg:col-span-5 space-y-6">
               {/* OPD Schedule Box */}
-              <div className="bg-[#0A1E3F] text-white rounded-2xl p-7 border border-slate-700 shadow-md space-y-5">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#DFBF64]">
-                  <Clock className="w-4 h-4" />
-                  <span>{dp.opdBoxTitle}</span>
-                </div>
-
-                <div className="space-y-3 text-xs text-slate-300">
-                  <div className="flex justify-between items-center pb-2.5 border-b border-slate-700">
-                    <span>{dp.monFri}</span>
-                    <strong className="text-white">{t.common.opdHours}</strong>
-                  </div>
-                  <div className="flex justify-between items-center pb-2.5 border-b border-slate-700">
-                    <span>{dp.sat}</span>
-                    <strong className="text-white">{t.common.opdHours}</strong>
-                  </div>
-                  <div className="flex justify-between items-center pb-1">
-                    <span>{dp.sun}</span>
-                    <strong className="text-[#DFBF64]">{dp.emergenciesOnly}</strong>
-                  </div>
-                </div>
-
-                <div className="p-3 rounded-lg bg-slate-900/70 border border-slate-700 text-xs text-slate-300">
-                  <span className="text-[#DFBF64] font-bold block mb-0.5">{dp.policyTitle}</span>
-                  {dp.policyDesc}
-                </div>
-
-                <SafeLink
-                  href="/pre-book"
-                  className="w-full py-3 rounded-lg bg-[#C59B27] hover:bg-[#B38A1F] text-white font-bold text-xs text-center block transition-all cursor-pointer shadow-md"
-                >
-                  {dp.reserveSlot}
-                </SafeLink>
-              </div>
+              <ClinicHours
+                variant="dark"
+                title={dp.opdBoxTitle}
+                policyTitle={dp.policyTitle}
+                policyDesc={dp.policyDesc}
+                ctaLabel={dp.reserveSlot}
+                ctaHref="/pre-book"
+              />
 
               {/* Research and Papers Card */}
               <div className="bg-slate-50 rounded-2xl p-7 border border-slate-200 space-y-3">
@@ -326,9 +302,13 @@ export default function DoctorsContent() {
                   </div>
 
                   <div className="pt-6 mt-4 border-t border-slate-200/80 flex items-center justify-between gap-3">
-                    <span className="text-xs text-slate-500">
-                      {dp.feeLabel} ₹{doc.consultationFee || 700}
-                    </span>
+                    {doc.consultationFee ? (
+                      <span className="text-xs text-slate-500">
+                        {dp.feeLabel} ₹{doc.consultationFee}
+                      </span>
+                    ) : (
+                      <span className="text-xs text-slate-500" />
+                    )}
                     <SafeLink
                       href="/pre-book"
                       className="px-4 py-2 rounded-lg bg-[#0A1E3F] hover:bg-[#16325C] text-white text-xs font-bold transition-all"

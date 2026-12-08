@@ -50,6 +50,28 @@ export async function POST(req) {
     await connectDB();
     const body = await req.json();
 
+    if (body.source === 'contact_enquiry') {
+      const cleanPhone = (body.phone || '').replace(/[^0-9]/g, '');
+      if (!body.patientName || body.patientName.trim().length < 2) {
+        return NextResponse.json(
+          { success: false, message: 'Please provide your full name (minimum 2 characters).' },
+          { status: 400 }
+        );
+      }
+      if (!cleanPhone || cleanPhone.length < 10) {
+        return NextResponse.json(
+          { success: false, message: 'Please provide a valid 10-digit phone number.' },
+          { status: 400 }
+        );
+      }
+      if (!body.consent) {
+        return NextResponse.json(
+          { success: false, message: 'Consent is required before submitting an enquiry.' },
+          { status: 400 }
+        );
+      }
+    }
+
     const bookingRef = generateBookingRef();
     const newAppointment = await Appointment.create({
       id: crypto.randomUUID(),

@@ -50,8 +50,8 @@ export const NAVIGATION_ITEMS = [
       { label: "Retina & Vitreoretinal Surgery", href: "/services#services-vitreoretinal", desc: "Advanced vitrectomy for detachment, macular holes & trauma" },
       { label: "Intravitreal Injections (Anti-VEGF)", href: "/services#services-injections", desc: "Targeted therapy for AMD, DME & retinal vein occlusions" },
       { label: "Diabetic Eye Care", href: "/services#services-lasers", desc: "Systematic screening, laser photocoagulation & maculopathy management" },
-      { label: "ROP Screening & Treatment", href: "/services#services-rop", desc: "Bedside laser & anti-VEGF for preterm neonatal retinopathy" },
-      { label: "Cataract Surgery (Phaco)", href: "/services#services-cataract", desc: "Blade-free micro-incision phaco with premium toric & multifocal IOLs" },
+      { label: "ROP Screening & Treatment", href: "/services#services-rop", desc: "Laser in the NICU & anti-VEGF for preterm neonatal retinopathy" },
+      { label: "Cataract Surgery (Phaco)", href: "/services#services-cataract", desc: "Stitchless, topical-anaesthesia phaco with premium toric & multifocal IOLs" },
       { label: "Uveitis & Ocular Inflammation", href: "/services#services-uveitis", desc: "Precise diagnostic workup and immunosuppressive management" },
       { label: "Comprehensive Eye Check-up", href: "/services#services-comprehensive", desc: "Complete dilated anterior & posterior segment evaluations" }
     ]
@@ -134,6 +134,17 @@ export const SPECIALTIES = [
     badgeColor: "gold"
   },
   {
+    id: "services-cataract",
+    slug: "cataract-surgery",
+    title: "Cataract Surgery (Phaco & SICS)",
+    category: "Cataract & Glaucoma",
+    badge: "Micro-Incision",
+    image: "/images/specialties/cataract-phaco.jpg",
+    shortDescription: "Phacoemulsification and small-incision cataract surgery (SICS) with premium IOL options and research-backed IOL power planning.",
+    symptoms: ["Cloudy or foggy eyesight", "Glare and halos around lights at night", "Faded or yellowish colour perception"],
+    badgeColor: "blue"
+  },
+  {
     id: "services-refractive",
     slug: "refractive-surgery",
     title: "Refractive Surgery & LASIK",
@@ -174,7 +185,7 @@ export const SPECIALTIES = [
     category: "Pediatric & General Eye Care",
     badge: "Ocular Surface Care",
     image: "/images/specialties/dry-eye-care.jpg",
-    shortDescription: "MGD and tear-film therapy for burning, gritty eyes, plus safe, zero-steroid evaluation and treatment for allergic and infective red eye.",
+    shortDescription: "MGD and tear-film therapy for burning, gritty eyes, plus targeted red-eye evaluation using steroids only under medical supervision.",
     symptoms: ["Gritty, burning tired eyes", "Watering or seasonal eye itching", "Redness or morning eyelid stickiness"],
     badgeColor: "blue"
   },
@@ -185,7 +196,7 @@ export const SPECIALTIES = [
     category: "Pediatric & General Eye Care",
     badge: "Pediatric Eye Care",
     image: "/images/specialties/pediatric-amblyopia.jpg",
-    shortDescription: "Early preschool occlusion therapy, cycloplegic refraction, and squint assessment to permanently reverse lazy eye before age 7-8.",
+    shortDescription: "Early preschool occlusion therapy, cycloplegic refraction, and squint assessment — best results when treated early, ideally before 7–8 years.",
     symptoms: ["Child squinting or holding books close", "One eye drifting inward or outward", "Difficulty judging depth or tilting head"],
     badgeColor: "gold"
   },
@@ -196,7 +207,7 @@ export const SPECIALTIES = [
     category: "Pediatric & General Eye Care",
     badge: "Digital Wellness",
     image: "/images/specialties/computer-vision.jpg",
-    shortDescription: "Evidence-based ergonomic analysis, accommodation testing, blue-filtering lenses and 20-20-20 protocols for digital screen workers.",
+    shortDescription: "Evidence-based ergonomic analysis, accommodation testing, tear-film evaluation and 20-20-20 break routines for digital screen workers.",
     symptoms: ["Evening brow aches and headaches", "Dry, red or watery eyes at screen", "Temporary distance blur after working"],
     badgeColor: "blue"
   },
@@ -210,17 +221,6 @@ export const SPECIALTIES = [
     shortDescription: "Diagnosis and management of uveitis and inflammatory eye disease in adults and children, including immune-mediated and infective causes.",
     symptoms: ["Painful red eye with light sensitivity", "Floaters with dull ache", "Recurrent episodes of eye redness"],
     badgeColor: "navy"
-  },
-  {
-    id: "services-cataract",
-    slug: "cataract-surgery",
-    title: "Cataract Surgery (Phaco & SICS)",
-    category: "Cataract & Glaucoma",
-    badge: "Micro-Incision",
-    image: "/images/specialties/cataract-phaco.jpg",
-    shortDescription: "Phacoemulsification and small-incision cataract surgery (SICS) with premium IOL options and research-backed IOL power planning.",
-    symptoms: ["Cloudy or foggy eyesight", "Glare and halos around lights at night", "Faded or yellowish colour perception"],
-    badgeColor: "blue"
   },
   {
     id: "services-comprehensive",
@@ -255,11 +255,11 @@ export const DOCTOR_PROFILE = {
   name: "Dr. Sandhya Gaur",
   image: "/assets/dr-sandhya-gaur-portrait.jpg",
   designation: "Ophthalmologist & Vitreoretinal Surgeon",
-  degrees: "MD Ophthalmology (AIIMS, New Delhi) · DNB · FVRS (Vitreoretina & Uvea) · FAICO (Retina & Vitreous) – Gold Medalist",
+  degrees: "MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)",
   qualifications: [
     { title: "MD (Ophthalmology)", institution: "All India Institute of Medical Sciences (AIIMS), New Delhi", note: "Dr. R.P. Centre for Ophthalmic Sciences" },
     { title: "DNB (Ophthalmology)", institution: "National Board of Examinations (NBE)", note: "New Delhi" },
-    { title: "Fellowship in Vitreoretina & Uvea (FVRS)", institution: "Sadguru Netra Chikitsalaya, Chitrakoot", note: "2-Year Long-Term Surgical Fellowship" },
+    { title: "Fellowship in Vitreoretina & Uvea (FVRS)", institution: "Sadguru Netra Chikitsalaya (SNC), Chitrakoot", note: "2-Year Long-Term Surgical Fellowship · Highest-Volume Retina Centre of Central India" },
     { title: "FAICO (Retina & Vitreous)", institution: "All India Ophthalmological Society (AIOS)", note: "Gold Medalist" }
   ],
   awards: [
@@ -315,7 +315,7 @@ export const TECHNOLOGY_FACILITIES = [
   {
     title: "Green Laser Photocoagulator with Slit-Lamp & LIO Delivery",
     category: "Retina Laser",
-    description: "Precision 532nm diode-pumped green laser for pan-retinal photocoagulation, retinal tear barrier treatment, and pediatric bedside ROP laser delivery.",
+    description: "Precision 532nm diode-pumped green laser for pan-retinal photocoagulation, retinal tear barrier treatment, and pediatric ROP laser delivery in the NICU.",
     features: ["Uniform spot laser profile", "Short pulse duration options", "Minimal collateral tissue heating"]
   },
   {

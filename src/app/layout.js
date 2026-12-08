@@ -77,7 +77,7 @@ export const metadata = {
   },
   openGraph: {
     title: 'Nirvaya Eyecare Centre | Specialist-led Eye Care in Bhopal',
-    description: 'Retina, Vitreous & Uvea specialist — AIIMS-trained, fellowship-trained vitreoretinal surgeon Dr. Sandhya Gaur (MD Ophthalmology (AIIMS, New Delhi) · DNB · FVRS (Vitreoretina & Uvea) · FAICO (Retina & Vitreous) – Gold Medalist).',
+    description: 'Retina, Vitreous & Uvea specialist — AIIMS-trained, fellowship-trained vitreoretinal surgeon Dr. Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)).',
     url: 'https://nirvayaeyecare.com',
     siteName: 'Nirvaya Eyecare Centre',
     locale: 'en_IN',
@@ -144,6 +144,12 @@ const clinicJsonLd = {
           'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
           'opens': '09:30',
           'closes': '19:30'
+        },
+        {
+          '@type': 'OpeningHoursSpecification',
+          'dayOfWeek': 'Sunday',
+          'opens': '10:00',
+          'closes': '13:00'
         }
       ],
       'medicalSpecialty': [

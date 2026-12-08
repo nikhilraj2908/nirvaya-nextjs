@@ -4,7 +4,7 @@ import TechnologyContent from '@/components/technology/TechnologyContent';
 export const metadata = {
   title: 'Technology & Laminar-Airflow HEPA OT | Nirvaya Eyecare Centre Bhopal',
   description:
-    'Explore cutting-edge ophthalmic technology at Nirvaya: Alcon Constellation vitrectomy, Carl Zeiss Lumera surgical microscope, SD-OCT, 532nm retinal laser, and Laminar-Airflow HEPA OT.',
+    'Explore ophthalmic infrastructure at Nirvaya: high-speed 25G/27G sutureless vitrectomy system, coaxial ophthalmic microscope, SD-OCT, 532nm green retinal laser, and Laminar-Airflow HEPA OT.',
   alternates: {
     canonical: 'https://nirvayaeyecare.com/technology'
   },

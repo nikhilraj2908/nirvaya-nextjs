@@ -127,7 +127,27 @@ export async function ensureDatabaseSeeded(force = false) {
       await Doctor.insertMany(defaultDoctors);
       console.log(`[Seed] ${defaultDoctors.length} doctors seeded.`);
     } else {
-      // Ensure existing doctors have valid portrait image
+      // Sync primary director profile if stale seeded fee/specialties exist, and ensure valid image paths
+      const primaryDefault = defaultDoctors.find((d) => d.id === 'doc-sandhya-01');
+      if (primaryDefault) {
+        await Doctor.updateOne(
+          {
+            id: 'doc-sandhya-01',
+            $or: [
+              { consultationFee: 800 },
+              { 'specialties.0': 'Vitreoretinal Surgery (Vitrectomy)' }
+            ]
+          },
+          {
+            $set: {
+              specialties: primaryDefault.specialties,
+              consultationFee: primaryDefault.consultationFee,
+              biography: primaryDefault.biography,
+              education: primaryDefault.education
+            }
+          }
+        );
+      }
       await Doctor.updateMany(
         { $or: [{ image: { $regex: '\\.webp$' } }, { image: null }, { image: '' }] },
         { $set: { image: '/assets/dr-sandhya-gaur-portrait.jpg' } }

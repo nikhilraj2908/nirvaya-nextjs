@@ -2,16 +2,16 @@ import DoctorsContent from '@/components/doctors/DoctorsContent';
 import { CLINIC_INFO } from '@/data/siteData';
 
 export const metadata = {
-  title: 'Eye Specialists & Surgeons in Bhopal | Dr. Sandhya Gaur',
+  title: 'Our Medical Director | Dr. Sandhya Gaur — Nirvaya Eyecare Bhopal',
   description:
-    'Meet Dr. Sandhya Gaur (MD Ophthalmology (AIIMS, New Delhi) · DNB · FVRS (Vitreoretina & Uvea) · FAICO (Retina & Vitreous) – Gold Medalist) and ophthalmology faculty at Nirvaya Eyecare Centre, Bhopal. Consult for retinal detachment, diabetic eye disease, and cataract.',
+    'Meet our Medical Director, Dr. Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)), Ophthalmologist & Vitreoretinal Surgeon at Nirvaya Eyecare Centre, Bhopal. Consult for retinal detachment, diabetic eye disease, and cataract.',
   alternates: {
     canonical: 'https://nirvayaeyecare.com/doctors'
   },
   openGraph: {
     title: 'Dr. Sandhya Gaur — Ophthalmologist & Vitreoretinal Surgeon | Nirvaya Eyecare Bhopal',
     description:
-      'MD Ophthalmology (AIIMS, New Delhi) · DNB · FVRS (Vitreoretina & Uvea) · FAICO (Retina & Vitreous) – Gold Medalist. Retina, Vitreous & Uvea specialist — AIIMS-trained, fellowship-trained vitreoretinal surgeon.',
+      'MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist). Retina, Vitreous & Uvea specialist — AIIMS-trained, fellowship-trained vitreoretinal surgeon.',
     url: 'https://nirvayaeyecare.com/doctors',
     siteName: 'Nirvaya Eyecare Centre',
     locale: 'en_IN',

@@ -6,9 +6,9 @@ import Container from '@/components/common/Container';
 import SectionHeading from '@/components/common/SectionHeading';
 import Button from '@/components/common/Button';
 import SafeLink from '@/components/common/SafeLink';
+import ClinicHours from '@/components/common/ClinicHours';
 import {
   MapPin,
-  Clock,
   Phone,
   Navigation,
   Car,
@@ -90,46 +90,12 @@ export default function LocationSection() {
             />
 
             {/* Timings Card */}
-            <div className="bg-sky-50/70 border border-sky-100/90 rounded-2xl p-6 sm:p-7 space-y-4 shadow-xs">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center shrink-0">
-                    <Clock className="w-5 h-5 text-sky-800" />
-                  </div>
-                  <div>
-                    <h4 className="text-base font-bold text-[#0A1E3F]">
-                      {t.location.consultationHoursTitle}
-                    </h4>
-                    <span className="text-xs text-sky-700 font-medium">
-                      {t.location.consultationHoursSub}
-                    </span>
-                  </div>
-                </div>
-                <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  {t.common.openToday}
-                </span>
-              </div>
-
-              <div className="space-y-3 text-xs sm:text-sm pt-2">
-                <div className="flex justify-between items-center py-2 border-b border-sky-100/80">
-                  <span className="font-semibold text-slate-700">{t.location.weekdayLabel}</span>
-                  <span className="font-bold text-sky-950">{t.common.opdHours}</span>
-                </div>
-                <div className="flex justify-between items-center py-2 border-b border-sky-100/80">
-                  <span className="font-semibold text-slate-700">{t.location.sundayLabel}</span>
-                  <span className="font-semibold text-amber-800">{t.location.sundayTimings}</span>
-                </div>
-                <div className="flex justify-between items-center py-2">
-                  <span className="font-semibold text-slate-700">{t.location.emergencyLabel}</span>
-                  <span className="text-emerald-700 font-bold">{t.location.emergencyVal}</span>
-                </div>
-              </div>
-
-              <p className="text-[11px] text-slate-500 italic pt-1 border-t border-sky-100/60">
-                {t.location.dilationNotice}
-              </p>
-            </div>
+            <ClinicHours
+              variant="card"
+              title={t.location.consultationHoursTitle}
+              subtitle={t.location.consultationHoursSub}
+              notice={t.location.dilationNotice}
+            />
 
             {/* Arterial Connectivity & Landmarks */}
             <div className="bg-slate-50/80 border border-slate-200/80 rounded-2xl p-5 sm:p-6 space-y-3">

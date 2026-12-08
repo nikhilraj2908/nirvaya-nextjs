@@ -9,7 +9,7 @@ import {
   ArrowRight,
   ShieldCheck
 } from 'lucide-react';
-import { formatReadableDate, TIME_ZONE_LABEL } from '@/utils/bookingDateHelpers';
+import { formatReadableDate, getDoctorDisplaySpecialty, TIME_ZONE_LABEL } from '@/utils/bookingDateHelpers';
 import { useLanguage } from '@/context/LanguageContext';
 
 export default function BookingSummary({
@@ -48,7 +48,7 @@ export default function BookingSummary({
               </p>
               {doctor && (
                 <p className="text-xs text-[#DFBF64] truncate">
-                  {doctor.specialties?.[0] || doctor.designation}
+                  {getDoctorDisplaySpecialty(doctor)}
                 </p>
               )}
             </div>

@@ -13,8 +13,8 @@
     "callClinic": "Call Clinic",
     "phoneLabel": "Call:",
     "phone": "+91 755 492 8200",
-    "openToday": "Open Today",
-    "opdHours": "9:30 AM - 7:30 PM",
+    "openToday": "Open Now",
+    "opdHours": "9:30 AM – 7:30 PM",
     "experience": "10+ Years Dedicated",
     "experienceLabel": "Experience:",
     "opdHoursLabel": "OPD Hours:",
@@ -35,7 +35,7 @@
     "tagline": "Specialist-led Retina, Cataract & Comprehensive Eye Care",
     "shortDescription": "A specialist-led day-care eye centre in Bhopal delivering evidence-based vitreo-retinal surgery, micro-incision cataract surgery, diabetic eye care, and pediatric ROP screening.",
     "medicalDirector": "Dr. Sandhya Gaur",
-    "qualifications": "MD Ophthalmology (AIIMS, New Delhi) · DNB · FVRS (Vitreoretina & Uvea) · FAICO (Retina & Vitreous) – Gold Medalist",
+    "qualifications": "MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)",
     "addressLine1": "Plot No. 7",
     "addressLine2": "Danish Kunj Road",
     "city": "Bhopal",
@@ -44,10 +44,21 @@
     "landmark": "Danish Kunj, Easy Parking Available",
     "fullAddress": "Plot No. 7, Danish Kunj Road, MP - 462016",
     "timings": {
+      "weekdaysLabel": "Monday to Saturday",
+      "weekdaysShortLabel": "Mon – Sat",
+      "hours": "9:30 AM – 7:30 PM",
       "weekdays": "Monday – Saturday: 9:30 AM – 7:30 PM",
-      "sunday": "Sunday: 10:00 AM – 1:00 PM (Emergency & Prior Slots Only)",
+      "sundayLabel": "Sunday",
+      "sundayHours": "10:00 AM – 1:00 PM (Prior Slots)",
+      "sunday": "Sunday: 10:00 AM – 1:00 PM (Prior Slots)",
       "opdDays": "Mon, Tue, Wed, Thu, Fri, Sat",
-      "emergency": "24/7 Retina & Ocular Trauma on call"
+      "emergencyLabel": "Ocular Emergencies",
+      "emergency": "Emergency: call/WhatsApp, after-hours triage and referral",
+      "topBar": "OPD: Mon–Sat 9:30 AM – 7:30 PM · Sun 10:00 AM – 1:00 PM (Prior Slots)",
+      "compact": "Mon–Sat: 9:30 AM – 7:30 PM · Sun: 10:00 AM – 1:00 PM (Prior Slots)",
+      "openNow": "Open Now",
+      "openSundayNow": "Open (Prior Slots)",
+      "closedNow": "Closed Now"
     }
   },
   "nav": {
@@ -58,16 +69,16 @@
     "knowledgeHub": "Knowledge Hub",
     "technology": "Technology",
     "contact": "Contact",
-    "emergencyCall": "Emergency 24/7",
+    "emergencyCall": "Emergency Triage",
     "preBookAppointment": "Pre-Book Appointment",
     "topBarAddressShort": "Bhopal",
     "topBarAddress": "Danish Kunj Road, Bhopal",
-    "topBarOpd": "OPD: 9:30 AM – 7:30 PM (Mon–Sat)",
+    "topBarOpd": "OPD: Mon–Sat 9:30 AM – 7:30 PM · Sun 10:00 AM – 1:00 PM (Prior Slots)",
     "exploreAllServices": "Explore All Clinical Services Directory",
     "viewAllServicesArrow": "View All Services →",
     "whatsappDrawer": "WhatsApp",
     "callClinicDrawer": "Call Clinic",
-    "drawerFooter": "Danish Kunj Road, Bhopal• Mon-Sat 9:30 AM - 7:30 PM"
+    "drawerFooter": "Danish Kunj Road, Bhopal • Mon–Sat 9:30 AM – 7:30 PM · Sun 10:00 AM – 1:00 PM (Prior Slots)"
   },
   "navDropdown": {
     "services": [
@@ -85,7 +96,7 @@
       },
       {
         "label": "ROP Screening & Treatment",
-        "desc": "Bedside laser & Anti-VEGF care for premature neonates"
+        "desc": "Laser in the NICU & Anti-VEGF care for premature neonates"
       },
       {
         "label": "Cataract Surgery (Phaco)",
@@ -126,7 +137,7 @@
       "Retina & Vitreo Care",
       "Micro-Incision Cataract",
       "Diabetic Eye Care",
-      "Bedside ROP Screening"
+      "ROP Screening in the NICU"
     ],
     "swipeHint": "← Swipe cards to explore all 7 clinical stages →"
   },
@@ -233,10 +244,10 @@
       "eyebrow": "THE GROWING EYE",
       "headline": "ROP — Retinopathy of Prematurity",
       "description": "Dedicated screening and timely laser / injection treatment of Retinopathy of Prematurity for premature and low-birth-weight babies — protecting the tiniest eyes in Bhopal.",
-      "subDetail": "Time-sensitive bedside neonatal retina screening as per national MoHFW/RBSK ROP guidelines.",
+      "subDetail": "Time-sensitive neonatal retina screening in the NICU as per national MoHFW/RBSK ROP guidelines.",
       "tags": [
         "Preterm Neonates (<34 wks)",
-        "Bedside Screening",
+        "Screening in the NICU",
         "Diode Laser & Anti-VEGF"
       ],
       "stat": {
@@ -302,18 +313,18 @@
   "specialties": {
     "eyebrow": "Clinical Excellence & Core Focus",
     "title": "Comprehensive Vitreo-Retinal & Advanced Cataract Care",
-    "description": "Specialist-led diagnostic and surgical procedures guided by evidence-based clinical protocols and performed with sutureless micro-incision precision.",
+    "description": "Specialist-led diagnostic and surgical procedures guided by evidence-based protocols and performed with sutureless micro-incision precision.",
     "viewAll": "View All Specialties",
     "details": "Details",
     "exploreProcedure": "Explore Procedure",
-    "reassuranceTitle": "Looking for Cataract Surgery, Uveitis Care, or Ocular Diagnostics?",
+    "reassuranceTitle": "Looking for Pediatric ROP, Glaucoma, Uveitis, or General Eye Care?",
     "reassuranceDesc": "Explore our full clinical directory with condition guidelines and treatment overviews.",
     "directoryCTA": "Explore Services Directory"
   },
   "doctor": {
     "eyebrow": "OPHTHALMOLOGIST & VITREORETINAL SURGEON",
     "designation": "Ophthalmologist & Vitreoretinal Surgeon",
-    "degrees": "MD Ophthalmology (AIIMS, New Delhi) · DNB · FVRS (Vitreoretina & Uvea) · FAICO (Retina & Vitreous) – Gold Medalist",
+    "degrees": "MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)",
     "experienceLabel": "Experience:",
     "experienceValue": "12+ Years Dedicated",
     "opdHoursLabel": "OPD Hours:",
@@ -321,20 +332,20 @@
     "ctaPrimary": "Pre-book Consultation Slot",
     "ctaSecondary": "View Academic Profile",
     "sectionEyebrow": "Medical Leadership & Surgical Mastery",
-    "sectionTitle": "Expertise Shaped at India's Apex Institute",
+    "sectionTitle": "Expertise Shaped at AIIMS New Delhi & SNC Chitrakoot",
     "bio": {
       "prefix": "Dr. Sandhya Gaur",
       "part1": "completed her",
       "part2": "postgraduate residency at",
       "part3": "AIIMS",
-      "part4": "New Delhi (Dr. R.P. Centre), followed by long-term surgical vitreoretina fellowship training (FVRS) at Sadguru Netra Chikitsalaya, Chitrakoot, and FAICO Gold Medalist honours.",
+      "part4": "New Delhi (Dr. R.P. Centre), followed by long-term surgical vitreoretina fellowship training (FVRS) at Sadguru Netra Chikitsalaya (SNC), Chitrakoot — the highest-volume retina centre of Central India — and FAICO Gold Medalist honours.",
       "part5": ""
     },
     "metrics": {
-      "papers": "18+ Scientific Papers",
+      "papers": "Scientific papers in her career",
       "goldMedal": "Gold Medalist",
       "faico": "FAICO Vitreo-Retina",
-      "surgeries": "Evaluations & Surgeries"
+      "surgeries": "Eyes examined & operated in her career"
     },
     "viewAcademicProfile": "View Full Academic Profile"
   },
@@ -353,7 +364,7 @@
       },
       {
         "category": "High-Resolution Diagnostics",
-        "title": "Carl Zeiss Optics & Spectral OCT",
+        "title": "Coaxial Surgical Optics & Spectral OCT",
         "desc": "Stereoscopic high-depth red reflex visualization and high-resolution optical coherence tomography for early detection of retinal disorders."
       },
       {
@@ -402,9 +413,9 @@
     "consultationHoursSub": "Routine OPD & Surgical Admissions",
     "weekdayLabel": "Monday to Saturday",
     "sundayLabel": "Sunday",
-    "sundayTimings": "10:00 AM - 1:00 PM (Prior Slots)",
+    "sundayTimings": "10:00 AM – 1:00 PM (Prior Slots)",
     "emergencyLabel": "Ocular Emergencies",
-    "emergencyVal": "24/7 Retina Trauma On-Call",
+    "emergencyVal": "Emergency: call/WhatsApp, after-hours triage and referral",
     "dilationNotice": "* Pupil dilation for retinal exams takes 45 minutes; please schedule arrival at least 1 hour before OPD closing.",
     "connectivityTitle": "Prime Arterial Highway Connectivity",
     "addressTitle": "Complete Address",
@@ -449,14 +460,14 @@
     "headline": "Protect Your Vision with Timely, Specialist-Led Eye Care",
     "subtext": "Whether you require a detailed retina evaluation, expert cataract assessment, diabetic screening, or a second opinion on surgery—our dedicated team is here to guide you with clinical integrity.",
     "trust1": "Dr. Sandhya Gaur (Ophthalmologist & Vitreoretinal Surgeon)",
-    "trust2": "Mon-Sat: 9:30 AM - 7:30 PM",
+    "trust2": "Mon–Sat: 9:30 AM – 7:30 PM · Sun: 10:00 AM – 1:00 PM (Prior Slots)",
     "trust3": "Danish kunj road",
     "ctaPrimary": "Pre-book Consultation Slot",
     "ctaWhatsApp": "Chat on WhatsApp",
     "ctaCall": "Call: +91 755 492 8200"
   },
   "footer": {
-    "tagline": "A specialized day-care eye centre in Bhopal focused on vitreo-retinal surgery, micro-incision cataract surgery, diabetic eye disease, and pediatric ROP screening under Dr. Sandhya Gaur (MD Ophthalmology (AIIMS, New Delhi) · DNB · FVRS (Vitreoretina & Uvea) · FAICO (Retina & Vitreous) – Gold Medalist).",
+    "tagline": "A specialized day-care eye centre in Bhopal focused on vitreo-retinal surgery, micro-incision cataract surgery, diabetic eye disease, and pediatric ROP screening under Dr. Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)).",
     "legalEntityLabel": "Legal Entity:",
     "medicalDirectorLabel": "Lead Specialist:",
     "googleBusinessProfile": "Google Business Profile",
@@ -473,8 +484,8 @@
     "termsOfUse": "Terms of Use",
     "patientCharter": "Patient Charter",
     "close": "Close",
-    "timingsMain": "Mon - Sat: 9:30 AM - 7:30 PM",
-    "timingsSunday": "Sunday: Prior Slots / Emergency",
+    "timingsMain": "Monday – Saturday: 9:30 AM – 7:30 PM",
+    "timingsSunday": "Sunday: 10:00 AM – 1:00 PM (Prior Slots)",
     "legalModals": {
       "privacyTitle": "Privacy Policy & DPDP Notice",
       "termsTitle": "Terms of Use",
@@ -615,7 +626,7 @@
     "sidebarSurgeonBio": "Retina, Vitreous & Uvea specialist — AIIMS-trained, fellowship-trained vitreoretinal surgeon dedicated to precision diagnostics and ethical care.",
     "factSheetTitle": "Clinical Fact Sheet",
     "consultantShort": "Dr. Sandhya Gaur (Ophthalmologist & Vitreoretinal Surgeon)",
-    "opdVal": "Mon–Sat, 9:30 AM – 7:30 PM",
+    "opdVal": "Mon–Sat 9:30 AM – 7:30 PM · Sun 10:00 AM – 1:00 PM (Prior Slots)",
     "locationVal": "Danish Kunj Rd, Bhopal",
     "directHelpline": "Direct OPD Helpline",
     "immediateQuestionsTitle": "Have Immediate Questions?",
@@ -639,11 +650,11 @@
     "emergencyRetina": "Emergency Retina Care:",
     "whatsappEmailTitle": "WhatsApp & Email Support",
     "hoursCardTitle": "OPD Consultation Hours",
-    "weekdaysLabel": "Monday – Saturday:",
+    "weekdaysLabel": "Monday to Saturday:",
     "weekdaysVal": "9:30 AM – 7:30 PM",
     "sundayLabel": "Sunday:",
-    "sundayVal": "10:00 AM – 1:00 PM (Emergency & Prior Appointments)",
-    "traumaBadge": "24/7 Ocular Trauma & Retinal Detachment on call",
+    "sundayVal": "10:00 AM – 1:00 PM (Prior Slots)",
+    "traumaBadge": "Emergency: call/WhatsApp, after-hours triage and referral",
     "formEyebrow": "Quick Clinical Inquiry",
     "formTitle": "Send a Message or Request a Callback",
     "formSubtitle": "Our care coordinator will respond promptly during clinic working hours.",
@@ -680,14 +691,33 @@
         "label": "Floaters & Sudden Flashes (Urgent)"
       },
       {
+        "value": "ROP / Premature Baby Screening",
+        "label": "ROP / Premature Baby Screening"
+      },
+      {
+        "value": "Child Eye Check / Lazy Eye",
+        "label": "Child Eye Check / Lazy Eye"
+      },
+      {
+        "value": "Uveitis & Eye Inflammation",
+        "label": "Uveitis & Eye Inflammation"
+      },
+      {
         "value": "Glaucoma Evaluation",
         "label": "Glaucoma Evaluation"
+      },
+      {
+        "value": "Second Opinion",
+        "label": "Second Opinion"
       },
       {
         "value": "Comprehensive Eye Checkup",
         "label": "Comprehensive Eye Checkup"
       }
     ],
+    "urgentFloatersTitle": "Urgent Symptom — Please Call Immediately, Do Not Wait for a Callback",
+    "urgentFloatersDesc": "Sudden new floaters, flashes of light, or a dark curtain over vision can be signs of a retinal tear or retinal detachment needing same-day examination. Please call us immediately instead of waiting for a callback.",
+    "urgentCallNow": "Call Emergency Desk:",
     "messageLabel": "Describe Symptoms or Queries",
     "messagePlaceholder": "Please share details such as duration of blurred vision, diabetic history, previous reports, or preferred consultation dates...",
     "submitBtn": "Submit Consultation Inquiry",
@@ -812,7 +842,7 @@
         "desc": "Clear surgical prognosis discussions, upfront diagnostic breakdowns, and an absolute institutional policy against unnecessary investigations or forced surgeries."
       },
       {
-        "title": "AIIMS New Delhi Surgical Rigour",
+        "title": "AIIMS New Delhi Clinical Standards",
         "desc": "Led by Dr. Sandhya Gaur, bringing apex-institute surgical precision and evidence-based protocols to Bhopal."
       },
       {
@@ -824,7 +854,7 @@
         "desc": "A calm, modern clinic setting dedicated to respectful patient listening, same-day recovery without stressful overnight stays, and compassionate post-op care."
       }
     ],
-    "milestonesEyebrow": "Background & Rigour",
+    "milestonesEyebrow": "Background & Training",
     "milestonesTitle": "The Journey Behind Nirvaya",
     "milestonesDesc": "Grounded in continuous academic excellence and dedicated microsurgical practice.",
     "milestones": [
@@ -835,8 +865,8 @@
       },
       {
         "year": "Sub-Specialty Mastery",
-        "title": "Advanced Vitreo-Retinal Fellowship",
-        "desc": "Extensive surgical fellowship managing thousands of complex retinal detachments, diabetic eye emergencies, and macular surgeries."
+        "title": "Fellowship at Sadguru Netra Chikitsalaya (SNC), Chitrakoot",
+        "desc": "Long-term surgical fellowship (FVRS) at Central India's highest-volume retina centre, with extensive hands-on surgical experience in retinal detachment, diabetic vitrectomy and macular surgery."
       },
       {
         "year": "Academic Honors",
@@ -911,21 +941,21 @@
     ]
   },
   "doctorsPage": {
-    "breadcrumb": "Our Doctors",
+    "breadcrumb": "Our Medical Director",
     "badge": "Ophthalmologist & Vitreoretinal Surgeon — Bhopal",
     "heroDesc": "Ophthalmologist & Vitreoretinal Surgeon — Bhopal. Retina, Vitreous & Uvea specialist — AIIMS-trained, fellowship-trained vitreoretinal surgeon.",
     "ctaPreBook": "Pre-book Consultation Slot",
     "ctaCall": "Call Clinic Desk",
     "ctaPapers": "View 18+ Research Papers",
     "bioEyebrow": "Academic Excellence",
-    "bioTitle": "Trained at India's Foremost Institute: AIIMS, New Delhi",
-    "bioDesc": "Rigorous clinical grounding, ethical diagnosis, and high-complexity vitreo-retinal surgery.",
+    "bioTitle": "Trained at AIIMS New Delhi & SNC Chitrakoot",
+    "bioDesc": "Strong clinical grounding, ethical diagnosis, and complex vitreo-retinal surgery.",
     "bioP1Start": "Dr. Sandhya Gaur completed her postgraduate medical residency (MD Ophthalmology) at the prestigious",
     "bioP1Highlight": "Dr. Rajendra Prasad Centre for Ophthalmic Sciences, All India Institute of Medical Sciences (AIIMS, New Delhi)",
     "bioP1End": "— the country's apex eye care institute.",
-    "bioP2Start": "Following her residency, she undertook rigorous advanced fellowship training in",
-    "bioP2Highlight": "Vitreo-Retinal Surgery (FVRS)",
-    "bioP2End": ", mastering state-of-the-art sutureless vitrectomy techniques, delicate macular peeling, and pediatric retinal screening.",
+    "bioP2Start": "Following her residency, she completed an intensive surgical fellowship in",
+    "bioP2Highlight": "Vitreo-Retinal Surgery & Uvea (FVRS) at Sadguru Netra Chikitsalaya (SNC), Chitrakoot",
+    "bioP2End": " — the highest-volume retina centre of Central India — gaining extensive hands-on surgical experience in sutureless vitrectomy, retinal detachment, diabetic vitrectomy, macular surgery, and pediatric ROP care.",
     "bioP3Start": "She was conferred the prestigious",
     "bioP3Highlight": "FAICO Gold Medal in Vitreo-Retina",
     "bioP3End": "by the All India Ophthalmological Society and has published 18+ research articles in national and international peer-reviewed journals.",
@@ -938,8 +968,8 @@
       },
       {
         "degree": "Fellowship in Vitreo-Retinal Surgery (FVRS)",
-        "institute": "Sadguru Netra Chikitsalaya, Chitrakoot",
-        "highlight": "High-Volume Vitreoretinal Microsurgery"
+        "institute": "Sadguru Netra Chikitsalaya (SNC), Chitrakoot",
+        "highlight": "Highest-Volume Retina Centre of Central India"
       },
       {
         "degree": "FAICO (Vitreo-Retina - Gold Medalist)",
@@ -956,7 +986,7 @@
     "monFri": "Monday – Friday:",
     "sat": "Saturday:",
     "sun": "Sunday:",
-    "emergenciesOnly": "Emergencies Only",
+    "emergenciesOnly": "10:00 AM – 1:00 PM (Prior Slots)",
     "policyTitle": "Clinical Policy:",
     "policyDesc": "Consultations are intentionally spaced to ensure thorough dilated fundus evaluation without assembly-line rushing.",
     "reserveSlot": "Reserve Slot with Dr Sandhya Gaur",
@@ -985,19 +1015,19 @@
       },
       {
         "title": "Micro-Incision Cataract Surgery (Phaco)",
-        "desc": "Topical blade-free phacoemulsification with customized monofocal, toric, and extended depth of focus (EDOF) intraocular lenses."
+        "desc": "Stitchless, topical-anaesthesia phaco with customized monofocal, toric, and extended depth of focus (EDOF) intraocular lenses."
       },
       {
         "title": "Targeted Intravitreal Therapy (Anti-VEGF)",
         "desc": "Protocol-guided intravitreal injections for neovascular AMD, diabetic macular edema, and retinal vein occlusion maculopathy."
       },
       {
-        "title": "Pediatric ROP Screening & Bedside Laser",
-        "desc": "Expert neonatal fundus screening and laser photocoagulation for retinopathy of prematurity in high-risk preterm infants."
+        "title": "Pediatric ROP Screening & Laser in the NICU",
+        "desc": "Expert neonatal fundus screening and laser photocoagulation in the NICU for retinopathy of prematurity in high-risk preterm infants."
       },
       {
         "title": "Diabetic Retinal Laser Photocoagulation",
-        "desc": "Green 532nm pattern-scan retinal laser treatments for proliferative diabetic retinopathy and retinal tears."
+        "desc": "Green laser photocoagulation treatments for proliferative diabetic retinopathy and retinal tears."
       }
     ]
   },
@@ -1005,7 +1035,7 @@
     "breadcrumb": "Technology & Facility",
     "badge": "International Medical Infrastructure",
     "title": "State-of-the-Art Surgical & Diagnostic Infrastructure",
-    "subtitle": "Sub-millimeter retinal microsurgery demands uncompromising optics, clean-air sterilization, and advanced fluidics. Discover the technology underpinning Nirvaya Eyecare Centre.",
+    "subtitle": "Micro-incision retinal surgery relies on high-precision optics, clean-air sterilization, and controlled fluidics. Explore the clinical infrastructure at Nirvaya Eyecare Centre.",
     "ctaEval": "Pre-book an Evaluation",
     "ctaVisit": "Visit Our Centre",
     "gridEyebrow": "Precision Instrumentation",
@@ -1013,16 +1043,16 @@
     "gridDesc": "Our centre is purpose-built to execute micro-incision vitrectomy and cataract procedures with disciplined surgical protocols.",
     "equipment": [
       {
-        "name": "Alcon Constellation Vision System",
+        "name": "High-Speed Vitreoretinal Surgical System",
         "category": "Vitreoretinal Surgical Engine",
-        "spec": "Ultravit 7500 cpm High-Speed Micro-Vitrectomy",
-        "desc": "Unmatched fluidic control, pressurized infusion, and high-cut-rate duty cycle control for exceptionally safe 25G and 27G micro-incision sutureless vitrectomy."
+        "spec": "High-Speed Dual-Pneumatic 25G / 27G Micro-Vitrectomy",
+        "desc": "Controlled fluidics, pressurized infusion, and high-cut-rate duty cycle control supporting 25G and 27G micro-incision sutureless vitrectomy."
       },
       {
-        "name": "Carl Zeiss Lumera Ophthalmic Microscope",
+        "name": "Coaxial Ophthalmic Operating Microscope",
         "category": "Microsurgical Visualisation",
-        "spec": "Stereo Coaxial Illumination (SCI) & Deep Red Reflex",
-        "desc": "World-renowned German optics providing crystal-clear red reflex, exquisite depth perception, and brilliant visualization during subtle macular ILM peeling."
+        "spec": "Stereo Coaxial Illumination & Deep Red Reflex",
+        "desc": "High-definition ophthalmic optics providing clear red reflex, stereoscopic depth perception, and fine visualization during macular ILM peeling."
       },
       {
         "name": "Spectral-Domain Optical Coherence Tomography (SD-OCT)",
@@ -1031,10 +1061,10 @@
         "desc": "Micro-structural cross-sectional scans of the neurosensory retina, foveal layers, and choroid to detect sub-retinal fluid and macular traction."
       },
       {
-        "name": "Green 532nm Pattern Scanning Retinal Laser",
+        "name": "Green Laser Photocoagulation (532nm)",
         "category": "Therapeutic Retinal Laser",
         "spec": "Frequency-Doubled Nd:YAG Laser (532nm)",
-        "desc": "Targeted retinal photocoagulation for proliferative diabetic retinopathy, retinal vascular occlusions, and peripheral retinal tears without collateral burns."
+        "desc": "Targeted green laser photocoagulation for proliferative diabetic retinopathy, retinal vascular occlusions, and peripheral retinal tears, focused accurately on target tissue."
       },
       {
         "name": "Laminar-Airflow HEPA OT",
@@ -1045,7 +1075,7 @@
       {
         "name": "Optical Biometry & Ultrasonic A/B-Scan",
         "category": "Cataract & Structural Diagnostics",
-        "spec": "Swept-Source Optical Biometry & 10MHz Ultrasound",
+        "spec": "Optical Biometry & 10MHz Ocular Ultrasound",
         "desc": "High-precision axial length calculations for customized toric, multifocal, and monofocal IOL power selection."
       }
     ],
@@ -1063,12 +1093,12 @@
     "cleanroomCardFoot": "Designed for safe same-day vitrectomy & cataract discharge."
   },
   "preBookPage": {
-    "badge": "Real-Time Clinical Scheduling Engine",
+    "badge": "Slot Pre-Booking • Desk Confirmation",
     "title": "Book an Eye Care Consultation",
-    "subtitle": "Select your consulting ophthalmologist, view verified calendar availability, and reserve your consultation with immediate confirmation.",
+    "subtitle": "Select your consulting ophthalmologist, preferred date, and time window — request a slot and our desk will confirm on WhatsApp within working hours.",
     "step1": "Doctor, Date & Slot",
     "step2": "Patient Details",
-    "step3": "Confirmation",
+    "step3": "Desk Confirmation",
     "step1DoctorLabel": "Step 1 • Select Consulting Eye Surgeon",
     "specialistsAvailable": "Specialists Available",
     "monToSat": "Mon - Sat",
@@ -1083,7 +1113,7 @@
     "legendClosed": "Closed / Full",
     "step3SlotLabel": "Step 3 • Choose Consultation Time",
     "selectDatePromptTitle": "Select a Clinical Date",
-    "selectDatePromptDesc": "Pick an available day on the calendar to view real-time appointment consultation slots.",
+    "selectDatePromptDesc": "Pick an available day on the calendar to view consultation slot windows.",
     "loadingSlotsTitle": "Loading Available Slots",
     "loadingSlotsDesc": "Querying schedule for",
     "dateUnavailableTitle": "Date Unavailable",
@@ -1101,7 +1131,7 @@
       "Afternoon": "Afternoon",
       "Evening": "Evening"
     },
-    "slotWindowNote": "Discrete 30-minute consultation slot. Availability is re-verified at confirmation.",
+    "slotWindowNote": "Dedicated 20–30 minute consultation slot. Request a slot — our desk will confirm on WhatsApp within working hours.",
     "summaryTitle": "Booking Summary",
     "summarySurgeonLabel": "Consulting Surgeon",
     "summaryPickDoctor": "Select a doctor",
@@ -1112,15 +1142,15 @@
     "summaryLocationLabel": "Hospital Location",
     "summaryLocationVal": "Nirvaya Eyecare Centre, Danish kunj road",
     "continueBtn": "Continue to Patient Details",
-    "summaryFootnote": "Slot reservation confirmed upon details submission.",
+    "summaryFootnote": "Request a slot — our desk will confirm on WhatsApp within working hours.",
     "trustCards": [
       {
-        "title": "AIIMS Faculty Led",
-        "desc": "Specialist-led care under one unified clinical protocol."
+        "title": "AIIMS-trained specialist",
+        "desc": "Specialist-led clinical care under one unified protocol."
       },
       {
         "title": "Unhurried Clinical Care",
-        "desc": "Discrete 30-minute consultation window."
+        "desc": "Dedicated 20–30 minute consultation window."
       },
       {
         "title": "Laminar-Airflow HEPA OT",
@@ -1146,8 +1176,8 @@
     "reasonPlaceholder": "e.g. Blurred vision in right eye, diabetic checkup, foreign body sensation",
     "consentText": "I confirm the above details are accurate and authorize Nirvaya Eyecare Centre to contact me via call/SMS regarding this consultation schedule.",
     "backToSlots": "Back to Slots",
-    "reservingBtn": "Reserving Appointment Slot...",
-    "confirmReserveBtn": "Confirm & Reserve Appointment",
+    "reservingBtn": "Submitting Slot Request...",
+    "confirmReserveBtn": "Request Consultation Slot",
     "valName": "Please enter the patient's full name (at least 2 letters)",
     "valPhone1": "Please provide a valid 10-digit mobile number",
     "valPhone2": "Please enter a valid 10-digit Indian mobile number starting with 6-9",
@@ -1155,14 +1185,15 @@
     "valConsent": "Consent is required to schedule clinical consultation",
     "slotConflictMsg": "This consultation slot was just taken by another patient. Your contact details have been preserved — please choose another open slot.",
     "consultationForPrefix": "Consultation for",
-    "confirmedBadge": "Consultation Confirmed",
-    "confirmedTitle": "Appointment Confirmed",
-    "confirmedDesc": "Your clinical consultation has been booked and reserved in our hospital schedule.",
+    "confirmedBadge": "Pending Desk Confirmation",
+    "confirmedTitle": "Slot Request Received",
+    "confirmedDesc": "Your preferred consultation slot request has been logged. Our desk will confirm your appointment on WhatsApp within working hours.",
     "refIdLabel": "Booking Reference ID",
     "patientNameLabel": "Patient Name",
     "apptDateLabel": "Appointment Date",
     "inClinicOpd": "In-Clinic OPD",
-    "discreteWindow": "Discrete 30-min window",
+    "discreteWindow": "Dedicated 20–30 min slot",
+    "whatsappConfirmBtn": "Message Desk on WhatsApp",
     "hospitalAddressLabel": "Hospital Address:",
     "prepTitle": "Patient Preparation for Dilated Eye Examination",
     "prepItems": [

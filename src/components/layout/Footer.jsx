@@ -5,6 +5,7 @@ import SafeLink from '@/components/common/SafeLink';
 import { CLINIC_INFO } from '@/data/siteData';
 import Container from '@/components/common/Container';
 import Logo from '@/components/common/Logo';
+import ClinicHours from '@/components/common/ClinicHours';
 import {
   MapPin,
   Phone,
@@ -219,10 +220,7 @@ export default function Footer() {
               </div>
               <div className="flex items-start gap-2.5 pt-1">
                 <Clock className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-semibold text-white">{t.footer.timingsMain}</p>
-                  <p className="text-[11px] text-slate-400">{t.footer.timingsSunday}</p>
-                </div>
+                <ClinicHours variant="footer" />
               </div>
             </div>
           </div>
