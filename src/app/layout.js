@@ -54,7 +54,7 @@ export const metadata = {
     default: 'Nirvaya Eyecare Centre | Specialist-led Retina, Cataract & Comprehensive Eye Care in Bhopal',
     template: '%s | Nirvaya Eyecare Centre'
   },
-  description: 'Nirvaya Eyecare Centre is a specialist-led day-care eye centre in Bhopal focused on vitreo-retinal surgery, cataract, diabetic retinopathy, ROP, and comprehensive eye care. Led by Dr. Sandhya Gaur — Ophthalmologist & Vitreoretinal Surgeon.',
+  description: 'Nirvaya Eyecare Centre is a specialist-led day-care eye centre in Bhopal focused on vitreo-retinal surgery, cataract, diabetic retinopathy, ROP, and comprehensive eye care. Led by Dr. Sandhya Gaur — Founder & Medical Director · Vitreoretina Surgeon.',
   keywords: [
     'Nirvaya Eyecare Centre',
     'Dr. Sandhya Gaur',
@@ -77,7 +77,7 @@ export const metadata = {
   },
   openGraph: {
     title: 'Nirvaya Eyecare Centre | Specialist-led Eye Care in Bhopal',
-    description: 'Retina, Vitreous & Uvea specialist — AIIMS-trained, fellowship-trained vitreoretinal surgeon Dr. Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)).',
+    description: 'Retina, Vitreous & Uvea specialist — AIIMS-trained, fellowship-trained vitreoretinal surgeon Dr. Sandhya Gaur (MD (AIIMS, New Delhi) · DNB · FVRS (Sadguru Netra Chikitsalaya, Chitrakoot) · FAICO Retina (Gold Medalist)).',
     url: 'https://nirvayaeyecare.com',
     siteName: 'Nirvaya Eyecare Centre',
     locale: 'en_IN',
@@ -94,7 +94,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Nirvaya Eyecare Centre | Specialist-led Eye Care in Bhopal',
-    description: 'Ophthalmologist & Vitreoretinal Surgeon — Bhopal. Led by Dr. Sandhya Gaur (MD Ophthalmology, AIIMS New Delhi).',
+    description: 'Founder & Medical Director · Vitreoretina Surgeon — Bhopal. Led by Dr. Sandhya Gaur (MD (AIIMS, New Delhi) · DNB · FVRS (Sadguru Netra Chikitsalaya, Chitrakoot) · FAICO Retina (Gold Medalist)).',
     images: ['/assets/img1.webp']
   },
   icons: {
@@ -162,7 +162,7 @@ const clinicJsonLd = {
       'founder': {
         '@type': 'Person',
         'name': 'Dr. Sandhya Gaur',
-        'jobTitle': 'Ophthalmologist & Vitreoretinal Surgeon',
+        'jobTitle': 'Founder & Medical Director · Vitreoretina Surgeon',
         'alumniOf': 'All India Institute of Medical Sciences (AIIMS, New Delhi)',
         'honorificPrefix': 'Dr.',
         'medicalSpecialty': 'Vitreoretinal Surgery'
@@ -172,7 +172,7 @@ const clinicJsonLd = {
       '@type': 'Physician',
       '@id': 'https://nirvayaeyecare.com/#physician',
       'name': 'Dr. Sandhya Gaur',
-      'jobTitle': 'Ophthalmologist & Vitreoretinal Surgeon',
+      'jobTitle': 'Founder & Medical Director · Vitreoretina Surgeon',
       'medicalSpecialty': 'Vitreoretinal Surgery',
       'alumniOf': 'AIIMS, New Delhi',
       'award': 'FAICO (Retina & Vitreous) – Gold Medalist',

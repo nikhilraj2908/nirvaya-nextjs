@@ -24,7 +24,7 @@ export async function generateMetadata({ params }) {
     title: service.metaTitle || `${service.title} in Bhopal | Nirvaya Eyecare`,
     description:
       service.metaDescription ||
-      `Expert ${service.title} by Dr. Sandhya Gaur, Ophthalmologist & Vitreoretinal Surgeon — Bhopal, at Nirvaya Eyecare Centre, Danish kunj road.`,
+      `Expert ${service.title} by Dr. Sandhya Gaur, Founder & Medical Director · Vitreoretina Surgeon — Bhopal, at Nirvaya Eyecare Centre, Danish kunj road.`,
     alternates: {
       canonical: `https://nirvayaeyecare.com/services/${service.slug}`
     },
@@ -59,8 +59,8 @@ export default async function ServiceDetailPage({ params }) {
     performer: {
       '@type': 'Physician',
       name: 'Dr. Sandhya Gaur',
-      jobTitle: 'Ophthalmologist & Vitreoretinal Surgeon',
-      honorificSuffix: 'MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)'
+      jobTitle: 'Founder & Medical Director · Vitreoretina Surgeon',
+      honorificSuffix: 'MD (AIIMS, New Delhi) · DNB · FVRS (Sadguru Netra Chikitsalaya, Chitrakoot) · FAICO Retina (Gold Medalist)'
     },
     provider: {
       '@type': 'MedicalBusiness',

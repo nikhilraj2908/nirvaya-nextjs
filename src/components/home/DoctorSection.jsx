@@ -219,9 +219,10 @@ export default function DoctorSection() {
 
             <div className="space-y-3.5 text-sm sm:text-base text-slate-600 leading-relaxed">
               <p>
-                <strong className="font-bold text-[#0A1E3F]">{t.doctor.bio.prefix}</strong> {t.doctor.bio.part1} <strong className="font-bold text-[#0A1E3F]">{t.doctor.bio.part2}</strong> {t.doctor.bio.part3} <strong className="font-bold text-[#0A1E3F]">{t.doctor.bio.part4}</strong> {t.doctor.bio.part5}
+                {t.doctor.bio.prefix}{' '}
+                <strong className="font-bold text-[#0A1E3F]">{t.doctor.bio.highlight}</strong>
+                {t.doctor.bio.rest}
               </p>
-             
             </div>
 
             {/* 3 Identical Elevated Metric Boxes with Count-Up Animation */}

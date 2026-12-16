@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Nirvaya Eyecare Centre | Specialist-led Retina, Cataract & Eye Care in Bhopal",
-    "description": "Specialist-led day-care eye centre in Bhopal focused on vitreo-retinal surgery, micro-incision cataract, diabetic eye care, and pediatric ROP under Dr. Sandhya Gaur, Ophthalmologist & Vitreoretinal Surgeon."
+    "description": "Specialist-led day-care eye centre in Bhopal focused on vitreo-retinal surgery, micro-incision cataract, diabetic eye care, and pediatric ROP under Dr. Sandhya Gaur, Founder & Medical Director · Vitreoretina Surgeon."
   },
   "common": {
     "preBookSlot": "Pre-book a Slot",
@@ -18,7 +18,7 @@
     "experience": "10+ Years Dedicated",
     "experienceLabel": "Experience:",
     "opdHoursLabel": "OPD Hours:",
-    "aiimsTrained": "AIIMS Trained",
+    "aiimsTrained": "FOUNDER",
     "call": "Call",
     "whatsApp": "WhatsApp",
     "preBook": "Pre-book",
@@ -35,7 +35,7 @@
     "tagline": "Specialist-led Retina, Cataract & Comprehensive Eye Care",
     "shortDescription": "A specialist-led day-care eye centre in Bhopal delivering evidence-based vitreo-retinal surgery, micro-incision cataract surgery, diabetic eye care, and pediatric ROP screening.",
     "medicalDirector": "Dr. Sandhya Gaur",
-    "qualifications": "MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)",
+    "qualifications": "MD (AIIMS, New Delhi) · DNB · FVRS (Sadguru Netra Chikitsalaya, Chitrakoot) · FAICO Retina (Gold Medalist)",
     "addressLine1": "Plot No. 7",
     "addressLine2": "Danish Kunj Road",
     "city": "Bhopal",
@@ -123,9 +123,14 @@
     ]
   },
   "mobileHero": {
-    "eyebrow": "SPECIALIST EYE CARE IN BHOPAL",
-    "headline": "Specialist-led Retina, Cataract & Comprehensive Eye Care Centre",
-    "description": "Expert evaluation and personalised eye care for retina, cataract, diabetic eye disease, ROP and comprehensive ophthalmology in Bhopal.",
+    "eyebrow": "NIRVAYA EYECARE · RETINA, CATARACT & COMPLETE EYE CARE · BHOPAL",
+    "headline": "Eye care, done properly.",
+    "headlineLead": "Eye care,",
+    "headlineAccent": "done properly.",
+    "description": "Specialist eye care built on one written standard. We examine you fully, show you your scans, and give you the plan and the cost before any procedure.",
+    "primaryCta": "Pre-book a slot",
+    "secondaryCta": "Explore our services",
+    "founderLine": "Founded and led by Dr Sandhya Gaur — MD, AIIMS New Delhi · Vitreoretina fellowship, Sadguru Netra Chikitsalaya, Chitrakoot · FAICO Retina (Gold Medalist)",
     "editorial": {
       "titlePart1": "Vision",
       "titlePart2": "Without",
@@ -144,10 +149,10 @@
   "heroStages": [
     {
       "stage": 0,
-      "eyebrow": "SPECIALIST EYE CARE IN BHOPAL",
-      "headline": "Specialist-led Retina, Cataract & Comprehensive Eye Care Centre",
-      "description": "Expert evaluation and personalised eye care for retina, cataract, diabetic eye disease, ROP and comprehensive ophthalmology in Bhopal.",
-      "subDetail": "Equipped for delicate microsurgery and comprehensive medical retina management under Dr Sandhya Gaur.",
+      "eyebrow": "NIRVAYA EYECARE · RETINA, CATARACT & COMPLETE EYE CARE · BHOPAL",
+      "headline": "Eye care, done properly.",
+      "description": "Specialist eye care built on one written standard. We examine you fully, show you your scans, and give you the plan and the cost before any procedure.",
+      "subDetail": "Founded and led by Dr Sandhya Gaur — MD, AIIMS New Delhi · Vitreoretina fellowship, Sadguru Netra Chikitsalaya, Chitrakoot · FAICO Retina (Gold Medalist)",
       "tags": [
         "The Human Eye",
         "Vitreoretinal Surgery",
@@ -279,9 +284,9 @@
     "title": "Specialist-Led Eye Care in Central India",
     "lead": "Advanced retina care and precision cataract surgery, guided by experience and compassion.",
     "narrativePrefix": "retina care is led personally by",
-    "narrativeDoctor": "Dr Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist))",
+    "narrativeDoctor": "Dr Sandhya Gaur (MD (AIIMS, New Delhi) · DNB · FVRS (Sadguru Netra Chikitsalaya, Chitrakoot) · FAICO Retina (Gold Medalist))",
     "narrativeSuffix": "; every case is reviewed under one clinical protocol.",
-    "p1": "At Nirvaya Eyecare Centre, retina care is led personally by Dr Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)); every case is reviewed under one clinical protocol.",
+    "p1": "At Nirvaya Eyecare Centre, retina care is led personally by Dr Sandhya Gaur (MD (AIIMS, New Delhi) · DNB · FVRS (Sadguru Netra Chikitsalaya, Chitrakoot) · FAICO Retina (Gold Medalist)); every case is reviewed under one clinical protocol.",
     "badges": {
       "aiims": {
         "title": "AIIMS Rigour",
@@ -322,24 +327,21 @@
     "directoryCTA": "Explore Services Directory"
   },
   "doctor": {
-    "eyebrow": "OPHTHALMOLOGIST & VITREORETINAL SURGEON",
-    "designation": "Ophthalmologist & Vitreoretinal Surgeon",
-    "degrees": "MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)",
+    "eyebrow": "FOUNDER & MEDICAL DIRECTOR · VITREORETINA SURGEON",
+    "designation": "Founder & Medical Director · Vitreoretina Surgeon",
+    "degrees": "MD (AIIMS, New Delhi) · DNB · FVRS (Sadguru Netra Chikitsalaya, Chitrakoot) · FAICO Retina (Gold Medalist)",
     "experienceLabel": "Experience:",
     "experienceValue": "12+ Years Dedicated",
     "opdHoursLabel": "OPD Hours:",
     "opdHoursValue": "9:30 AM - 7:30 PM",
     "ctaPrimary": "Pre-book Consultation Slot",
     "ctaSecondary": "View Academic Profile",
-    "sectionEyebrow": "Medical Leadership & Surgical Mastery",
-    "sectionTitle": "Expertise Shaped at AIIMS New Delhi & SNC Chitrakoot",
+    "sectionEyebrow": "OUR FOUNDER",
+    "sectionTitle": "Shaped at AIIMS. Tested at Chitrakoot.",
     "bio": {
-      "prefix": "Dr. Sandhya Gaur",
-      "part1": "completed her",
-      "part2": "postgraduate residency at",
-      "part3": "AIIMS",
-      "part4": "New Delhi (Dr. R.P. Centre), followed by long-term surgical vitreoretina fellowship training (FVRS) at Sadguru Netra Chikitsalaya (SNC), Chitrakoot — the highest-volume retina centre of Central India — and FAICO Gold Medalist honours.",
-      "part5": ""
+      "prefix": "Nirvaya was founded by retina surgeon",
+      "highlight": "Dr Sandhya Gaur",
+      "rest": ". She did her MD at the Dr R.P. Centre for Ophthalmic Sciences, AIIMS New Delhi, and then spent two years as Senior Resident and Fellow in Vitreoretina and Uvea at Sadguru Netra Chikitsalaya, Chitrakoot — one of central India's largest eye hospitals. AIIMS gave her the method; Chitrakoot gave her the surgical experience. Both shape how every patient is cared for at Nirvaya."
     },
     "metrics": {
       "papers": "Scientific papers in her career",
@@ -459,7 +461,7 @@
     "badge": "Specialist Ophthalmology in Bhopal",
     "headline": "Protect Your Vision with Timely, Specialist-Led Eye Care",
     "subtext": "Whether you require a detailed retina evaluation, expert cataract assessment, diabetic screening, or a second opinion on surgery—our dedicated team is here to guide you with clinical integrity.",
-    "trust1": "Dr. Sandhya Gaur (Ophthalmologist & Vitreoretinal Surgeon)",
+    "trust1": "Dr. Sandhya Gaur (Founder & Medical Director · Vitreoretina Surgeon)",
     "trust2": "Mon–Sat: 9:30 AM – 7:30 PM · Sun: 10:00 AM – 1:00 PM (Prior Slots)",
     "trust3": "Danish kunj road",
     "ctaPrimary": "Pre-book Consultation Slot",
@@ -467,7 +469,7 @@
     "ctaCall": "Call: +91 755 492 8200"
   },
   "footer": {
-    "tagline": "A specialized day-care eye centre in Bhopal focused on vitreo-retinal surgery, micro-incision cataract surgery, diabetic eye disease, and pediatric ROP screening under Dr. Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)).",
+    "tagline": "A specialized day-care eye centre in Bhopal focused on vitreo-retinal surgery, micro-incision cataract surgery, diabetic eye disease, and pediatric ROP screening under Dr. Sandhya Gaur (MD (AIIMS, New Delhi) · DNB · FVRS (Sadguru Netra Chikitsalaya, Chitrakoot) · FAICO Retina (Gold Medalist)).",
     "legalEntityLabel": "Legal Entity:",
     "medicalDirectorLabel": "Lead Specialist:",
     "googleBusinessProfile": "Google Business Profile",
@@ -563,7 +565,7 @@
     "bannerDesc": "Schedule your clinical evaluation at Nirvaya Eyecare Centre, Danish kunj road.",
     "relatedHeading": "Other Clinical Sub-Specialties",
     "relatedCta": "Explore Procedure",
-    "sidebarDoctorRole": "Ophthalmologist & Vitreoretinal Surgeon",
+    "sidebarDoctorRole": "Founder & Medical Director · Vitreoretina Surgeon",
     "sidebarDoctorDesc": "Retina, Vitreous & Uvea specialist — AIIMS-trained, fellowship-trained vitreoretinal surgeon, operating directly on complex retinal and anterior segment conditions in Bhopal.",
     "sidebarCall": "Call:",
     "clinicDetailsTitle": "OPD Timings & Hospital Location",
@@ -577,7 +579,7 @@
     "badge": "Patient Education & Clinical Guidance",
     "title": "Clinical Articles & Eye Health Guides",
     "subtitlePrefix": "Practical, doctor-verified insights on vitreoretinal health, diabetic eye disease, early warning signs, and modern ophthalmic surgery — authored for patients by",
-    "subtitleAuthor": "Dr. Sandhya Gaur — Ophthalmologist & Vitreoretinal Surgeon",
+    "subtitleAuthor": "Dr. Sandhya Gaur — Founder & Medical Director · Vitreoretina Surgeon",
     "recentDate": "Recent",
     "defaultExcerpt": "Read the full clinical perspective by Dr. Sandhya Gaur.",
     "allCategory": "All",
@@ -600,7 +602,7 @@
     "copyLink": "Copy Link",
     "copied": "Copied!",
     "aboutSurgeon": "About the Consulting Surgeon",
-    "surgeonBio": "Ophthalmologist & Vitreoretinal Surgeon — Bhopal. Retina, Vitreous & Uvea specialist — AIIMS-trained, fellowship-trained vitreoretinal surgeon.",
+    "surgeonBio": "Founder & Medical Director · Vitreoretina Surgeon — Bhopal. Retina, Vitreous & Uvea specialist — AIIMS-trained, fellowship-trained vitreoretinal surgeon.",
     "readCredentials": "Read Full Credentials",
     "onThisPage": "On this page",
     "clinicalConsultation": "Clinical Consultation",
@@ -621,11 +623,11 @@
     "readGuide": "Read Guide",
     "questionBadge": "Question",
     "answerBadge": "Clinical Answer",
-    "heroRole": "Ophthalmologist & Vitreoretinal Surgeon — Bhopal • Nirvaya Eyecare",
+    "heroRole": "Founder & Medical Director · Vitreoretina Surgeon — Bhopal • Nirvaya Eyecare",
     "consultingSurgeon": "Consulting Surgeon",
     "sidebarSurgeonBio": "Retina, Vitreous & Uvea specialist — AIIMS-trained, fellowship-trained vitreoretinal surgeon dedicated to precision diagnostics and ethical care.",
     "factSheetTitle": "Clinical Fact Sheet",
-    "consultantShort": "Dr. Sandhya Gaur (Ophthalmologist & Vitreoretinal Surgeon)",
+    "consultantShort": "Dr. Sandhya Gaur (Founder & Medical Director · Vitreoretina Surgeon)",
     "opdVal": "Mon–Sat 9:30 AM – 7:30 PM · Sun 10:00 AM – 1:00 PM (Prior Slots)",
     "locationVal": "Danish Kunj Rd, Bhopal",
     "directHelpline": "Direct OPD Helpline",
@@ -802,71 +804,67 @@
   },
   "aboutPage": {
     "breadcrumb": "About Nirvaya",
-    "badge": "Specialist-Led Day-Care Centre",
-    "title": "A Specialist-Led Vision for Precision Eye Care in Bhopal",
-    "subtitle": "Founded on the belief that delicate retina and cataract surgeries require unhurried diagnostic listening, academic integrity, and world-class microsurgical technology.",
+    "badge": "ABOUT NIRVAYA EYECARE",
+    "title": "Eye care, done properly. Here is what that means.",
+    "subtitle": "Nirvaya Eyecare is a specialist eye hospital in Bhopal for retina, cataract and complete eye care, founded by retina surgeon Dr Sandhya Gaur.",
     "ctaConsult": "Pre-book a Consultation",
-    "storyEyebrow": "Our Story & Vision",
-    "storyTitle": "Bridging the Gap in Vitreo-Retinal Healthcare",
-    "storyDesc": "Why Nirvaya Eyecare Centre was built as a dedicated day-care surgical centre.",
-    "storyP1": "In high-volume hospital environments, patients facing sight-threatening conditions like retinal detachment, diabetic vitreous hemorrhage, and advanced cataract often experience rushed consultations and impersonal surgical handoffs.",
-    "storyP2Prefix": "was conceived by",
-    "storyP2Suffix": "as an antidote to assembly-line medicine. Retina care is led personally by Dr Sandhya Gaur, with every diagnostic and surgical case reviewed under one shared clinical protocol.",
-    "storyP3": "From sutureless 25G/27G vitrectomy and anti-VEGF injections to customized micro-incision cataract surgery, every clinical protocol adheres strictly to international evidence-based standards.",
+    "storyEyebrow": "OUR STORY",
+    "storyTitle": "Why Nirvaya exists",
+    "storyDesc": "",
+    "storyP1": "Good eye care depends on things patients can rarely see: how carefully the eye is examined, whether the findings are explained, and whether every test and procedure is truly needed.",
+    "storyP2": "Too often, families around Bhopal get a few rushed minutes, a list of tests and a decision to make without understanding it. For retina problems, which can cost sight within days, many still travel to other cities.",
+    "storyP3": "Nirvaya was started to change that, close to home. Our motto, दृष्टिः जीवनस्य प्रकाशः (sight is the light of life), is why we do this work.",
     "highlights": [
-      "Retina care led by AIIMS-trained vitreoretinal surgeon",
-      "Purpose-designed Day-Care surgical model",
-      "Laminar-Airflow HEPA OT",
-      "Ethical diagnostics with zero commercial targets",
-      "Dilated high-definition fundus biomicroscopy",
-      "Same-day discharge with rapid visual rehabilitation"
+      "Examined properly",
+      "Shown, then explained",
+      "Only the tests you need",
+      "Home the same day (day-care)"
     ],
-    "cardBadge": "Clinical Leadership",
+    "cardBadge": "OUR FOUNDER",
     "cardName": "Dr Sandhya Gaur",
-    "cardQualifications": "MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)",
-    "cardRole": "Consultant Vitreo-Retinal Surgeon & Medical Director",
-    "cardQuote": "Preserving sight demands technical mastery and patient trust. We prioritize transparent discussions, explaining exactly what is happening inside the eye before recommending any intervention.",
+    "cardQualifications": "MD (AIIMS, New Delhi) · DNB · FVRS (Sadguru Netra Chikitsalaya, Chitrakoot) · FAICO Retina (Gold Medalist)",
+    "cardRole": "Founder & Medical Director · Vitreoretina Surgeon",
+    "cardQuote": "When sight is at risk, every hour matters. Advanced eye care, without the journey: that is Nirvaya's promise to Bhopal.",
     "cardSpecLabel": "Primary Specialization:",
     "cardSpecVal": "Vitreo-Retina & Cataract",
     "cardPapersLabel": "Research & Papers:",
     "cardPapersVal": "18+ Peer-Reviewed Publications",
     "cardFocusLabel": "Consultation Focus:",
     "cardFocusVal": "Unhurried Dilated Evaluations",
-    "cardProfileLink": "View Full Academic & Surgical Profile",
-    "pillarsEyebrow": "Clinical Excellence",
-    "pillarsTitle": "Our Four Pillars of Patient Care",
-    "pillarsDesc": "The values and institutional standards that guide every consultation and procedure at Nirvaya.",
-    "pillars": [
+    "cardProfileLink": "Meet Dr Sandhya Gaur",
+    "pedigreeEyebrow": "WHERE OUR CARE COMES FROM",
+    "pedigreeTitle": "Shaped at AIIMS. Tested at Chitrakoot.",
+    "pedigreeDesc": "Nirvaya was founded by retina surgeon Dr Sandhya Gaur. The way we care for patients comes from the two places that trained her.",
+    "pedigreeCards": [
       {
-        "title": "Ethical & Transparent Ophthalmology",
-        "desc": "Clear surgical prognosis discussions, upfront diagnostic breakdowns, and an absolute institutional policy against unnecessary investigations or forced surgeries."
+        "institution": "AIIMS, New Delhi",
+        "tag": "The method",
+        "summary": "MD in Ophthalmology at the Dr R.P. Centre for Ophthalmic Sciences, with a thesis on precise lens-power calculation in cataract surgery.",
+        "takeawayLabel": "From AIIMS:",
+        "takeawayText": "examine thoroughly, follow the evidence, leave nothing to guesswork."
       },
       {
-        "title": "AIIMS New Delhi Clinical Standards",
-        "desc": "Led by Dr. Sandhya Gaur, bringing apex-institute surgical precision and evidence-based protocols to Bhopal."
-      },
-      {
-        "title": "Micro-Incision Vitreo-Retina",
-        "desc": "Advanced 25G/27G sutureless vitrectomy, precision intravitreal therapy, and custom phacoemulsification utilizing international-grade optics and fluidics."
-      },
-      {
-        "title": "Unhurried Day-Care Experience",
-        "desc": "A calm, modern clinic setting dedicated to respectful patient listening, same-day recovery without stressful overnight stays, and compassionate post-op care."
+        "institution": "Sadguru Netra Chikitsalaya, Chitrakoot",
+        "tag": "The experience",
+        "summary": "Two years as Senior Resident and Fellow in Vitreoretina and Uvea at one of central India's largest eye hospitals, which performs over 1.3 lakh eye operations a year.",
+        "takeawayLabel": "From Chitrakoot:",
+        "takeawayText": "complex retina and uvea cases and ROP cases in large numbers, and care that is efficient without being rushed."
       }
     ],
+    "pedigreeLink": "Meet Dr Sandhya Gaur, Founder & Medical Director",
     "milestonesEyebrow": "Background & Training",
     "milestonesTitle": "The Journey Behind Nirvaya",
-    "milestonesDesc": "Grounded in continuous academic excellence and dedicated microsurgical practice.",
+    "milestonesDesc": "Grounded in clinical training and dedicated microsurgical practice.",
     "milestones": [
       {
-        "year": "Apex Training",
+        "year": "Postgraduate Residency",
         "title": "Residency at AIIMS New Delhi",
         "desc": "Specialized training in complex ocular diseases and retinal pathology at India's premier medical institute."
       },
       {
-        "year": "Sub-Specialty Mastery",
+        "year": "Vitreoretinal Fellowship",
         "title": "Fellowship at Sadguru Netra Chikitsalaya (SNC), Chitrakoot",
-        "desc": "Long-term surgical fellowship (FVRS) at Central India's highest-volume retina centre, with extensive hands-on surgical experience in retinal detachment, diabetic vitrectomy and macular surgery."
+        "desc": "Long-term surgical fellowship (FVRS) at one of central India's largest eye hospitals, with extensive hands-on surgical experience in retinal detachment, diabetic vitrectomy and macular surgery."
       },
       {
         "year": "Academic Honors",
@@ -911,7 +909,7 @@
     "teamEyebrow": "Multidisciplinary Institution",
     "teamTitle": "Our Clinical & Surgical Team",
     "teamDesc": "Led by Dr. Sandhya Gaur, our centre is built around specialized clinical, diagnostic, surgical, and patient-support roles growing in step with specialty hiring.",
-    "teamLeadNote": "Every specialist and allied ophthalmic role follows unified clinical safety protocols and ethical patient communication.",
+    "teamLeadNote": "Every doctor who joins Nirvaya follows the same examination protocols and the same way of explaining care — so a Nirvaya visit means the same thing whenever you have it.",
     "teamRoles": [
       {
         "badge": "Surgical Faculty",
@@ -941,35 +939,42 @@
     ]
   },
   "doctorsPage": {
-    "breadcrumb": "Our Medical Director",
-    "badge": "Ophthalmologist & Vitreoretinal Surgeon — Bhopal",
-    "heroDesc": "Ophthalmologist & Vitreoretinal Surgeon — Bhopal. Retina, Vitreous & Uvea specialist — AIIMS-trained, fellowship-trained vitreoretinal surgeon.",
+    "breadcrumbParent": "Our Doctors",
+    "breadcrumb": "Dr Sandhya Gaur",
+    "badge": "FOUNDER & MEDICAL DIRECTOR · VITREORETINA, UVEA & ROP",
+    "heroQualifications": "MD (AIIMS, New Delhi) · DNB · FVRS (Sadguru Netra Chikitsalaya, Chitrakoot) · FAICO Retina (Gold Medalist)",
+    "heroDesc": "Dr Sandhya Gaur trained at two very different institutions: AIIMS New Delhi, for her MD, and Sadguru Netra Chikitsalaya, Chitrakoot, for her vitreoretina fellowship. She treats retinal detachment, diabetic eye disease, macular problems, eye inflammation and ROP in premature babies, and performs cataract surgery. She founded Nirvaya to give Bhopal specialist eye care, done properly.",
     "ctaPreBook": "Pre-book Consultation Slot",
     "ctaCall": "Call Clinic Desk",
     "ctaPapers": "View 18+ Research Papers",
-    "bioEyebrow": "Academic Excellence",
-    "bioTitle": "Trained at AIIMS New Delhi & SNC Chitrakoot",
-    "bioDesc": "Strong clinical grounding, ethical diagnosis, and complex vitreo-retinal surgery.",
-    "bioP1Start": "Dr. Sandhya Gaur completed her postgraduate medical residency (MD Ophthalmology) at the prestigious",
-    "bioP1Highlight": "Dr. Rajendra Prasad Centre for Ophthalmic Sciences, All India Institute of Medical Sciences (AIIMS, New Delhi)",
-    "bioP1End": "— the country's apex eye care institute.",
-    "bioP2Start": "Following her residency, she completed an intensive surgical fellowship in",
-    "bioP2Highlight": "Vitreo-Retinal Surgery & Uvea (FVRS) at Sadguru Netra Chikitsalaya (SNC), Chitrakoot",
-    "bioP2End": " — the highest-volume retina centre of Central India — gaining extensive hands-on surgical experience in sutureless vitrectomy, retinal detachment, diabetic vitrectomy, macular surgery, and pediatric ROP care.",
-    "bioP3Start": "She was conferred the prestigious",
-    "bioP3Highlight": "FAICO Gold Medal in Vitreo-Retina",
-    "bioP3End": "by the All India Ophthalmological Society and has published 18+ research articles in national and international peer-reviewed journals.",
-    "qualificationsHeading": "Formal Qualifications & Certifications",
+    "bioEyebrow": "TRAINING",
+    "bioTitle": "Shaped at AIIMS. Tested at Chitrakoot.",
+    "aiimsYearsLocation": "New Delhi",
+    "aiimsYearsTag": "Graduate Training",
+    "aiimsYearsTitle": "The AIIMS years",
+    "aiimsYearsRole": "MD Ophthalmology",
+    "aiimsYearsInstitute": "Dr R.P. Centre for Ophthalmic Sciences, AIIMS New Delhi.",
+    "aiimsYearsNote": "Thesis on precise lens-power calculation in cataract surgery.",
+    "chitrakootYearsLocation": "Chitrakoot",
+    "chitrakootYearsTag": "Fellowship & Practice",
+    "chitrakootYearsTitle": "The Chitrakoot years",
+    "chitrakootYearsRole": "Senior Resident & Fellow, Vitreoretina & Uvea",
+    "chitrakootYearsInstitute": "Sadguru Netra Chikitsalaya.",
+    "chitrakootYearsNote": "Operated on a wide range of adult and paediatric retina and uvea cases, and trained DNB residents.",
+    "faicoMedalPrefix": "Awarded the",
+    "faicoMedalHighlight": "FAICO Retina & Vitreous Gold Medal",
+    "faicoMedalSuffix": "by the All India Ophthalmological Society.",
+  "qualificationsHeading": "Formal Qualifications & Certifications",
     "credentials": [
       {
         "degree": "MD (Ophthalmology)",
         "institute": "Dr. R.P. Centre for Ophthalmic Sciences, AIIMS, New Delhi",
-        "highlight": "Premier Apex Medical Institute of India"
+        "highlight": "Residency & Cataract IOL-Power Thesis"
       },
       {
-        "degree": "Fellowship in Vitreo-Retinal Surgery (FVRS)",
+        "degree": "Senior Resident & Fellow, Vitreoretina & Uvea (FVRS)",
         "institute": "Sadguru Netra Chikitsalaya (SNC), Chitrakoot",
-        "highlight": "Highest-Volume Retina Centre of Central India"
+        "highlight": "Adult & Paediatric Retina/Uvea Surgery & DNB Teaching"
       },
       {
         "degree": "FAICO (Vitreo-Retina - Gold Medalist)",

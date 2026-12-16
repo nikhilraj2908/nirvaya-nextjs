@@ -42,7 +42,7 @@ export async function GET(req, { params }) {
         author: {
           '@type': 'Physician',
           name: blog.author || 'Dr. Sandhya Gaur',
-          honorificSuffix: 'MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)'
+          honorificSuffix: 'MD (AIIMS, New Delhi) · DNB · FVRS (Sadguru Netra Chikitsalaya, Chitrakoot) · FAICO Retina (Gold Medalist)'
         },
         publisher: {
           '@type': 'MedicalOrganization',

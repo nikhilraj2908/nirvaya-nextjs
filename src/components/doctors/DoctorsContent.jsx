@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import SafeLink from '@/components/common/SafeLink';
 import Container from '@/components/common/Container';
 import SectionHeading from '@/components/common/SectionHeading';
@@ -10,8 +11,10 @@ import { getDoctors } from '@/services/api';
 import {
   Award,
   BookOpen,
+  BriefcaseMedical,
   Calendar,
   Clock,
+  Eye,
   Phone,
   GraduationCap,
   FileText,
@@ -66,10 +69,14 @@ export default function DoctorsContent() {
               {t.common.home}
             </SafeLink>
             <span>/</span>
+            <SafeLink href="/doctors" className="hover:text-[#DFBF64] transition-colors">
+              {dp.breadcrumbParent}
+            </SafeLink>
+            <span>/</span>
             <span className="text-[#DFBF64]">{dp.breadcrumb}</span>
           </nav>
 
-          <div className="max-w-3xl space-y-4">
+          <div className="max-w-4xl space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase bg-[#C59B27]/20 text-[#DFBF64] border border-[#C59B27]/40 animate-fade-in-up stagger-1">
               <Award className="w-3.5 h-3.5" />
               <span>{dp.badge}</span>
@@ -87,8 +94,8 @@ export default function DoctorsContent() {
                 <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
                   {t.clinic.medicalDirector}
                 </h1>
-                <p className="text-base sm:text-lg text-[#DFBF64] font-medium leading-relaxed mt-1">
-                  {t.clinic.qualifications}
+                <p className="text-sm sm:text-base text-[#DFBF64] font-medium leading-relaxed mt-1.5">
+                  {dp.heroQualifications}
                 </p>
               </div>
             </div>
@@ -134,27 +141,100 @@ export default function DoctorsContent() {
                 align="left"
                 eyebrow={dp.bioEyebrow}
                 title={dp.bioTitle}
-                description={dp.bioDesc}
                 className="mb-0 max-w-3xl"
               />
 
-              <div className="space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+              {/* Double Pedigree: Photo-backed AIIMS & Chitrakoot Training Cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {[
+                  {
+                    id: 'aiims',
+                    image: '/assets/aiims-new-delhi.jpg',
+                    alt: 'Dr R.P. Centre for Ophthalmic Sciences, AIIMS New Delhi',
+                    imgClass: 'object-cover object-top',
+                    location: dp.aiimsYearsLocation,
+                    tag: dp.aiimsYearsTag,
+                    TitleIcon: GraduationCap,
+                    title: dp.aiimsYearsTitle,
+                    role: dp.aiimsYearsRole,
+                    institute: dp.aiimsYearsInstitute,
+                    NoteIcon: FileText,
+                    note: dp.aiimsYearsNote
+                  },
+                  {
+                    id: 'chitrakoot',
+                    image: '/assets/snc-chitrakoot.jpg',
+                    alt: 'Sadguru Netra Chikitsalaya, Chitrakoot',
+                    imgClass: 'object-cover object-center',
+                    location: dp.chitrakootYearsLocation,
+                    tag: dp.chitrakootYearsTag,
+                    TitleIcon: Eye,
+                    title: dp.chitrakootYearsTitle,
+                    role: dp.chitrakootYearsRole,
+                    institute: dp.chitrakootYearsInstitute,
+                    NoteIcon: BriefcaseMedical,
+                    note: dp.chitrakootYearsNote
+                  }
+                ].map((card) => {
+                  const CardTitleIcon = card.TitleIcon;
+                  const CardNoteIcon = card.NoteIcon;
+                  return (
+                    <div
+                      key={card.id}
+                      className="rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:shadow-md hover:border-[#C59B27]/50 transition-all duration-300 overflow-hidden flex flex-col"
+                    >
+                      <div className="relative w-full h-44 bg-slate-100 overflow-hidden shrink-0">
+                        <Image
+                          src={card.image}
+                          alt={card.alt}
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 28vw"
+                          className={card.imgClass}
+                        />
+                        <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-white/95 backdrop-blur-xs text-[10px] font-bold uppercase tracking-wider text-[#0A1E3F] shadow-xs">
+                          {card.location}
+                        </span>
+                      </div>
+
+                      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
+                        <div>
+                          <span className="inline-block px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200/80 text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-2.5">
+                            {card.tag}
+                          </span>
+
+                          <div className="flex items-center gap-2">
+                            <CardTitleIcon className="w-4 h-4 text-[#0A1E3F] shrink-0" />
+                            <h3 className="font-heading text-base font-bold text-[#0A1E3F] leading-snug">
+                              {card.title}
+                            </h3>
+                          </div>
+
+                          <p className="text-xs font-bold text-[#0A1E3F] mt-2 leading-snug">
+                            {card.role}
+                          </p>
+                          <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                            {card.institute}
+                          </p>
+                        </div>
+
+                        <div className="pt-3 border-t border-slate-100 flex items-start gap-2 text-xs text-slate-600 leading-relaxed">
+                          <CardNoteIcon className="w-3.5 h-3.5 text-[#C59B27] shrink-0 mt-0.5" />
+                          <span>{card.note}</span>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#FDF9EE] border border-[#DFBF64]/60 text-xs sm:text-sm text-[#0A1E3F] leading-relaxed">
+                <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#DFBF64] to-[#B38A1F] text-white flex items-center justify-center shrink-0 shadow-xs">
+                  <Award className="w-4 h-4" />
+                </span>
                 <p>
-                  {dp.bioP1Start}{' '}
-                  <strong className="text-[#0A1E3F]">
-                    {dp.bioP1Highlight}
-                  </strong>{' '}
-                  {dp.bioP1End}
-                </p>
-                <p>
-                  {dp.bioP2Start}{' '}
-                  <strong className="text-[#0A1E3F]">{dp.bioP2Highlight}</strong>
-                  {dp.bioP2End}
-                </p>
-                <p>
-                  {dp.bioP3Start}{' '}
-                  <strong className="text-[#0A1E3F]">{dp.bioP3Highlight}</strong>{' '}
-                  {dp.bioP3End}
+                  {dp.faicoMedalPrefix}{' '}
+                  <strong className="font-bold">{dp.faicoMedalHighlight}</strong>{' '}
+                  {dp.faicoMedalSuffix}
                 </p>
               </div>
 
@@ -193,7 +273,7 @@ export default function DoctorsContent() {
               />
 
               {/* Research and Papers Card */}
-              <div className="bg-slate-50 rounded-2xl p-7 border border-slate-200 space-y-3">
+              <div className="bg-slate-50 rounded-2xl p-7 border border-slate-200 space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0A1E3F]">
                     <FileText className="w-4 h-4 text-[#C59B27]" />
@@ -212,11 +292,11 @@ export default function DoctorsContent() {
                   {dp.researchCardDesc}
                 </p>
 
-                <div className="space-y-2 pt-2 text-xs text-slate-700">
+                <div className="space-y-4 pt-3 border-t border-slate-200/70 text-xs text-slate-700">
                   {publicationsSample.map((pub, idx) => (
-                    <div key={idx} className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#C59B27] mt-1.5 shrink-0" />
-                      <span className="italic text-slate-600">{pub}</span>
+                    <div key={idx} className="flex items-start gap-2.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#C59B27] mt-2 shrink-0" />
+                      <span className="italic text-slate-600 leading-relaxed">{pub}</span>
                     </div>
                   ))}
                 </div>

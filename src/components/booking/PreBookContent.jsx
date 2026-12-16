@@ -371,7 +371,7 @@ export default function PreBookContent() {
     id: selectedDoctorId || 'doc-sandhya-01',
     name: defaultDocFallback?.name || 'Dr. Sandhya Gaur',
     specialty: defaultDocFallback?.specialty || 'Retina, Uvea & ROP',
-    qualification: 'MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)'
+    qualification: 'MD (AIIMS, New Delhi) · DNB · FVRS (Sadguru Netra Chikitsalaya, Chitrakoot) · FAICO Retina (Gold Medalist)'
   };
 
   return (

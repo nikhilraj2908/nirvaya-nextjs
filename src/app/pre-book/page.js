@@ -4,7 +4,7 @@ import PreBookContent from '@/components/booking/PreBookContent';
 export const metadata = {
   title: 'Pre-book Eye Consultation & Retina Surgery | Nirvaya Eyecare Bhopal',
   description:
-    'Request a consultation slot with Dr. Sandhya Gaur, Ophthalmologist & Vitreoretinal Surgeon — Bhopal, at Nirvaya Eyecare Centre. Dedicated 20–30 min OPD slots; our desk will confirm on WhatsApp within working hours.',
+    'Request a consultation slot with Dr. Sandhya Gaur, Founder & Medical Director · Vitreoretina Surgeon — Bhopal, at Nirvaya Eyecare Centre. Dedicated 20–30 min OPD slots; our desk will confirm on WhatsApp within working hours.',
   alternates: {
     canonical: 'https://nirvayaeyecare.com/pre-book'
   },

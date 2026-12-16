@@ -4,7 +4,7 @@ import AboutContent from '@/components/about/AboutContent';
 export const metadata = {
   title: 'About Nirvaya Eyecare Centre | Dr. Sandhya Gaur',
   description:
-    'Learn about Nirvaya Eyecare Centre in Bhopal. Led by Dr. Sandhya Gaur (MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)) — a dedicated Day-Care eye institution with retina, cataract, diagnostics, optical, and pharmacy.',
+    'Learn about Nirvaya Eyecare Centre in Bhopal. Led by Dr. Sandhya Gaur (MD (AIIMS, New Delhi) · DNB · FVRS (Sadguru Netra Chikitsalaya, Chitrakoot) · FAICO Retina (Gold Medalist)) — a dedicated Day-Care eye institution with retina, cataract, diagnostics, optical, and pharmacy.',
   alternates: {
     canonical: 'https://nirvayaeyecare.com/about'
   },
@@ -25,14 +25,14 @@ export default function AboutPage() {
     '@type': 'AboutPage',
     name: 'About Nirvaya Eyecare Centre',
     description:
-      'Founded by Dr. Sandhya Gaur, Ophthalmologist & Vitreoretinal Surgeon — Bhopal, Nirvaya Eyecare Centre is Bhopal’s dedicated super-specialty vitreo-retina and micro-incision cataract day-care surgical center.',
+      'Founded by Dr. Sandhya Gaur, Founder & Medical Director · Vitreoretina Surgeon — Bhopal, Nirvaya Eyecare Centre is Bhopal’s dedicated super-specialty vitreo-retina and micro-incision cataract day-care surgical center.',
     mainEntity: {
       '@type': 'MedicalBusiness',
       name: 'Nirvaya Eyecare Centre',
       founder: {
         '@type': 'Physician',
         name: 'Dr. Sandhya Gaur',
-        jobTitle: 'Ophthalmologist & Vitreoretinal Surgeon',
+        jobTitle: 'Founder & Medical Director · Vitreoretina Surgeon',
         alumniOf: 'All India Institute of Medical Sciences (AIIMS, New Delhi)'
       },
       address: {

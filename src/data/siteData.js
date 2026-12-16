@@ -254,12 +254,12 @@ export const CONDITIONS_TREATED = [
 export const DOCTOR_PROFILE = {
   name: "Dr. Sandhya Gaur",
   image: "/assets/dr-sandhya-gaur-portrait.jpg",
-  designation: "Ophthalmologist & Vitreoretinal Surgeon",
-  degrees: "MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)",
+  designation: "Founder & Medical Director · Vitreoretina Surgeon",
+  degrees: "MD (AIIMS, New Delhi) · DNB · FVRS (Sadguru Netra Chikitsalaya, Chitrakoot) · FAICO Retina (Gold Medalist)",
   qualifications: [
     { title: "MD (Ophthalmology)", institution: "All India Institute of Medical Sciences (AIIMS), New Delhi", note: "Dr. R.P. Centre for Ophthalmic Sciences" },
     { title: "DNB (Ophthalmology)", institution: "National Board of Examinations (NBE)", note: "New Delhi" },
-    { title: "Fellowship in Vitreoretina & Uvea (FVRS)", institution: "Sadguru Netra Chikitsalaya (SNC), Chitrakoot", note: "2-Year Long-Term Surgical Fellowship · Highest-Volume Retina Centre of Central India" },
+    { title: "Fellowship in Vitreoretina & Uvea (FVRS)", institution: "Sadguru Netra Chikitsalaya (SNC), Chitrakoot", note: "2-Year Senior Residency & Surgical Fellowship · Chitrakoot" },
     { title: "FAICO (Retina & Vitreous)", institution: "All India Ophthalmological Society (AIOS)", note: "Gold Medalist" }
   ],
   awards: [
@@ -284,7 +284,7 @@ export const DOCTOR_PROFILE = {
   ],
   languages: ["Hindi", "English"],
   opdDays: "Monday to Saturday: 9:30 AM – 7:30 PM",
-  philosophy: "Eye care demands patient-focused honesty, delicate surgical precision, and unhurried clinical listening. Our aim at Nirvaya is to provide ethical, transparent, world-class retina and cataract care directly to families in central India.",
+  philosophy: "Eye care demands patient-focused honesty, delicate surgical precision, and unhurried clinical listening. Our aim at Nirvaya is to provide ethical, transparent, specialist retina and cataract care directly to families in central India.",
   social: {
     googleScholar: "https://scholar.google.com/citations?hl=en&user=_4PoQfIAAAAJ",
     linkedin: "https://www.linkedin.com/in/dr-sandhya-gaur-593802206",

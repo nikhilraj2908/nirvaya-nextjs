@@ -612,19 +612,23 @@ export default function EyeScrollVideo({ onOpenPreBook }) {
               >
                 <div className="w-full flex flex-col lg:flex-row lg:items-center justify-between gap-6 xl:gap-8">
                   {/* Left Column: Heading, description & Primary booking CTAs */}
-                  <div className="max-w-xl xl:max-w-2xl space-y-6">
+                  <div className="max-w-xl xl:max-w-2xl space-y-5">
+                    <div className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-[#C59B27]/20 text-[#DFBF64] border border-[#DFBF64]/35">
+                      <span>{t.mobileHero.eyebrow}</span>
+                    </div>
+
                     <h1 className="font-heading text-4xl lg:text-5xl xl:text-6xl font-extrabold text-white tracking-tight leading-[1.12]">
                       {isHindi ? (
                         <span className="font-hindi">
-                          विशेषज्ञ-नेतृत्व <span className="text-[#DFBF64]">रेटिना, मोतियाबिंद एवं समग्र</span> नेत्र देखभाल केंद्र
+                          {t.mobileHero.headlineLead}{' '}
+                          <span className="text-[#DFBF64]">{t.mobileHero.headlineAccent}</span>
                         </span>
                       ) : (
                         <>
-                          Specialist-led{' '}
+                          {t.mobileHero.headlineLead}{' '}
                           <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-[#DFBF64]">
-                            Retina, Cataract &amp; Comprehensive
-                          </span>{' '}
-                          Eye Care Centre
+                            {t.mobileHero.headlineAccent}
+                          </span>
                         </>
                       )}
                     </h1>
@@ -642,7 +646,7 @@ export default function EyeScrollVideo({ onOpenPreBook }) {
                         icon={Calendar}
                         className="shadow-lg hover:shadow-xl font-bold cursor-pointer"
                       >
-                        {t.common.preBookSlot}
+                        {t.mobileHero.primaryCta}
                       </Button>
 
                       <Button
@@ -654,8 +658,19 @@ export default function EyeScrollVideo({ onOpenPreBook }) {
                         iconPosition="right"
                         className="bg-white/80 hover:bg-white text-[#0A1E3F] hover:text-[#0A1E3F] border border-slate-300/80 hover:border-[#DFBF64] backdrop-blur-xs font-semibold shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer"
                       >
-                        {t.common.exploreServices}
+                        {t.mobileHero.secondaryCta}
                       </Button>
+                    </div>
+
+                    <div className="pt-2 flex items-center gap-3 max-w-xl">
+                      <img
+                        src="/assets/dr-sandhya-gaur-portrait.jpg"
+                        alt={t.clinic.medicalDirector}
+                        className="w-9 h-9 rounded-full object-cover object-top border border-[#DFBF64]/70 shrink-0"
+                      />
+                      <p className="text-xs text-slate-300 leading-snug">
+                        {t.mobileHero.founderLine}
+                      </p>
                     </div>
                   </div>
 

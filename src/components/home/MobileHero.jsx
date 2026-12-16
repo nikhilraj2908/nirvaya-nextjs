@@ -32,28 +32,22 @@ export default function MobileHero({ onOpenPreBook, onOpenEyeTest }) {
     {
       stage: 0,
       eyebrow: t.mobileHero.eyebrow,
-      headline: isHindi ? (
+      headline: (
         <>
-          विशेषज्ञ-नेतृत्व{' '}
-          <span className="text-[#C59B27]">रेटिना, मोतियाबिंद एवं समग्र</span>{' '}
-          नेत्र देखभाल केंद्र
-        </>
-      ) : (
-        <>
-          Specialist-led{' '}
-          <span className="text-[#C59B27]">Retina, Cataract &amp; Comprehensive</span>{' '}
-          Eye Care Centre
+          {t.mobileHero.headlineLead}{' '}
+          <span className="text-[#C59B27]">{t.mobileHero.headlineAccent}</span>
         </>
       ),
       description: t.mobileHero.description,
+      founderLine: t.mobileHero.founderLine,
       isHero: true,
       features: t.mobileHero.features,
       primaryCta: {
-        text: t.common.preBookSlot,
+        text: t.mobileHero.primaryCta,
         href: '/pre-book'
       },
       secondaryCta: {
-        text: t.common.exploreServices,
+        text: t.mobileHero.secondaryCta,
         href: '/services'
       }
     },
@@ -85,7 +79,7 @@ export default function MobileHero({ onOpenPreBook, onOpenEyeTest }) {
         href: '/services'
       }
     }))
-  ], [isHindi, t, heroStages]);
+  ], [t, heroStages]);
 
   // Measure card height to reserve exact matching space in normal document flow
   useEffect(() => {
@@ -239,7 +233,7 @@ export default function MobileHero({ onOpenPreBook, onOpenEyeTest }) {
                       {!slide.isHero && (
                         <Layers className="w-3.5 h-3.5 text-[#C59B27] shrink-0" />
                       )}
-                      <span className="truncate max-w-[240px] sm:max-w-none">{slide.eyebrow}</span>
+                      <span className="leading-snug">{slide.eyebrow}</span>
                     </div>
                   </div>
 
@@ -322,6 +316,19 @@ export default function MobileHero({ onOpenPreBook, onOpenEyeTest }) {
                         <Eye className="w-4 h-4 text-[#C59B27] group-hover:text-white transition-colors shrink-0" aria-hidden="true" />
                         <span>{isHindi ? 'निकट दृष्टि जांच (40 सेमी)' : 'Near Vision Check (40 cm)'}</span>
                       </button>
+
+                      {slide.founderLine && (
+                        <div className="pt-1.5 flex items-center gap-2.5 text-left">
+                          <img
+                            src="/assets/dr-sandhya-gaur-portrait.jpg"
+                            alt={t.clinic.medicalDirector}
+                            className="w-8 h-8 rounded-full object-cover object-top border border-[#C59B27]/60 shrink-0"
+                          />
+                          <p className="text-[11px] text-slate-600 leading-snug">
+                            {slide.founderLine}
+                          </p>
+                        </div>
+                      )}
                     </div>
                   ) : (
                     <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">

@@ -9,7 +9,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import {
   ShieldCheck,
   Award,
-  Heart,
+  GraduationCap,
   Calendar,
   CheckCircle2,
   Microscope,
@@ -26,7 +26,7 @@ import {
   Activity
 } from 'lucide-react';
 
-const pillarIcons = [ShieldCheck, Award, Microscope, Heart];
+const pedigreeIcons = [GraduationCap, Eye];
 const facilityIcons = [Microscope, Glasses, Pill, Building2];
 const teamIcons = [Eye, Stethoscope, Activity, HeartHandshake, Users];
 
@@ -100,13 +100,7 @@ export default function AboutContent() {
 
               <div className="space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed">
                 <p>{a.storyP1}</p>
-                <p>
-                  <strong className="text-[#0A1E3F]">{t.clinic.name}</strong> {a.storyP2Prefix}{' '}
-                  <strong className="text-[#0A1E3F]">
-                    {t.clinic.medicalDirector}
-                  </strong>{' '}
-                  {a.storyP2Suffix}
-                </p>
+                <p>{a.storyP2}</p>
                 <p>{a.storyP3}</p>
               </div>
 
@@ -188,40 +182,58 @@ export default function AboutContent() {
         </Container>
       </section>
 
-      {/* 4 Core Pillars Grid */}
+      {/* Founder's Double Pedigree */}
       <section className="py-20 lg:py-24 bg-slate-50 border-b border-slate-200/80">
         <Container>
           <SectionHeading
             align="left"
-            eyebrow={a.pillarsEyebrow}
-            title={a.pillarsTitle}
-            description={a.pillarsDesc}
+            eyebrow={a.pedigreeEyebrow}
+            title={a.pedigreeTitle}
+            description={a.pedigreeDesc}
             className="mb-12 max-w-3xl"
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {a.pillars.map((p, idx) => {
-              const Icon = pillarIcons[idx] || ShieldCheck;
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+            {(a.pedigreeCards || []).map((card, idx) => {
+              const Icon = pedigreeIcons[idx] || GraduationCap;
               return (
                 <div
                   key={idx}
-                  className="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 hover:border-[#DFBF64]/80 shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+                  className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 hover:border-[#DFBF64]/80 shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
                 >
                   <div>
                     <div className="w-12 h-12 rounded-xl bg-[#0A1E3F]/5 text-[#C59B27] border border-[#C59B27]/20 flex items-center justify-center mb-5">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <h3 className="font-heading text-lg font-bold text-[#0A1E3F] mb-2 leading-snug">
-                      {p.title}
+                    <h3 className="font-heading text-lg sm:text-xl font-bold text-[#0A1E3F] mb-3 leading-snug">
+                      {card.institution}{' '}
+                      <span className="text-[#C59B27] font-semibold">· {card.tag}</span>
                     </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      {p.desc}
+                    <p className="text-sm text-slate-600 leading-relaxed">
+                      {card.summary}
                     </p>
+                  </div>
+
+                  <div className="mt-6 pt-4 border-t border-slate-100 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    <strong className="text-[#0A1E3F] font-semibold">{card.takeawayLabel}</strong>{' '}
+                    {card.takeawayText}
                   </div>
                 </div>
               );
             })}
           </div>
+
+          {a.pedigreeLink && (
+            <div className="mt-8">
+              <SafeLink
+                href="/doctors"
+                className="inline-flex items-center gap-2 text-sm font-bold text-[#0A1E3F] hover:text-[#C59B27] transition-colors"
+              >
+                <span>{a.pedigreeLink}</span>
+                <ArrowRight className="w-4 h-4 text-[#C59B27]" />
+              </SafeLink>
+            </div>
+          )}
         </Container>
       </section>
 

@@ -135,11 +135,16 @@ export async function ensureDatabaseSeeded(force = false) {
             id: 'doc-sandhya-01',
             $or: [
               { consultationFee: 800 },
-              { 'specialties.0': 'Vitreoretinal Surgery (Vitrectomy)' }
+              { 'specialties.0': 'Vitreoretinal Surgery (Vitrectomy)' },
+              { biography: { $regex: 'highest-volume retina centre', $options: 'i' } },
+              { designation: 'Ophthalmologist & Vitreoretinal Surgeon' },
+              { qualification: 'MD (AIIMS New Delhi), DNB, FVRS, FAICO Retina (Gold Medalist)' }
             ]
           },
           {
             $set: {
+              designation: primaryDefault.designation,
+              qualification: primaryDefault.qualification,
               specialties: primaryDefault.specialties,
               consultationFee: primaryDefault.consultationFee,
               biography: primaryDefault.biography,
